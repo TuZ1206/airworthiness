@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 from urllib.parse import urlparse
 
+from airworthiness.knowledge_maps import STATUSES
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTER_ROOT = ROOT / "data" / "chapters"
@@ -32,14 +34,14 @@ class UnifiedChapterDataTests(unittest.TestCase):
             for name in ("README.md", "review.md", "crawler_config.json"):
                 self.assertTrue((chapter / name).is_file(), f"{chapter_name}/{name}")
 
-    def test_sources_are_official_pending_and_hashed(self):
+    def test_sources_are_official_with_valid_status_and_hash(self):
         for chapter_name in CHAPTERS:
             chapter = CHAPTER_ROOT / chapter_name
             for row in rows(chapter, "sources.csv"):
                 host = (urlparse(row["url"]).hostname or "").lower().rstrip(".")
                 self.assertTrue(host == "gov.cn" or host.endswith(".gov.cn"), row["url"])
                 self.assertIn(row["document_status"], {"effective", "abolished", "unknown"})
-                self.assertEqual(row["review_status"], "pending")
+                self.assertIn(row["review_status"], STATUSES)
                 document = chapter / "documents" / f'{row["source_id"]}.md'
                 self.assertTrue(document.is_file(), document)
                 self.assertEqual(hashlib.sha256(document.read_bytes()).hexdigest(), row["sha256"], row["source_id"])
@@ -59,7 +61,7 @@ class UnifiedChapterDataTests(unittest.TestCase):
                 values = [row[key] for row in collection]
                 self.assertEqual(len(values), len(set(values)), f"{chapter_name}/{key}")
                 all_ids[key].extend(values)
-                self.assertTrue(all(row["review_status"] == "pending" for row in collection))
+                self.assertTrue(all(row["review_status"] in STATUSES for row in collection))
             for node in nodes:
                 self.assertIn(node["source_id"], effective, node["node_id"])
                 self.assertTrue(node["source_locator"].strip(), node["node_id"])

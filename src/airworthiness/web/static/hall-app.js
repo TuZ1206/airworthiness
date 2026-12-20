@@ -1,5 +1,6 @@
 /* Same-origin ES modules; no build step or inline scripts required. */
 import { main, state, mobile, reducedMotion, safeURL, renderRail, empty, link, errorBox, sitePath, routePath, staticMode } from './hall-core.js';
+import { renderQuality } from './hall-quality.js';
 import { renderHome } from './hall-home.js';
 import { renderReader, saveReadingPosition, scheduleSave, hashTarget } from './hall-reader.js';
 
@@ -16,10 +17,7 @@ function clearReader() {
 
 async function route({ focus = false } = {}) {
   const pathname = routePath(location.pathname);
-  if (/^\/quality\/?$/.test(pathname || '')) {
-    history.replaceState(null, '', sitePath('/'));
-    return route({ focus });
-  }
+  const isQuality = /^\/quality\/?$/.test(pathname || '');
   clearReader();
   state.controller?.abort();
   state.controller = new AbortController();
@@ -27,13 +25,14 @@ async function route({ focus = false } = {}) {
   const generation = ++state.generation;
   const chapterMatch = /^\/chapters\/(ch\d{2})\/?$/i.exec(pathname || '');
   const isHome = pathname === '/';
-  const view = chapterMatch ? 'reader' : 'home';
+  const view = chapterMatch ? 'reader' : isQuality ? 'quality' : 'home';
   document.body.dataset.view = view;
   document.title = staticMode ? '适航资源馆 · 在线验收版' : '适航离线资源馆';
   main.setAttribute('aria-busy', 'true');
   if (state.overview) renderRail(state.overview);
   try {
     if (chapterMatch) await renderReader(chapterMatch[1].toLowerCase(), signal, generation);
+    else if (isQuality) await renderQuality(signal, generation);
     else if (isHome) await renderHome(signal, generation);
     else main.replaceChildren(empty('页面不存在', '请从资源总览选择章节或资料。', link('返回资源总览', '/', { class: 'button' })));
     if (generation !== state.generation) return;

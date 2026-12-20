@@ -4,8 +4,10 @@ from __future__ import annotations
 import csv
 import json
 import re
-from collections import defaultdict
 from pathlib import Path
+
+from .review_evidence import (approved, approved_source, complete_approval, current_documents,
+                              current_ledger, evidence_refs, location_matches, source_snapshot)
 
 
 STATUSES = {"pending", "approved", "rejected", "update_required"}
@@ -29,17 +31,20 @@ def load_review_ledger(root: Path):
     errors = []
     latest = {}
     for index, row in enumerate(rows, start=2):
-        if row["review_status"] not in STATUSES:
-            errors.append(f"review-ledger.csv:{index}: invalid status")
+        if None in row or any(value is None for value in row.values()):
+            errors.append(f"review-ledger.csv:{index}: invalid row")
             continue
         if not row["entity_type"].strip() or not row["entity_id"].strip():
             errors.append(f"review-ledger.csv:{index}: entity required")
             continue
-        if row["review_status"] == "approved" and not all(row[field].strip() for field in
-                                                             ("reviewer", "reviewed_at", "basis_source_ids")):
-            errors.append(f"review-ledger.csv:{index}: approved record needs reviewer/date/basis")
-            continue
+        # An invalid last row must never leave the previous approval in effect.
         latest[(row["entity_type"], row["entity_id"])] = {**row, "line": index}
+        if row["review_status"] not in STATUSES | {"revoked"}:
+            errors.append(f"review-ledger.csv:{index}: invalid status")
+        if row["review_status"] == "approved" and not complete_approval(row):
+            errors.append(f"review-ledger.csv:{index}: approved record needs reviewer, timestamp, basis and fingerprint")
+    if errors:
+        latest.clear()
     return rows, latest, errors
 
 
@@ -59,7 +64,15 @@ def _refs(value, source_ids, chapter_id, errors, label):
         if not isinstance(locator, str):
             errors.append(f"{label}: invalid source locator")
             continue
-        result.append({"source_id": ref["source_id"], "source_locator": locator.strip()})
+        role = ref.get("role", "evidence")
+        quote = ref.get("quote", "")
+        if role not in {"navigation", "evidence"} or not isinstance(quote, str):
+            errors.append(f"{label}: invalid evidence role or quote")
+            continue
+        if role == "navigation" and quote:
+            errors.append(f"{label}: navigation cannot contain quotations")
+            continue
+        result.append({**ref, "source_locator": locator.strip()})
     return result
 
 
@@ -67,7 +80,6 @@ def load_knowledge_maps(root: Path, chapters: list[dict], documents: list[dict],
     """Load drafts and validate them without altering the fixed chapter CSVs."""
     root = Path(root)
     by_chapter = {chapter["id"]: chapter for chapter in chapters}
-    doc_by_source = {doc["source_id"]: doc for doc in documents}
     if ledger is None:
         _, ledger, errors = load_review_ledger(root)
     else:
@@ -88,7 +100,9 @@ def load_knowledge_maps(root: Path, chapters: list[dict], documents: list[dict],
         except json.JSONDecodeError:
             errors.append(f"{chapter_id}: knowledge map is invalid JSON")
             continue
-        if payload.get("chapter_id") != chapter_id or not isinstance(payload.get("version"), str):
+        if (not isinstance(payload, dict) or payload.get("chapter_id") != chapter_id
+                or not isinstance(payload.get("version"), str) or not payload["version"].strip()
+                or not isinstance(payload.get("nodes"), list) or not isinstance(payload.get("relations"), list)):
             errors.append(f"{chapter_id}: invalid knowledge map identity")
             continue
         if payload.get("review_status") not in STATUSES:
@@ -124,46 +138,54 @@ def load_knowledge_maps(root: Path, chapters: list[dict], documents: list[dict],
     return maps, ledger, errors
 
 
-def _approved(item: dict, entity_type: str, ledger: dict):
-    record = ledger.get((entity_type, item.get("knowledge_node_id") or item.get("knowledge_relation_id") or item.get("chapter_id")))
-    return item.get("review_status") == "approved" and record and record["review_status"] == "approved"
+def _public_entity(item, kind, version, ledger, documents):
+    refs = evidence_refs(item)
+    if not refs or not approved(kind, item, ledger, documents, version):
+        return None
+    checked = []
+    for ref in refs:
+        sid = ref["source_id"]
+        doc = documents.get(sid)
+        if not approved_source(sid, ledger, documents) or not location_matches(ref, doc):
+            return None
+        snapshot = source_snapshot(doc)
+        checked.append({**ref, "canonical_id": doc.get("canonical_id", ""),
+                        "document_code": doc["document_code"], "url": doc["url"],
+                        "original_sha256": snapshot["original_sha256"],
+                        "body_sha256": snapshot["body_sha256"]})
+    return {**item, "source_refs": checked}
+
+
+def _unpublished(chapter_id):
+    return {"chapter_id": chapter_id, "available": False, "message": "章节知识导图暂未发布。"}
 
 
 def public_map(payload: dict | None, ledger: dict, documents: dict):
-    """Expose only professionally approved nodes and traceable source references."""
-    if not payload or not _approved(payload, "knowledge_map", ledger):
-        return {"chapter_id": payload.get("chapter_id") if payload else "", "available": False,
-                "message": "章节知识导图暂未发布。"}
+    """Require current approvals for the map, each entity and each cited source."""
+    if (not payload or not payload.get("version") or not isinstance(payload.get("nodes"), list)
+            or not isinstance(payload.get("relations"), list) or not approved("knowledge_map", payload, ledger, documents)):
+        return _unpublished(payload.get("chapter_id") if payload else "")
+    version = payload["version"]
     nodes = []
     for node in payload["nodes"]:
-        if not _approved(node, "knowledge_node", ledger):
-            continue
-        refs = [ref for ref in node["source_refs"] if ref["source_locator"] and
-                documents.get(ref["source_id"], {}).get("document_status") == "effective" and
-                documents.get(ref["source_id"], {}).get("content_kind") in {"fulltext", "extracted"} and
-                documents.get(ref["source_id"], {}).get("review_status") == "approved"]
-        if refs:
-            nodes.append({**node, "source_refs": refs})
+        visible = _public_entity(node, "knowledge_node", version, ledger, documents)
+        if visible:
+            nodes.append(visible)
+    if not nodes:
+        return _unpublished(payload["chapter_id"])
     node_ids = {node["knowledge_node_id"] for node in nodes}
     relations = []
-    for relation in payload["relations"]:
-        if not _approved(relation, "knowledge_relation", ledger):
-            continue
-        refs = [ref for ref in relation["source_refs"] if ref["source_locator"] and
-                documents.get(ref["source_id"], {}).get("document_status") == "effective" and
-                documents.get(ref["source_id"], {}).get("content_kind") in {"fulltext", "extracted"} and
-                documents.get(ref["source_id"], {}).get("review_status") == "approved"]
-        if relation["from_node_id"] in node_ids and relation["to_node_id"] in node_ids and refs:
-            relations.append({**relation, "source_refs": refs})
-    if not nodes:
-        return {"chapter_id": payload["chapter_id"], "available": False, "message": "章节知识导图暂未发布。"}
+    for edge in payload["relations"]:
+        if edge["from_node_id"] in node_ids and edge["to_node_id"] in node_ids:
+            visible = _public_entity(edge, "knowledge_relation", version, ledger, documents)
+            if visible:
+                relations.append(visible)
     return {"chapter_id": payload["chapter_id"], "title": payload.get("title", "章节知识导图"),
-            "version": payload["version"], "available": True, "nodes": nodes, "relations": relations}
+            "version": version, "available": True, "nodes": nodes, "relations": relations}
 
 
-def node_context(payload: dict | None, node_id: str, ledger: dict, documents: dict):
-    visible = public_map(payload, ledger, documents)
-    if not visible.get("available"):
+def _context(visible, node_id):
+    if not visible or not visible.get("available"):
         return None
     node = next((item for item in visible["nodes"] if item["knowledge_node_id"] == node_id), None)
     if not node:
@@ -171,6 +193,51 @@ def node_context(payload: dict | None, node_id: str, ledger: dict, documents: di
     related = [edge for edge in visible["relations"] if node_id in (edge["from_node_id"], edge["to_node_id"])]
     return {"node": node, "relations": related, "question_context": {
         "chapter_id": visible["chapter_id"], "knowledge_node_id": node_id, "name": node["name"],
-        "allowed_sources": [{**ref, "canonical_id": documents[ref["source_id"]].get("canonical_id", "")}
-                            for ref in node["source_refs"]]
+        "allowed_sources": node["source_refs"]
     }}
+
+
+def node_context(payload: dict | None, node_id: str, ledger: dict, documents: dict):
+    return _context(public_map(payload, ledger, documents), node_id)
+
+
+def reviewed_map(db, chapter_id, *, ledger=None, documents=None):
+    """Re-evaluate current ledger and source data, ignoring the cached public snapshot."""
+    row = db.execute("SELECT * FROM knowledge_maps WHERE chapter_id=?", (chapter_id,)).fetchone()
+    if not row:
+        if not db.execute("SELECT 1 FROM chapters WHERE id=?", (chapter_id,)).fetchone():
+            return None
+        return _unpublished(chapter_id)
+    if row["review_status"] != "approved":
+        return _unpublished(chapter_id)
+    payload = json.loads(row["payload"])
+    if payload.get("chapter_id") != chapter_id or row["version"] != payload.get("version"):
+        return _unpublished(chapter_id)
+    # Reject inconsistent normalized rows, e.g. a withdrawn node in an old chapter snapshot.
+    for key, table, field in (("nodes", "knowledge_nodes", "knowledge_node_id"),
+                              ("relations", "knowledge_relations", "knowledge_relation_id")):
+        rows = db.execute(f"SELECT * FROM {table} WHERE chapter_id=?", (chapter_id,))
+        normalized = {item[field]: item for item in rows}
+        for entity in payload[key]:
+            stored = normalized.get(entity[field])
+            if (not stored or stored["review_status"] != entity["review_status"]
+                    or json.loads(stored["payload"]) != entity):
+                return _unpublished(chapter_id)
+    for collection, kind, field in (("nodes", "knowledge_node", "knowledge_node_id"),
+                                    ("relations", "knowledge_relation", "knowledge_relation_id")):
+        for entity in payload[collection]:
+            recorded = db.execute("SELECT source_id,source_locator FROM knowledge_source_refs "
+                                  "WHERE entity_type=? AND entity_id=?", (kind, entity[field]))
+            if {tuple(row) for row in recorded} != {(ref["source_id"], ref["source_locator"])
+                                                    for ref in entity["source_refs"]}:
+                return _unpublished(chapter_id)
+    if ledger is None:
+        ledger = current_ledger(db)
+    if documents is None:
+        documents = current_documents(db, chapter_id)
+    return public_map(payload, ledger, documents)
+
+
+def reviewed_node(db, node_id):
+    row = db.execute("SELECT chapter_id FROM knowledge_nodes WHERE knowledge_node_id=?", (node_id,)).fetchone()
+    return _context(reviewed_map(db, row["chapter_id"]), node_id) if row else None

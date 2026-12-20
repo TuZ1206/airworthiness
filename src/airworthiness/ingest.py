@@ -8,6 +8,8 @@ from copy import deepcopy
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .bindings import can_share, load_bindings, source_binding_matches
+from .extraction_risks import flag_risks
 from .locators import resolve_terms
 from .reading import clean_extracted_text
 
@@ -57,31 +59,29 @@ def acquisition_reason(entry):
     return entry.get("note") or ("自动采集未取得可确认的正文，需人工核对。" if error else "")
 
 
-def source_binding_matches(row, entry):
-    return entry.get("source_sha256") == row["sha256"] and entry.get("landing_url") == row["url"]
-
-
 def uploaded_provenance(original, row):
     pdf_hash = re.search(r"原PDF\s*SHA-256[：:]\s*([0-9a-fA-F]{64})", original)
     pdf_url = re.search(r"https?://[^\s)<>]+\.pdf", original, re.I)
     return {"source_id": row["source_id"], "markdown_sha256": row["sha256"], "pdf_sha256": pdf_hash[1].lower() if pdf_hash else "", "pdf_url": pdf_url[0] if pdf_url else "", "crawled_at": row["crawled_at"], "method": "uploaded-source"}
 
 
-def share_originals(documents):
-    """Reuse only exact official-URL matches; never merge merely similar titles."""
+def share_originals(documents, links=None):
+    """Refuse ambiguous donors and preserve each independent registration."""
     groups = defaultdict(list)
     for doc in documents:
-        groups[doc["url"]].append(doc)
-    for group in groups.values():
-        originals = [x for x in group if x["content_kind"] in {"fulltext", "extracted"}]
-        if not originals:
+        if doc["content_kind"] in {"fulltext", "extracted"}:
+            groups[doc["url"]].append(doc)
+    for doc in documents:
+        if doc["content_kind"] != "excerpt":
             continue
-        donor = max(originals, key=lambda x: len(x["body"]))
-        for doc in group:
-            if doc["content_kind"] in {"excerpt", "metadata"}:
-                doc.update(body=donor["body"], content_kind=donor["content_kind"], reused_from=donor["source_id"])
-                doc["extraction_note"] = f"与 {donor['source_id']} 的官方链接完全一致，复用其已保存正文。" + donor["extraction_note"]
-                doc["body_provenance"] = donor.get("body_provenance", {"source_id": donor["source_id"], "sha256": donor.get("sha256", ""), "acquisition": donor["acquisition"]})
+        pin = (links or {}).get(doc["source_id"])
+        candidates = [x for x in groups[doc["url"]] if can_share(doc, x, pin)]
+        if not candidates or len({x["body"] for x in candidates}) != 1:
+            continue
+        donor = min(candidates, key=lambda x: x["source_id"])
+        doc.update(body=donor["body"], content_kind=donor["content_kind"], reused_from=donor["source_id"])
+        doc["extraction_note"] = f"与 {donor['source_id']} 的版本和原件一致，复用其已保存正文。" + donor["extraction_note"]
+        doc["body_provenance"] = deepcopy(donor.get("body_provenance") or donor["uploaded_provenance"])
 
 
 def attach_guides(chapters, documents, chapter_root, errors):
@@ -146,6 +146,7 @@ def load_inputs(root):
     if "sources" in manifest:
         manifest = manifest["sources"]
     documents, terms, errors, issues = [], [], [], []
+    bindings = load_bindings(root)
     ids = set()
     for chapter in chapters:
         folder = chapter_root / chapter["id"]
@@ -178,12 +179,14 @@ def load_inputs(root):
             body_provenance = provenance
             note = {"excerpt": "当前为整理摘录，不替代官方原文。", "metadata": "当前仅有文件状态或登记信息，未取得受控全文。", "extracted": "由已上传的官方附件机械提取，版式、表格与完整性仍需校对。"}[kind]
             usable = bool(entry.get("path") and entry.get("content_kind") in {"fulltext", "extracted"})
-            if usable and not source_binding_matches(row, entry):
+            if (usable or sid in bindings) and not source_binding_matches(row, entry, bindings.get(sid), original):
                 usable = False
                 note += " 来源记录已更新，旧采集正文暂不采用，需重新获取并核对。"
                 entry = dict(entry, applied=False, skip_reason="source_binding_changed")
                 issues.append({"source_id": sid, "kind": "stale_acquisition", "message": "采集记录与当前来源哈希或链接不一致，已回退到上传文档。"})
-            if usable:
+            elif sid in bindings:
+                entry = dict(entry, binding_checked=True)
+            if usable or (entry.get("binding_checked") and entry.get("path")):
                 acquired = (root / entry["path"]).resolve()
                 allowed_root = (root / "data/acquired").resolve()
                 if not acquired.is_relative_to(allowed_root) or not acquired.is_file():
@@ -194,7 +197,7 @@ def load_inputs(root):
                     content = acquired.read_bytes()
                     if hashlib.sha256(content).hexdigest() != entry.get("sha256"):
                         errors.append(f"{sid}: acquired document SHA-256 mismatch")
-                    else:
+                    elif usable:
                         body = body_only(content.decode("utf-8-sig"))
                         kind = entry["content_kind"]
                         note = entry.get("note") or "已获取官方正文；自动提取的版式、表格与完整性待人工校对。"
@@ -247,7 +250,9 @@ def load_inputs(root):
     for doc in documents:
         # Keep the original issue message AND its resolution/evidence in SQLite.
         doc["resolved_issues"] = resolved_by_source[doc["source_id"]]
-    share_originals(documents)
+    share_path = root / "data/verification/shared-originals.json"
+    share_originals(documents, json.loads(share_path.read_text(encoding="utf-8")) if share_path.exists() else {})
+    flag_risks(documents)
     terms_by_source = defaultdict(list)
     for term in terms:
         terms_by_source[term["source_id"]].append(term)

@@ -4884,27 +4884,27 @@
   },
   "CH04-S011": {
     "content_kind": "metadata",
-    "path": "data/acquired/documents/75fbfe3281c46ceaede190d3f1638c46b1bc9ac82c605fed824a04e7fa10a9da.md",
-    "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=wewep9AmA7A%3D%3D&mode=p",
-    "landing_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=wewep9AmA7A%3D%3D&mode=p",
-    "sha256": "c1ce1fb63fbba2bfef1ae9ea4ecffaa20d24b5e1beda690e1134e226bee07870",
-    "crawled_at": "2026-10-13T08:32:22+00:00",
-    "method": "html:metadata",
+    "path": "data/acquired/documents/55842f6fc621ff5f5def14efcf5336a4151a7f84a4b2a337280a7120f93c22a3.md",
+    "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=55B3892F9607336AE06397BE0A0A4BF9",
+    "landing_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=55B3892F9607336AE06397BE0A0A4BF9",
+    "sha256": "1138032d4e21b148312de48c5c8304dffba220a5e4463235cdab1009f67621c4",
+    "crawled_at": "2026-12-20T14:28:48+00:00",
+    "method": "html:samr-basic-info",
     "page_count": 0,
-    "note": "机械采集结果，待核验；抓取成功不等于专业审核或批准。 国家标准平台状态页，仅为标准元数据，不是标准正文。 保留并共享同一官方URL的已保存正文。",
+    "note": "仅提取全国标准信息公共服务平台的版本信息，未收录标准正文。",
     "error": "",
-    "original_sha256": "447d4f375dc9ae3ed873b7488a4a7bf2d53205fc94278ab4d867bc0fb4e7ea77",
+    "original_sha256": "fffb27407a0608996cd84c6c60ada26bbc8f2c394e67938ceaee78ef4bab6457",
     "review_status": "pending",
     "attempts": [
       {
-        "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=wewep9AmA7A%3D%3D&mode=p",
-        "actual_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=wewep9AmA7A%3D%3D&mode=p",
+        "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=55B3892F9607336AE06397BE0A0A4BF9",
+        "actual_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=55B3892F9607336AE06397BE0A0A4BF9",
         "status": "retrieved"
       }
     ],
-    "text_chars": 19,
+    "text_chars": 88,
     "non_text_elements": 0,
-    "source_sha256": "1bd877d1ec67f3af9dfd854f5684ca1bb6817da33e6c9398731ddeebca35377b"
+    "source_sha256": "03b04196adc642345a3f17173b8e8cdabab8ea3cd9bd3e541689c315e08dfb8c"
   },
   "CH05-S001": {
     "title": "运输类飞机适航标准（CCAR-25-R4，主文与附录）",

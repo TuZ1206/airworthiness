@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -105,11 +106,22 @@ class StaticExportTests(unittest.TestCase):
                              "Bounded static exporter is not implemented")
         self.module = importlib.import_module("airworthiness.static_export")
         self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
+        self.addCleanup(self.cleanup_output)
         self.work = Path(self.temp.name).resolve()
         self.root = self.work / "source"
         self.output = self.work / "published"
         make_inputs(self.root)
+
+    def cleanup_output(self):
+        # A just-written large PDF can briefly be locked by a Windows file scanner.
+        for attempt in range(6):
+            try:
+                self.temp.cleanup()
+                return
+            except PermissionError as exc:
+                if getattr(exc, "winerror", None) != 32 or attempt == 5:
+                    raise
+                time.sleep(0.1 * 2**attempt)
 
     def export(self, **kwargs):
         return self.module.export_site(self.root, self.output, **kwargs)
@@ -120,6 +132,22 @@ class StaticExportTests(unittest.TestCase):
         self.assertIn("结构特性目录", page)
         self.assertIn("/airworthiness/chapters/ch01/?source=CH01-S001", page)
         self.assertTrue((self.output / "static/properties-preview.css").is_file())
+
+    def test_property_directory_keeps_noncurrent_versions_and_review_separate(self):
+        path = self.root / "data/chapters/ch01/sources.csv"
+        rows = ingest.read_csv(path)
+        rows[0].update(document_status="abolished", review_status="rejected")
+        rows[1].update(document_status="unknown", review_status="pending")
+        write_csv(path, ingest.SOURCE_FIELDS, rows)
+        self.export()
+        soup = BeautifulSoup((self.output / "properties/index.html").read_text(encoding="utf-8"), "html.parser")
+        links = soup.select(".property-group li a")
+        self.assertEqual([link.select_one(".index-code").get_text() for link in links],
+                         ["CH02-S003", "CH01-S002", "CH01-S001"])
+        for link, labels in [(links[1], ["效力未确认", "待专业审核", "CCAR-2"]),
+                             (links[2], ["已废止", "专业审核未通过", "CCAR-1"])]:
+            for label in labels:
+                self.assertIn(label, link.get_text())
 
     def read_json(self, name):
         return json.loads((self.output / name).read_text(encoding="utf-8"))
@@ -168,7 +196,7 @@ class StaticExportTests(unittest.TestCase):
             self.assertIsNotNone(soup.select_one("#chapter-rail"))
             self.assertEqual(soup.select_one("a.brand")["href"], "/team/airworthiness/")
             self.assertIsNone(soup.select_one('.main-nav'))
-            self.assertIsNone(soup.select_one('a[href="/team/airworthiness/quality/"]'))
+            self.assertIsNotNone(soup.select_one('a[data-route][href="/team/airworthiness/quality/"]'))
             for node in soup.select("[href], [src]"):
                 value = node.get("href", node.get("src"))
                 if value.startswith("/"):

@@ -3,7 +3,8 @@ import { readingHTML, highlight, reflowExtractedBlocks, structureExtractedTables
 import { createDocumentView } from './hall-document-view.js';
 import { renderChapterGraph } from './hall-graph.js';
 import { renderKnowledgeMap } from './hall-knowledge-map.js';
-import { staticMode } from './hall-core.js';
+import { staticMode, sourceLabels, sourceStatus } from './hall-core.js';
+import { statusRank } from './hall-static.js';
 
 function readerPanel(className, title, content) {
   return el('details', { class: className, open: !mobile.matches }, el('summary', { class: 'panel-summary' }, title), content);
@@ -34,7 +35,7 @@ function renderChapterGuide(chapter) {
       const doc = docs.get(sourceId);
       if (!doc) continue;
       sources.append(el('li', { class: 'guide-source' },
-        link([el('span', { class: 'guide-source-id' }, sourceId), el('span', { class: 'guide-source-title' }, doc.title),
+        link([el('span', { class: 'guide-source-id' }, sourceId), el('span', { class: 'guide-source-title' }, doc.title, sourceStatus(doc)),
           el('span', { 'aria-hidden': 'true' }, '↗')], resourceURL(doc), { class: 'guide-source-link' }),
         typeof ref === 'object' && ref.locator ?
           el('p', { class: 'guide-locator' }, `正文定位线索：${ref.locator}`) : null,
@@ -61,7 +62,7 @@ function renderReaderSidebar(container, chapter, selectedSource, chapters, toc) 
   const switcher = el('select', { id: 'reader-chapter', class: 'chapter-switch', 'aria-label': '切换章节' });
   updateChapterSelect(switcher, chapters.length ? chapters : [chapter], chapter.id, false);
   switcher.addEventListener('change', () => navigate(chapterURL(switcher.value, '', query())));
-  const documents = list(chapter.documents);
+  const documents = [...list(chapter.documents)].sort((a, b) => statusRank(a) - statusRank(b));
   const files = el('ul', { class: 'file-list' });
   const fileCount = el('span', {}, count(documents.length));
   const filter = el('input', { id: 'file-search', type: 'search', class: 'file-filter', placeholder: '筛选本章文件', 'aria-label': '筛选本章文件', autocomplete: 'off' });
@@ -70,7 +71,7 @@ function renderReaderSidebar(container, chapter, selectedSource, chapters, toc) 
     const shown = documents.filter(doc => `${doc.source_id} ${doc.title} ${doc.document_code || ''}`.toLocaleLowerCase().includes(term));
     fileCount.textContent = term ? `${shown.length} / ${documents.length}` : count(documents.length);
     files.replaceChildren(...shown.map(doc => el('li', {}, link([
-      el('span', { class: 'file-id' }, doc.source_id), el('span', {}, doc.title)
+      el('span', { class: 'file-id' }, doc.source_id), el('span', {}, doc.title), sourceStatus(doc)
     ], resourceURL({ ...doc, chapter_id: doc.chapter_id || chapter.id }), {
       class: 'file-link', 'aria-current': doc.source_id === selectedSource ? 'page' : null
     }))));
@@ -123,6 +124,9 @@ function renderGlossary(container, entries, chapter) {
       item.group ? el('div', { class: 'term-group' }, item.group) : null,
       el('h3', {}, item.term), el('p', {}, item.definition || '释义尚待补充。'),
       item.source_id ? link(`来源 ${item.source_id} ↗`, glossaryTarget(item, chapter), { class: 'term-source' }) : null,
+      el('p', { class: 'locator-kind' }, item.locator_status === 'verified_clause' ? '引文已定位到条款' :
+        item.locator_status === 'text_match' ? '正文关键词匹配' : '仅定位来源',
+        item.definition_verified ? ' · 释义已核验' : ' · 释义待核验'),
       ['text_match', 'verified_clause'].includes(item.locator_status) && item.locator_evidence ?
         el('p', { class: 'locator-evidence' }, `原文片段：${item.locator_evidence}`) : null)));
     if (!filtered.length) rows.append(el('p', { class: 'sidebar-empty' }, term ? '没有匹配的术语。' : '当前内容暂无关联术语。'));
@@ -176,17 +180,37 @@ function originalPDFs(doc) {
     .map(item => ({ url: item.url, label: typeof item.label === 'string' ? item.label : '' }));
 }
 
+function standardLink(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' && ['openstd.samr.gov.cn', 'hbba.sacinfo.org.cn'].includes(url.hostname)) {
+      return officialLink(value, '标准查阅入口 ↗');
+    }
+  } catch { /* An unverified address must not be presented as official. */ }
+  return null;
+}
+
 function documentNotice(doc) {
   const messages = {
     extracted: '文字版仅供检索；图表、公式和分页请以官方原件为准。',
     excerpt: '此处为内容摘要，完整条文请查看官方来源。',
-    metadata: '请通过官方来源查阅原文。'
+    metadata: '仅有标准登记或状态信息，不能据此引用技术条款。请通过官方来源查阅原文。'
   };
   if (doc.content_kind === 'extracted' && originalPDFs(doc).length) {
     messages.extracted = '可阅读 PDF 原件；文字版仅供检索。';
   }
-  if (!messages[doc.content_kind]) return null;
-  return el('aside', { class: 'content-notice' }, el('p', {}, messages[doc.content_kind]));
+  const note = doc.extraction_note || '';
+  const finding = doc.extraction_risk;
+  const locations = list(finding?.locations);
+  const risk = finding || /OCR|扫描|丢失|缺失|错字|乱码|未识别|可疑字符|残缺|未合并|未提取|未完整/.test(note);
+  const caution = doc.content_kind === 'metadata' ? doc.access_note || note : finding?.warning || (risk ? note : '');
+  if (!messages[doc.content_kind] && !caution) return null;
+  return el('aside', { class: `content-notice${risk ? ' needs-check' : ''}` },
+    messages[doc.content_kind] ? el('p', {}, messages[doc.content_kind]) : null,
+    caution ? el('p', {}, finding?.kind ? el('strong', {}, finding.kind, ' · ') : null, caution) : null,
+    locations.length ? el('details', { class: 'risk-locations' },
+      el('summary', {}, `查看 ${locations.length} 处核查位置`), el('p', {}, locations.join('、'))) : null,
+    standardLink(doc.standard_access_url));
 }
 
 function metadataEvidenceLink(value, index) {
@@ -227,6 +251,7 @@ function provenanceDetails(doc) {
   const fields = [
     ['正文来源编号', source.source_id || doc.source_id],
     ['采集时间', source.crawled_at || doc.crawled_at || '未记录'],
+    ['采集说明', doc.extraction_note || '未记录'],
     ['当前正文 Markdown SHA-256', source.markdown_sha256 || doc.sha256 || '未记录'],
     ['原始附件／页面 SHA-256', source.pdf_sha256 || source.original_sha256 || '未取得原始字节哈希']
   ];
@@ -246,6 +271,8 @@ function documentFacts(doc) {
   const facts = [
     ['资料标识', doc.source_id],
     ['文件文号', doc.document_code || '未注明'],
+    ['台账效力', sourceLabels(doc).effect],
+    ['专业审核', sourceLabels(doc).review],
     ['发布日期', doc.publish_date || '未注明'],
     ['官方来源', officialLink(doc.url, '打开官方原始页面 ↗') || '未提供可用的官方链接']
   ];
@@ -320,7 +347,10 @@ async function renderReader(chapterId, signal, generation) {
       isDoc ? link(`第 ${chapterNumber(chapter.id)} 章`, chapterURL(chapter.id)) : el('span', {}, `第 ${chapterNumber(chapter.id)} 章`),
       el('span', { class: 'breadcrumb-divider', 'aria-hidden': 'true' }, '/'), el('span', {}, isDoc ? doc.source_id : '本章导读')),
     el('p', { class: 'eyebrow' }, isDoc ? doc.source_id : `CHAPTER ${chapterNumber(chapter.id)} / READING GUIDE`), heading,
-    isDoc ? el('p', { class: 'document-meta' }, doc.document_code || doc.source_id, ' · ', doc.publish_date || '发布日期待核对') : null,
+    isDoc ? sourceStatus(doc, { reader: true }) : null,
+    isDoc ? el('p', { class: 'document-meta' }, doc.publish_date || '发布日期待核对',
+      doc.document_status !== 'effective' && doc.title ? link('查找同名有效登记 ↗',
+        `/?status=effective&q=${encodeURIComponent(doc.title.replace(/历史版本$/, ''))}#resources`) : null) : null,
     isDoc ? el('details', { class: 'document-details' }, el('summary', {}, '文件信息、来源与校验记录'),
       documentFacts(doc), provenanceDetails(doc)) : null,
     isDoc ? documentNotice(doc) : null,
@@ -329,7 +359,7 @@ async function renderReader(chapterId, signal, generation) {
       el('div', {}, readerTools(content.root, query()), content.root));
   const related = isDoc ? list(doc.related_sources) : [];
   if (related.length) inner.append(el('section', { class: 'related-sources', 'aria-label': '相关资料' }, el('h2', {}, '继续阅读 · 相关资料'),
-    related.map(item => link([item.title || item.source_id, el('small', {}, `${item.source_id} · ${item.chapter_title || item.chapter_id || ''}`)], resourceURL(item)))));
+    related.map(item => link([item.title || item.source_id, sourceStatus(item), el('small', {}, `${item.source_id} · ${item.chapter_title || item.chapter_id || ''}`)], resourceURL(item)))));
   const knowledgeMap = renderKnowledgeMap(chapter.knowledge_map, chapter, isDoc);
   if (knowledgeMap) inner.append(knowledgeMap);
   const graph = renderChapterGraph(chapter, isDoc);
@@ -340,8 +370,8 @@ async function renderReader(chapterId, signal, generation) {
   pane.setAttribute('aria-busy', 'false');
   renderReaderSidebar(sidebar, chapter, sourceId, chapters, content.toc);
   renderGlossary(glossary, isDoc ? doc.glossary : chapter.glossary, chapter);
-  document.title = `${title} · ${staticMode ? '适航法规资源馆' : '适航离线资源馆'}`;
-  announcer.textContent = `已打开${isDoc ? '资料' : '章节导读'}：${title}`;
+  document.title = `${isDoc ? sourceLabels(doc).effect + ' · ' : ''}${title} · ${staticMode ? '适航法规资源馆' : '适航离线资源馆'}`;
+  announcer.textContent = isDoc ? `已打开资料 ${title}，${sourceLabels(doc).effect}，${sourceLabels(doc).review}` : `已打开章节导读 ${title}`;
   state.pane = pane;
   state.scrollKey = `airworthiness:reading:${chapter.id}:${sourceId || 'guide'}`;
   pane.addEventListener('scroll', scheduleSave, { passive: true });

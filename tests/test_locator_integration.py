@@ -14,6 +14,7 @@ from bs4 import BeautifulSoup
 
 from airworthiness import catalog, ingest
 from airworthiness.app import create_app
+from airworthiness.property_index import FIELDS as PROPERTY_FIELDS
 from airworthiness.locators import resolve_terms
 from airworthiness.reading import render_document
 
@@ -47,6 +48,17 @@ def make_inputs(root, alias=False):
                          document_status="effective", publish_date="2026-01-01", url=url,
                          sha256=hashlib.sha256(path.read_bytes()).hexdigest(), crawled_at="2026-01-02", review_status="pending"))
     write_csv(chapter / "sources.csv", ingest.SOURCE_FIELDS, rows)
+    # Exercise the same index dependencies as a full build without relying on repository data.
+    write_csv(chapter / "nodes.csv",
+              "node_id,chapter_id,label,name,code,summary,display_type,source_id,source_locator,priority,review_status".split(","), [])
+    write_csv(chapter / "relations.csv",
+              "relation_id,from_node_id,type,to_node_id,source_id,evidence,review_status".split(","), [])
+    properties = root / "data/property-index"
+    properties.mkdir(parents=True)
+    write_csv(properties / "source-map.csv", PROPERTY_FIELDS, [
+        dict(source_id=row["source_id"], property_id="general", sort_order=str(i),
+             mapping_status="pending", mapping_note="测试") for i, row in enumerate(rows, 1)
+    ])
     terms = []
     for number, (term, source, quote) in enumerate((("适航证", "CH01-S002", ""), ("外部术语", "CH01-S003", ""), ("适航证", "CH01-S001", QUOTE)), 1):
         terms.append(dict(term_id=f"CH01-T{number:03}", term=term, aliases="", definition="编辑释义，未经核验。",
@@ -90,7 +102,14 @@ class LocatorIntegrationTests(unittest.TestCase):
         self.original_terms = make_inputs(self.root)
         self.db = self.root / "catalog.sqlite3"
 
+    def align_version(self):
+        path = self.root / "data/chapters/ch01/sources.csv"
+        rows = ingest.read_csv(path)
+        rows[1]["document_code"] = rows[0]["document_code"]
+        write_csv(path, ingest.SOURCE_FIELDS, rows)
+
     def test_resolves_against_shared_body_without_changing_csv_evidence(self):
+        self.align_version()
         paths = list((self.root / "data").rglob("*.csv"))
         before = {path: path.read_bytes() for path in paths}
         _, docs, terms, errors, _ = ingest.load_inputs(self.root)
@@ -114,12 +133,12 @@ class LocatorIntegrationTests(unittest.TestCase):
     def test_metadata_runs_before_sharing_and_preserves_resolved_issue_records(self):
         save_findings(self.root, [code_finding(2)])
         share = ingest.share_originals
-        def checked_share(documents):
+        def checked_share(documents, links=None):
             target = next(doc for doc in documents if doc["source_id"] == "CH01-S002")
             self.assertEqual(target["document_code"], "TEST-1")
             self.assertEqual(target["content_kind"], "excerpt")
             self.assertEqual(target["metadata_verification"][0]["application"], "corrected")
-            share(documents)
+            share(documents, links)
         with patch.object(ingest, "share_originals", side_effect=checked_share) as sharing:
             _, docs, terms, errors, issues = ingest.load_inputs(self.root)
         sharing.assert_called_once()
@@ -160,6 +179,7 @@ class LocatorIntegrationTests(unittest.TestCase):
                     self.assertFalse(term['definition_verified'])
 
     def test_originals_and_archive_member_survive_sharing_and_sqlite(self):
+        self.align_version()
         path = self.root / "data/acquired/manifest.json"
         manifest = json.loads(path.read_text(encoding="utf-8"))
         fields = dict(originals=[
@@ -304,7 +324,7 @@ const location = {origin:'http://localhost', href:'http://localhost/chapters/ch0
 function el(tag, attrs={}, ...children) {
   return {tag, attrs, value:'', children:children.flat(Infinity).filter(x=>x!=null),
     append(...xs) { this.children.push(...xs); },
-    replaceChildren(...xs) { this.children=xs; }, addEventListener() {},
+    replaceChildren(...xs) { this.children=xs; }, addEventListener() {}, setAttribute(k,v) { this.attrs[k]=v; },
     get textContent() { return this.children.map(x=>typeof x==='object' ? x.textContent : String(x)).join(''); },
     set textContent(value) { this.children=[value]; }};
 }
@@ -317,12 +337,52 @@ const context = {URL, location, el, list, chapterURL, sourceChapter, link,
 vm.createContext(context);
 vm.runInContext(source, context);
 const core = fs.readFileSync(process.argv[1], 'utf8');
+vm.runInContext(core.slice(core.indexOf('const statuses ='), core.indexOf('const state =')), context);
+const home = fs.readFileSync(process.argv[1].replace('hall-core.js', 'hall-home.js'), 'utf8');
+vm.runInContext(home.replace(/^import .*;\r?$/gm, '').replace(/^export .*;\r?$/gm, ''), context);
 vm.runInContext(core.slice(core.indexOf('function safeURL('), core.indexOf('\nfunction badge(')), context);
 function walk(node) { return [node, ...node.children.flatMap(x=>typeof x==='object'?walk(x):[])]; }
 """
         result = subprocess.run([node, "-e", prelude + check, str(ROOT / "src/airworthiness/web/static/hall-core.js")], input=source, text=True,
                                 encoding="utf-8", capture_output=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_results_and_direct_reader_show_effect_version_and_independent_review(self):
+        self.run_js(r"""
+(async () => {
+  const root = el('main');
+  const doc = {source_id:'CH01-S001',chapter_id:'ch01',title:'同名文件',content_kind:'fulltext'};
+  location.search = '?source=CH01-S001';
+  location.hash = '#reading-clause-9';
+  Object.assign(context, {
+    URLSearchParams, main:root, resourceURL:()=>'/chapters/ch01?source=CH01-S001',
+    highlight:()=>[], query:()=>'', loading:()=>el('p'), renderRail(){},
+    overview:async()=>({chapters:[]}), record:async(_cache, id)=>id==='ch01'?{id}:doc,
+    readingHTML:()=>({root:el('div',{},'条款内容'),toc:[]}),
+    createDocumentView:({content})=>content, chapterNumber:()=>1,
+    renderChapterGraph(){}, renderKnowledgeMap(){}, renderReaderSidebar(){}, renderGlossary(){},
+    restoreReadingPosition(){}, observeTOC(){}, announcer:el('p'), staticMode:false,
+    state:{generation:1,disposers:[]}
+  });
+  context.mobile.addEventListener=()=>{};
+  for (const [effect, code, label, review, verdict] of [
+    ['abolished','AP-21-AA-2023-11R1','已废止','pending','待专业审核'],
+    ['unknown','HB 7736-2004','效力未确认','rejected','专业审核未通过'],
+    ['effective','AP-21-11R2','台账有效','pending','待专业审核']
+  ]) {
+    Object.assign(doc, {document_status:effect, document_code:code, review_status:review});
+    const card = context.resourceRow(doc, '');
+    await context.renderReader('ch01',{aborted:false},1);
+    const inner = walk(root).find(x=>x.attrs.class==='reading-inner');
+    const visible = inner.children.find(x=>x.attrs?.class?.startsWith('source-status '));
+    for (const node of [card, visible, context.documentFacts(doc)]) {
+      for (const value of [code,label,verdict]) assert.ok(node.textContent.includes(value),value);
+    }
+    if (effect==='abolished') assert.match(visible.textContent,/仅供历史查阅/);
+    if (effect==='unknown') assert.match(visible.textContent,/请先核对适用版本/);
+  }
+})().catch(error=>{console.error(error);process.exitCode=1;});
+""")
 
     def test_raw_and_prefixed_fragments_find_actual_reader_ids(self):
         self.run_js(r"""
@@ -348,7 +408,7 @@ context.renderReader('ch01', {aborted:false}, 1).then(()=>{
 }).catch(error=>{console.error(error); process.exitCode=1;});
 """)
 
-    def test_glossary_uses_real_location_without_processing_labels(self):
+    def test_glossary_distinguishes_text_match_from_verified_definition(self):
         self.run_js(r"""
 const root=el('div');
 context.renderGlossary(root, [{term:'适航证', definition:'编辑释义', source_id:'CH01-S002',
@@ -356,7 +416,7 @@ context.renderGlossary(root, [{term:'适航证', definition:'编辑释义', sour
   anchor_or_url:'/chapters/ch01?source=CH01-S002#clause-9'}], {id:'ch01'});
 const target=walk(root).find(x=>x.tag==='a');
 assert.equal(target.attrs.href, '/chapters/ch01?source=CH01-S002#reading-clause-9');
-assert.doesNotMatch(root.textContent, /关键词匹配|未核验.*释义/);
+assert.match(root.textContent, /正文关键词匹配.*释义待核验/);
 assert.match(root.textContent, /原文 <script> 不执行/);
 assert.equal(walk(root).some(x=>x.tag==='script'), false);
 """)
@@ -367,7 +427,7 @@ const root=el('div');
 context.renderGlossary(root, [{term:'术语', source_id:'CH01-S002', locator_status:'source_only',
   anchor_or_url:'#invented', original_anchor_or_url:'#invented'}], {id:'ch01'});
 assert.equal(walk(root).find(x=>x.tag==='a').attrs.href, '/chapters/ch01?source=CH01-S002');
-assert.doesNotMatch(root.textContent, /仅定位来源/);
+assert.match(root.textContent, /仅定位来源/);
 """)
 
     def test_reader_keeps_brief_official_original_notice(self):
@@ -375,7 +435,7 @@ assert.doesNotMatch(root.textContent, /仅定位来源/);
 const notice=context.documentNotice({content_kind:'extracted', extraction_note:'图片公式缺失说明',
   navigation_note:'自动阅读分段不代表原文条款'});
 assert.match(notice.textContent, /官方原件为准/);
-assert.doesNotMatch(notice.textContent, /图片公式缺失说明|自动阅读分段/);
+assert.match(notice.textContent, /图片公式缺失说明/);
 """)
 
     def test_local_pdf_button_uses_fixed_same_origin_endpoint_and_new_tab(self):
@@ -430,12 +490,32 @@ for(const originals of [undefined,[],[{label:'附录',url}]]) {
 }
 """)
 
+    def test_structured_extraction_risk_is_visible_without_matching_note_keywords(self):
+        self.run_js(r"""
+const notice=context.documentNotice({content_kind:'extracted', extraction_note:'通用说明',
+  extraction_risk:{kind:'项目符号或勾选框',warning:'勾选状态需核对原件',locations:['页 202','页 204']}});
+assert.match(notice.attrs.class,/needs-check/);
+assert.match(notice.textContent,/勾选状态需核对原件/);
+assert.match(notice.textContent,/页 202、页 204/);
+""")
+
+    def test_standard_access_links_use_verified_hosts(self):
+        self.run_js(r"""
+for (const url of ['https://openstd.samr.gov.cn/a', 'https://hbba.sacinfo.org.cn/b']) {
+  const notice=context.documentNotice({content_kind:'metadata',access_note:'待核对',standard_access_url:url});
+  assert.equal(walk(notice).find(x=>x.tag==='a').attrs.href, url);
+}
+for (const url of ['http://openstd.samr.gov.cn/a', 'https://openstd.samr.gov.cn.evil.test/a',
+  'https://name@hbba.sacinfo.org.cn/b','javascript:alert(1)']) assert.equal(context.standardLink(url),null);
+""")
+
     def test_metadata_with_original_points_to_official_source(self):
         self.run_js(r"""
 const notice=context.documentNotice({source_id:'CH01-S002', content_kind:'metadata', original_available:true,
   original_url:'/api/documents/CH01-S002/original', extraction_note:'扫描页面需对照'});
 assert.match(notice.textContent, /官方来源查阅原文/);
-assert.doesNotMatch(notice.textContent, /扫描页面需对照|待校对/);
+assert.match(notice.textContent, /扫描页面需对照/);
+assert.match(notice.textContent, /不能据此引用技术条款/);
 """)
 
     def test_provenance_shows_metadata_changes_and_official_evidence_without_approval(self):

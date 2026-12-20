@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from airworthiness.knowledge_maps import STATUSES
 from airworthiness import catalog, ingest
 
 
@@ -29,7 +30,7 @@ class ChapterGuideTests(unittest.TestCase):
                 self.assertNotIn(titles, paths)
                 paths.add(titles)
 
-    def test_guide_references_are_effective_but_not_presented_as_approved(self):
+    def test_guide_references_retain_source_status_and_locations(self):
         for chapter in self.chapters:
             for section in chapter["guide"]["sections"]:
                 for ref in section["sources"]:
@@ -38,7 +39,7 @@ class ChapterGuideTests(unittest.TestCase):
                         doc = self.documents_by_id[source_id]
                         self.assertEqual(doc["chapter_id"], chapter["id"])
                         self.assertEqual(doc["document_status"], "effective")
-                        self.assertEqual(doc["review_status"], "pending")
+                        self.assertIn(doc["review_status"], STATUSES)
                         if isinstance(ref, dict) and ref.get("locator"):
                             self.assertIn(doc["content_kind"], {"fulltext", "extracted"})
                             self.assertIn("".join(ref["locator"].split()), "".join(doc["body"].split()))

@@ -33,6 +33,8 @@ assert.equal(context.prefixPath('#reading-page-1','/airworthiness',true),'#readi
 assert.equal(context.unprefixPath('/airworthiness/chapters/ch03/','/airworthiness'),'/chapters/ch03/');
 assert.equal(context.unprefixPath('/airworthiness/','/airworthiness'),'/');
 assert.equal(context.unprefixPath('/airworthiness/index.html','/airworthiness'),'/');
+assert.equal(context.unprefixPath('/airworthiness/quality/index.html','/airworthiness'),'/quality/');
+assert.equal(context.unprefixPath('/airworthiness/chapters/ch05/index.html','/airworthiness'),'/chapters/ch05/');
 assert.equal(context.unprefixPath('/airworthiness-evil/','/airworthiness'),null);
 assert.equal(context.unprefixPath('/quality','/airworthiness'),null);
 """)
@@ -58,6 +60,8 @@ assert.equal(search('q=%22%20OR%201=1%20--').total,0);
 assert.equal(search('q=<script>').total,0);
 assert.equal(search('status=abolished').total,1);
 assert.equal(context.searchResources(rows,[],new URLSearchParams()).total,3);
+assert.equal(search('page_size=2').items[1].source_id,'CH02-S001');
+assert.equal(search('page_size=2&page=2').items[0].source_id,'CH01-S002');
 assert.throws(()=>context.searchResources(rows,[],new URLSearchParams('q=正文')),/index/i);
 """)
 
@@ -108,6 +112,39 @@ assert.equal(context.searchResources([],[],new URLSearchParams('page=-2&page_siz
  assert.equal(map.available,false); assert.equal(map.chapter_id,'ch01');
  await assert.rejects(context.staticRequest('/api/knowledge-nodes/KM-CH01-N001','/airworthiness',signal),e=>e.status===404);
  assert.ok(calls.every(url=>url.includes('/data/chapters/ch01.json')));
+})().catch(e=>{console.error(e);process.exitCode=1;});
+""")
+
+    def test_search_previews_metadata_then_returns_all_text_matches(self):
+        self.run_js(r"""
+(async()=>{
+ const rows=[{source_id:'CH01-S001',title:'其他',document_code:'A',chapter_id:'ch01'},
+             {source_id:'CH02-S001',title:'材料',document_code:'B',chapter_id:'ch02'}];
+ let loaded=0; const events=[];
+ context.fetch=async(url)=>{
+  if(url.includes('/resources.json')) return new Response(JSON.stringify({items:rows}));
+  loaded++;
+  const row=rows.find(row=>url.includes(row.chapter_id));
+  return new Response(JSON.stringify([{source_id:row.source_id,search_text:'材料',plain:'材料'}]));
+ };
+ const result=await context.staticRequest('/api/resources?q=材料','/base',new AbortController().signal,
+   event=>events.push([loaded,event.loaded,event.total,event.preview.map(x=>x.source_id).join()]));
+ assert.deepEqual(events, [[0,0,2,'CH02-S001'],[2,2,2,'CH02-S001']]);
+ assert.equal(result.total,2);
+})().catch(e=>{console.error(e);process.exitCode=1;});
+""")
+
+    def test_knowledge_node_preserves_canonical_review_evidence(self):
+        self.run_js(r"""
+(async()=>{
+ const ref={source_id:'CH03-S002',canonical_id:'canonical-fixture',source_locator:'page-3'};
+ const node={knowledge_node_id:'KM-CH03-N001',source_refs:[ref]};
+ context.fetch=async(url)=>{
+  assert.ok(url.includes('chapters/ch03.json'));
+  return new Response(JSON.stringify({knowledge_map:{available:true,nodes:[node],relations:[]}}));
+ };
+ const result=await context.staticRequest('/api/knowledge-nodes/KM-CH03-N001','/base',new AbortController().signal);
+ assert.deepEqual({...result.question_context.allowed_sources[0]},ref);
 })().catch(e=>{console.error(e);process.exitCode=1;});
 """)
 

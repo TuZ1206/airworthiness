@@ -13,6 +13,8 @@ CATEGORIES = (
     ("general", "通用适航与管理流程"),
 )
 CATEGORY_IDS = {item[0] for item in CATEGORIES}
+MAPPING_STATES = {"pending", "approved", "rejected", "revoked", "update_required"}
+VISIBLE_STATES = {"pending", "approved"}
 FIELDS = ("source_id", "property_id", "sort_order", "mapping_status", "mapping_note")
 
 
@@ -31,7 +33,11 @@ def load_property_index(root, documents):
         key = (sid, row["property_id"])
         if key in seen or sid not in known or row["property_id"] not in CATEGORY_IDS:
             raise ValueError(f"invalid property mapping: {sid}")
-        if row["mapping_status"] != "pending" or not row["sort_order"].isdigit():
+        if (row["mapping_status"] not in MAPPING_STATES
+                or not (row["sort_order"] or "").isascii()
+                or not row["sort_order"].isdigit()
+                or int(row["sort_order"]) >= 2**63
+                or (row["mapping_status"] != "pending" and not (row["mapping_note"] or "").strip())):
             raise ValueError(f"invalid property review/order: {sid}")
         seen.add(key)
         assigned.add(sid)
@@ -44,7 +50,10 @@ def entity_mappings(root, source_rows):
     """Project source navigation onto nodes, relations and terms without editing them."""
     by_source = {}
     for row in source_rows:
-        by_source.setdefault(row["source_id"], []).append(row["property_id"])
+        # Keep an empty list for a source whose only association was withdrawn.
+        properties = by_source.setdefault(row["source_id"], [])
+        if row["mapping_status"] in VISIBLE_STATES:
+            properties.append(row["property_id"])
     result = []
     for chapter in sorted((Path(root) / "data/chapters").glob("ch[0-9][0-9]")):
         for filename, entity_type, id_field in (

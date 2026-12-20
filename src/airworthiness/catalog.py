@@ -13,8 +13,9 @@ from pathlib import Path
 from .ingest import load_inputs
 from .chapter_graph import build_chapter_graph
 from .identity import build_document_identity
-from .knowledge_maps import load_knowledge_maps, load_review_ledger, public_map
+from .knowledge_maps import load_knowledge_maps, load_review_ledger, public_map, reviewed_map, reviewed_node
 from .reading import render_document
+from .review_evidence import approved_source
 from .property_index import CATEGORIES, entity_mappings, load_property_index
 
 PUBLIC_FIELDS = "source_id,title,chapter_id,chapter_title,document_code,document_status,publish_date,url,review_status,content_kind".split(",")
@@ -26,6 +27,7 @@ NAVIGATION_NOTE = ("条款、章节定位依据正文的明确编号；PDF 页�
 @contextmanager
 def connect(path):
     db = sqlite3.connect(str(path), timeout=15)
+    db.execute("PRAGMA temp_store=MEMORY")
     db.row_factory = sqlite3.Row
     try:
         yield db
@@ -38,7 +40,7 @@ def input_fingerprint(root):
     paths = [path for folder in ("chapters", "acquired", "verification", "knowledge-maps", "reviews", "property-index")
              for path in sorted((root / "data" / folder).rglob("*"))]
     digest = hashlib.sha256()
-    for module in ("catalog.py", "chapter_graph.py", "identity.py", "knowledge_maps.py", "ingest.py", "reading.py", "locators.py", "verification.py", "property_index.py"):
+    for module in ("catalog.py", "chapter_graph.py", "identity.py", "bindings.py", "extraction_risks.py", "knowledge_maps.py", "review_evidence.py", "ingest.py", "reading.py", "locators.py", "verification.py", "property_index.py"):
         path = Path(__file__).with_name(module)
         digest.update(module.encode())
         digest.update(path.read_bytes() if path.is_file() else b"<not-installed>")
@@ -46,8 +48,7 @@ def input_fingerprint(root):
         if path.is_file():
             stat = path.stat()
             digest.update(f"{path.relative_to(root)}:{stat.st_size}:{stat.st_mtime_ns}".encode())
-            if path.is_relative_to(root / "data/verification"):
-                digest.update(path.read_bytes())
+            digest.update(path.read_bytes())
     return digest.hexdigest()
 
 
@@ -55,6 +56,13 @@ def build_catalog(root, path):
     root, path = Path(root).resolve(), Path(path).resolve()
     chapters, docs, terms, errors, issues = load_inputs(root)
     review_rows, review_ledger, review_errors = load_review_ledger(root)
+    by_source = {doc["source_id"]: doc for doc in docs}
+    for doc in docs:
+        sid = doc["source_id"]
+        if doc["review_status"] == "approved" and not approved_source(sid, review_ledger, by_source):
+            doc["review_status"] = "update_required"
+            issues.append({"kind": "unverified_approval", "source_id": sid,
+                           "message": "审批记录与当前来源、版本或可引用正文不符，已撤下通过标记，需重新审核。"})
     knowledge_maps, _, knowledge_errors = load_knowledge_maps(root, chapters, docs, review_ledger)
     identity = build_document_identity(docs)
     property_rows = load_property_index(root, docs)
@@ -73,7 +81,7 @@ def build_catalog(root, path):
                 CREATE TABLE documents (source_id TEXT PRIMARY KEY, chapter_id TEXT NOT NULL,
                   title TEXT, document_code TEXT, document_status TEXT, content_kind TEXT,
                   search_text TEXT, payload TEXT NOT NULL);
-                CREATE INDEX docs_chapter ON documents(chapter_id);
+                CREATE INDEX docs_chapter ON documents(chapter_id, source_id);
                 CREATE TABLE terms (term_id TEXT PRIMARY KEY, chapter_id TEXT, source_id TEXT, payload TEXT);
                 CREATE TABLE property_categories (property_id TEXT PRIMARY KEY, name TEXT NOT NULL, sort_order INTEGER NOT NULL);
                 CREATE TABLE property_source_map (source_id TEXT NOT NULL REFERENCES documents(source_id), property_id TEXT NOT NULL REFERENCES property_categories(property_id), sort_order INTEGER NOT NULL, mapping_status TEXT NOT NULL, mapping_note TEXT NOT NULL, PRIMARY KEY(source_id,property_id));
@@ -84,7 +92,7 @@ def build_catalog(root, path):
                   canonical_id TEXT PRIMARY KEY, canonical_url TEXT NOT NULL,
                   normalized_code TEXT NOT NULL, markdown_sha256 TEXT NOT NULL,
                   title TEXT, document_status TEXT, review_status TEXT, payload TEXT NOT NULL,
-                  UNIQUE(canonical_url, normalized_code, markdown_sha256)
+                  version_sha256 TEXT NOT NULL, UNIQUE(canonical_url, normalized_code, version_sha256)
                 );
                 CREATE TABLE chapter_sources (
                   source_id TEXT PRIMARY KEY, chapter_id TEXT NOT NULL,
@@ -133,13 +141,13 @@ def build_catalog(root, path):
                 chapter["graph"] = build_chapter_graph(root, chapter, docs)
                 chapter["knowledge_map"] = public_map(
                     knowledge_maps.get(chapter["id"]), review_ledger,
-                    {doc["source_id"]: doc for doc in docs})
+                    by_source)
                 db.execute("INSERT INTO chapters VALUES (?,?)", (chapter["id"], json.dumps(chapter, ensure_ascii=False)))
             for item in identity["canonical_documents"]:
-                db.execute("INSERT INTO canonical_documents VALUES (?,?,?,?,?,?,?,?)", (
+                db.execute("INSERT INTO canonical_documents VALUES (?,?,?,?,?,?,?,?,?)", (
                     item["canonical_id"], item["canonical_url"], item["normalized_code"],
                     item["markdown_sha256"], item["title"], item["document_status"],
-                    item["review_status"], json.dumps(item, ensure_ascii=False)))
+                    item["review_status"], json.dumps(item, ensure_ascii=False), item["version_sha256"]))
             for item in identity["chapter_sources"]:
                 db.execute("INSERT INTO chapter_sources VALUES (?,?,?)", (
                     item["source_id"], item["chapter_id"], item["canonical_id"]))
@@ -224,6 +232,7 @@ def overview(path):
         totals = dict(chapters=len(chapters), sources=0, fulltext=0, extracted=0, excerpt=0, metadata=0)
         for chapter in chapters:
             chapter.pop("graph", None)
+            chapter.pop("knowledge_map", None)
             chapter["count"] = 0
             for kind in ("fulltext", "extracted", "excerpt", "metadata"):
                 count = db.execute("SELECT count(*) FROM documents WHERE chapter_id=? AND content_kind=?", (chapter["id"], kind)).fetchone()[0]
@@ -243,6 +252,7 @@ def property_index(path):
         for row in db.execute("""
             SELECT m.property_id,m.mapping_status,m.mapping_note,d.payload
             FROM property_source_map m JOIN documents d ON d.source_id=m.source_id
+            WHERE m.mapping_status IN ('pending', 'approved')
             ORDER BY (SELECT sort_order FROM property_categories WHERE property_id=m.property_id),
                      m.sort_order,m.source_id
         """):
@@ -251,7 +261,7 @@ def property_index(path):
                 "source_id": item["source_id"], "title": item["title"],
                 "document_code": item["document_code"], "chapter_id": item["chapter_id"],
                 "document_status": item["document_status"], "content_kind": item["content_kind"],
-                "mapping_status": row["mapping_status"], "mapping_note": row["mapping_note"],
+                "review_status": item["review_status"], "mapping_status": row["mapping_status"], "mapping_note": row["mapping_note"],
             })
     return groups
 
@@ -274,6 +284,7 @@ def resources(path, q="", chapter="", status="", content_kind="", page=1, page_s
     elif needle:
         clauses.append("instr(d.search_text, ?) > 0")
         params.append(needle)
+    order = "CASE d.document_status WHEN 'effective' THEN 0 WHEN 'unknown' THEN 1 ELSE 2 END, " + order
     where = " WHERE " + " AND ".join(clauses) if clauses else ""
     with connect(path) as db:
         total = db.execute("SELECT count(*) FROM documents d" + join + where, params).fetchone()[0]
@@ -289,6 +300,7 @@ def chapter(path, chapter_id):
         if not row:
             return None
         result = json.loads(row[0])
+        result["knowledge_map"] = reviewed_map(db, chapter_id)
         result["documents"] = [_public(json.loads(x[0])) for x in db.execute("SELECT payload FROM documents WHERE chapter_id=? ORDER BY source_id", (chapter_id,))]
         result["glossary"] = [json.loads(x[0]) for x in db.execute("SELECT payload FROM terms WHERE chapter_id=? ORDER BY term_id", (chapter_id,))]
     guide = result.get("guide")
@@ -308,41 +320,15 @@ def chapter(path, chapter_id):
 
 
 def knowledge_map(path, chapter_id):
-    """Return the public, professionally reviewed knowledge map only."""
+    """Revalidate publication against the current review ledger."""
     with connect(path) as db:
-        row = db.execute("SELECT payload FROM chapters WHERE id=?", (chapter_id,)).fetchone()
-    if not row:
-        return None
-    return json.loads(row[0]).get("knowledge_map", {
-        "chapter_id": chapter_id, "available": False, "message": "章节知识导图暂未发布。"})
+        return reviewed_map(db, chapter_id)
 
 
 def knowledge_node(path, knowledge_node_id):
-    """Return an approved node and a deliberately bounded future AI context."""
+    """Expose exactly the evidence allowed by the current publication decision."""
     with connect(path) as db:
-        row = db.execute("SELECT chapter_id FROM knowledge_nodes WHERE knowledge_node_id=?", (knowledge_node_id,)).fetchone()
-        if not row:
-            return None
-        chapter_row = db.execute("SELECT payload FROM chapters WHERE id=?", (row["chapter_id"],)).fetchone()
-    if not chapter_row:
-        return None
-    payload = json.loads(chapter_row[0]).get("knowledge_map")
-    if not payload or not payload.get("available"):
-        return None
-    node = next((item for item in payload.get("nodes", []) if item["knowledge_node_id"] == knowledge_node_id), None)
-    if not node:
-        return None
-    related = [item for item in payload.get("relations", []) if knowledge_node_id in
-               (item["from_node_id"], item["to_node_id"])]
-    with connect(path) as db:
-        allowed = []
-        for ref in node["source_refs"]:
-            source = db.execute("SELECT canonical_id FROM chapter_sources WHERE source_id=?", (ref["source_id"],)).fetchone()
-            if source:
-                allowed.append({**ref, "canonical_id": source["canonical_id"]})
-    return {"node": node, "relations": related, "question_context": {
-        "chapter_id": payload["chapter_id"], "knowledge_node_id": knowledge_node_id,
-        "name": node["name"], "allowed_sources": allowed}}
+        return reviewed_node(db, knowledge_node_id)
 
 
 def document(path, source_id):
@@ -371,11 +357,26 @@ def quality(path):
     with connect(path) as db:
         for key in ("generated_at", "issues", "errors"):
             result[key] = json.loads(db.execute("SELECT value FROM metadata WHERE key=?", (key,)).fetchone()[0])
+        readable, active, unique, risks = 0, 0, set(), set()
+        statuses = {"abolished": 0, "unknown": 0, "approved_sources": 0}
+        result["extraction_risks"] = []
         result["gaps"] = []
         result["resolved_metadata"] = []
         result["resolved_issues"] = []
         for row in db.execute("SELECT payload FROM documents ORDER BY source_id"):
             doc = json.loads(row[0])
+            if doc["document_status"] in ("abolished", "unknown"):
+                statuses[doc["document_status"]] += 1
+            statuses["approved_sources"] += int(doc["review_status"] == "approved")
+            if doc["content_kind"] in {"fulltext", "extracted"}:
+                readable += 1
+                active += int(doc["document_status"] == "effective")
+                body_key = hashlib.sha256(doc["body"].encode()).hexdigest()
+                unique.add(body_key)
+                if doc.get("extraction_risk"):
+                    risks.add(body_key)
+                    result["extraction_risks"].append(dict(source_id=doc["source_id"], body_sha256=body_key,
+                                                            **doc["extraction_risk"]))
             result["resolved_issues"].extend(doc.get("resolved_issues", []))
             result["resolved_metadata"].extend(
                 {**entry, "source_id": doc["source_id"]}
@@ -383,4 +384,10 @@ def quality(path):
                 and entry.get("application") in {"corrected", "already_matches", "explained", "confirmed"})
             if doc["content_kind"] in {"metadata", "excerpt"}:
                 result["gaps"].append({**_public(doc), "reason": doc["extraction_note"]})
+        terms = [json.loads(x[0]) for x in db.execute("SELECT payload FROM terms")]
+        result["metrics"] = dict(**statuses, readable=readable, effective_readable=active,
+            unique_bodies=len(unique), terms=len(terms), ocr_risks=len(risks),
+            term_hits=sum(t["locator_status"] in {"text_match", "verified_clause"} for t in terms),
+            stale_bindings=sum(i["kind"] == "stale_acquisition" for i in result["issues"]),
+            canonical_documents=db.execute("SELECT count(*) FROM canonical_documents").fetchone()[0])
     return result

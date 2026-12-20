@@ -14,7 +14,8 @@ function prefixPath(value, base = '', directoryRoutes = false) {
 function unprefixPath(path, base = '') {
   if (base && path !== base && !path.startsWith(base + '/')) return null;
   const result = base ? path.slice(base.length) : path;
-  return !result || result === '/index.html' ? '/' : result;
+  if (!result || result === '/index.html') return '/';
+  return result.replace(/^(\/(?:chapters\/ch0[1-9]|quality)\/)index\.html$/, '$1');
 }
 
 function requestError(status, message) {
@@ -48,6 +49,10 @@ function filterResources(rows, options) {
     (!options.content_kind || row.content_kind === options.content_kind));
 }
 
+function statusRank(doc) {
+  return doc.document_status === 'effective' ? 0 : doc.document_status === 'abolished' ? 2 : 1;
+}
+
 function searchResources(rows, entries, params) {
   const options = searchOptions(params);
   const index = new Map(entries.map(entry => [entry.source_id, entry]));
@@ -59,7 +64,7 @@ function searchResources(rows, entries, params) {
     }
     items = items.filter(item => index.get(item.source_id).search_text.includes(options.needle));
   }
-  items.sort((a, b) => (a.source_id < b.source_id ? -1 : a.source_id > b.source_id ? 1 : 0));
+  items.sort((a, b) => statusRank(a) - statusRank(b) || (a.source_id < b.source_id ? -1 : a.source_id > b.source_id ? 1 : 0));
   const total = items.length;
   const pages = Math.max(1, Math.ceil(total / options.page_size));
   const page = Math.min(options.page, pages);
@@ -106,7 +111,7 @@ async function snapshotJSON(path, signal) {
   return data;
 }
 
-async function staticRequest(path, base, signal) {
+async function staticRequest(path, base, signal, onProgress) {
   checkAbort(signal);
   if (!/^(?:\/[A-Za-z0-9_-]+)*$/.test(base) || !path.startsWith('/api/')) throw requestError(404, '未找到资料。');
   const url = new URL(path, 'https://snapshot.invalid');
@@ -120,16 +125,18 @@ async function staticRequest(path, base, signal) {
     const chapter = await snapshotJSON(`${base}/data/chapters/${chapterId}.json`, signal);
     return chapter.knowledge_map || { chapter_id: chapterId, available: false, message: '章节知识导图暂未发布。' };
   }
-  else if (/^\/api\/knowledge-nodes\/KM-CH0[1-9]-N\d{3}$/.test(pathname)) {
-    const chapterId = `ch${pathname.slice(26, 28)}`;
+  else if (pathname.startsWith('/api/knowledge-nodes/')) {
+    const match = /^\/api\/knowledge-nodes\/(KM-CH(0[1-9])-N\d{3})$/.exec(pathname);
+    if (!match) throw requestError(404, '未找到已审核的知识节点。');
+    const [, nodeId, chapterNumber] = match;
+    const chapterId = `ch${chapterNumber}`;
     const chapter = await snapshotJSON(`${base}/data/chapters/${chapterId}.json`, signal);
     const map = chapter.knowledge_map;
-    const nodeId = pathname.slice('/api/knowledge-nodes/'.length);
     const node = map?.nodes?.find(item => item.knowledge_node_id === nodeId);
     if (!map?.available || !node) throw requestError(404, '未找到已审核的知识节点。');
     return { node, relations: map.relations.filter(item => item.from_node_id === nodeId || item.to_node_id === nodeId),
       question_context: { chapter_id: chapterId, knowledge_node_id: nodeId, name: node.name,
-        allowed_sources: node.source_refs.map(ref => ({ ...ref, canonical_id: '' })) } };
+        allowed_sources: node.source_refs } };
   }
   else if (/^\/api\/documents\/CH0[1-9]-S\d{3}$/.test(pathname)) file = pathname.slice(5);
   else if (pathname !== '/api/resources') throw requestError(404, '未找到资料。');
@@ -140,7 +147,13 @@ async function staticRequest(path, base, signal) {
   if (!Array.isArray(catalog.items)) throw new Error('Invalid resource snapshot');
   const entries = [];
   if (options.needle) {
-    const chapters = [...new Set(filterResources(catalog.items, options).map(row => row.chapter_id))];
+    const candidates = filterResources(catalog.items, options);
+    const chapters = [...new Set(candidates.map(row => row.chapter_id))];
+    // Preview only title/code matches. A failed shard must never yield a final total.
+    const preview = candidates.filter(row =>
+      [row.title, row.document_code].some(value => (value || '').replace(/\s/g, '').toLowerCase().includes(options.needle))
+    ).sort((a, b) => statusRank(a) - statusRank(b)).slice(0, 5);
+    onProgress?.({ preview, loaded: 0, total: chapters.length });
     for (let i = 0; i < chapters.length; i += 3) {
       const shards = await Promise.all(chapters.slice(i, i + 3).map(chapter => {
         if (!/^ch0[1-9]$/.test(chapter)) throw new Error('Invalid search shard');
@@ -151,9 +164,10 @@ async function staticRequest(path, base, signal) {
         entries.push(...shard);
       }
       checkAbort(signal);
+      onProgress?.({ preview, loaded: i + shards.length, total: chapters.length });
     }
   }
   return searchResources(catalog.items, entries, url.searchParams);
 }
 
-export { prefixPath, unprefixPath, searchResources, staticRequest };
+export { prefixPath, unprefixPath, searchResources, staticRequest, statusRank };

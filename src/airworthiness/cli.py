@@ -5,7 +5,7 @@ from pathlib import Path
 
 from . import catalog
 from .config import project_root
-from .ingest import load_inputs
+from .release import check_catalog
 from .access_notes import enrich_access_notes
 
 
@@ -14,6 +14,12 @@ def markdown_report(report):
     lines = ["# 九章资源质量报告", "", f"生成时间：{report['generated_at']}", "", f"来源登记：{totals['sources']} 条；章节：{totals['chapters']}。跨章重复引用保留来源编号，因此该数字不等于独立法规数量。", "", "所有自动采集结果仍需专业复核。提取正文不等于表格、公式和版式已核验完整。", "", "| 章节 | 登记数 | 网页正文 | 提取正文 | 摘录 | 状态信息 |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
     for chapter in report["chapters"]:
         lines.append(f"| {chapter['id']} {chapter['title']} | {chapter['count']} | {chapter['fulltext_count']} | {chapter['extracted_count']} | {chapter['excerpt_count']} | {chapter['metadata_count']} |")
+    metrics = report.get("metrics")
+    if metrics:
+        lines += ["", "## 正文、术语与审核", "",
+                  f"可读 {metrics['readable']} 条，按相同正文去重为 {metrics['unique_bodies']} 份。台账有效且可读 {metrics['effective_readable']} 条，专业审核通过 {metrics['approved_sources']} 条。",
+                  f"术语命中 {metrics['term_hits']}/{metrics['terms']}。命中仅供定位，不表示释义正确。待核绑定 {metrics['stale_bindings']} 条。",
+                  f"台账废止 {metrics['abolished']} 条，效力未确认 {metrics['unknown']} 条。含特殊字符或已知识别缺陷的不同文本 {metrics['ocr_risks']} 份。"]
     lines += ["", "## 待补全文", ""]
     for gap in report["gaps"]:
         reason = gap["reason"].replace("\n", " ")
@@ -33,7 +39,19 @@ def markdown_report(report):
         for evidence in issue.get("evidence", []):
             for url in evidence.get("evidence_url", []):
                 lines.append(f"  - [官方证据]({url})")
-    lines += ["", "## 本轮边界", "", "- CH04-S007 的 HB 8605-2021 标题已按政府标准平台修正为《飞机复合材料结构适航符合性验证通用要求》，更新了该摘录的哈希。", "- 原上传 nodes.csv、relations.csv 保留；本轮不重建或审核图谱数据。旧节点中的同类题名问题仍需后续处理。", "- 不改变 review_status，不提供专业批准，不接入 Neo4j、Dify 或模型服务。", ""]
+    lines += ["", "## 提取风险抽查", "",
+              "按正文分组。页码指 PDF 物理页，无可靠页码时标注清洗后正文行号。疑似项目符号不等同于识别错误。",
+              "", "| 关联登记 | 风险 | 位置 |", "| --- | --- | --- |"]
+    grouped = {}
+    for item in report.get("extraction_risks", []):
+        grouped.setdefault(item["body_sha256"], []).append(item)
+    for items in grouped.values():
+        risk = items[0]
+        locations = "、".join(risk["locations"][:8])
+        if len(risk["locations"]) > 8:
+            locations += f" 等 {len(risk['locations'])} 处，详见 JSON"
+        lines.append(f"| {', '.join(r['source_id'] for r in items)} | {risk['kind']} | {locations} |")
+    lines += ["", "## 复核入口", "", "[标准访问核对](standards-access.md) · [原件与识别风险](extraction-review.md) · [第一章审批试点](ch01-knowledge-review.md)", ""]
     return "\n".join(lines)
 
 
@@ -50,9 +68,16 @@ def main(argv=None):
         serve()
         return 0
     if args.command == "validate":
-        _, docs, _, errors, issues = load_inputs(root)
-        print(json.dumps({"sources": len(docs), "errors": errors, "issues": issues}, ensure_ascii=False, indent=2))
-        return 1 if errors else 0
+        try:
+            catalog.build_catalog(root, database)
+            report = catalog.quality(database)
+            failures = check_catalog(root, database, report)
+        except (OSError, ValueError, KeyError) as exc:
+            print(json.dumps({"errors": [str(exc)]}, ensure_ascii=False))
+            return 1
+        print(json.dumps({"sources": report["totals"]["sources"], "metrics": report["metrics"],
+                          "errors": failures, "issues": report["issues"]}, ensure_ascii=False, indent=2))
+        return int(bool(failures))
     if args.command == "build":
         print(json.dumps(catalog.build_catalog(root, database), ensure_ascii=False, indent=2))
         return 0

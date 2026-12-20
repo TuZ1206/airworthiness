@@ -1,10 +1,10 @@
 import { main, announcer, kinds, statuses, state, el, number, count, chapterNumber, query, chapterURL, resourceURL, link, officialLink, sectionHeading, loading, empty, errorBox, api, overview, renderRail, selectField, updateChapterSelect, route, navigate } from './hall-core.js';
 import { highlight } from './hall-content.js';
-import { staticMode } from './hall-core.js';
+import { staticMode, sourceStatus } from './hall-core.js';
 
 function homeSearch(params) {
   const chapter = selectField('filter-chapter', '章节', 'chapter', [['', '全部章节']], params.get('chapter'));
-  const status = selectField('filter-status', '效力', 'status', [['', '全部效力'], ...Object.entries(statuses)], params.get('status'));
+  const status = selectField('filter-status', '效力', 'status', [['', '全部效力（有效优先）'], ...Object.entries(statuses)], params.get('status'));
   const kind = selectField('filter-kind', '收录', 'content_kind', [['', '全部收录类型'], ...Object.entries(kinds)], params.get('content_kind'));
   const input = el('input', { id: 'resource-search', type: 'search', name: 'q', value: query(), maxlength: '200', placeholder: '搜索标题、文号或正文关键词', autocomplete: 'off' });
   const form = el('form', { class: 'search-form', role: 'search', 'aria-label': '检索馆藏资源' },
@@ -43,10 +43,9 @@ function resourceRow(resource, searchTerm) {
     el('div', { class: 'resource-overline' }, el('span', { class: 'source-id' }, resource.source_id),
       el('span', { class: 'overline-divider', 'aria-hidden': 'true' }, '/'),
       el('span', {}, resource.chapter_title || resource.chapter_id),
-      resource.document_code ? el('span', {}, `· ${resource.document_code}`) : null,
       resource.publish_date ? el('time', {}, resource.publish_date) : null),
-    el('h3', {}, title), snippet,
-    el('div', { class: 'resource-bottom' }, officialLink(resource.url)));
+    el('h3', {}, title), sourceStatus(resource), snippet,
+    el('div', { class: 'resource-bottom' }, el('span', {}, kinds[resource.content_kind] || '收录类型待核'), officialLink(resource.url)));
 }
 
 function pagination(data, params) {
@@ -83,6 +82,11 @@ async function renderHome(signal, generation) {
   const chapters = el('div', {}, loading('正在读取章节…'));
   const results = el('div', { 'aria-live': 'polite', 'aria-busy': 'true' }, loading('正在检索资料…'));
   const resultCount = el('small', {}, '读取中');
+  const historyFilter = new URLSearchParams(params);
+  historyFilter.delete('page');
+  const viewingHistory = historyFilter.get('status') === 'abolished';
+  if (viewingHistory) historyFilter.delete('status');
+  else historyFilter.set('status', 'abolished');
   const resultHeading = sectionHeading('馆藏资源');
   resultHeading.append(resultCount);
   main.replaceChildren(
@@ -107,6 +111,16 @@ async function renderHome(signal, generation) {
   requestParams.set('page', String(Math.max(1, number(params.get('page')) || 1)));
   requestParams.set('page_size', '20');
 
+  const progress = el('p', { class: 'result-description', role: 'status' });
+  const previewResults = ({ preview, loaded, total }) => {
+    if (!current() || signal.aborted) return;
+    if (!loaded) {
+      results.replaceChildren(progress);
+      if (preview.length) results.append(el('ol', { class: 'resource-list' }, preview.map(item => resourceRow(item, query()))));
+    }
+    progress.textContent = `正在检索正文 · 已读取 ${loaded} / ${total} 章${preview.length ? ' · 先显示标题或文号匹配项' : ''}`;
+  };
+
   await Promise.all([
     overview(signal).then(data => {
       if (!current()) return;
@@ -117,13 +131,15 @@ async function renderHome(signal, generation) {
       if (!current() || signal.aborted) return;
       chapters.replaceChildren(errorBox(error, () => route(), true));
     }),
-    api(`/api/resources?${requestParams}`, signal).then(data => {
+    api(`/api/resources?${requestParams}`, signal, previewResults).then(data => {
       if (!current()) return;
       if (!Array.isArray(data.items)) throw new Error('Invalid resources');
       resultCount.textContent = `${count(data.total)} 条来源`;
       const filtersActive = ['q', 'chapter', 'status', 'content_kind'].some(key => params.get(key));
       const description = query() ? `“${query()}” 的检索结果` : filtersActive ? '按当前条件筛选' : '全部收录资料';
-      results.replaceChildren(el('p', { class: 'result-description' }, `${description} · 每页 20 条来源${staticMode ? ' · 按来源编号排序' : ''}`));
+      results.replaceChildren(el('p', { class: 'result-description' }, `${description} · 每页 20 条来源`,
+        !params.get('status') ? ' · 台账有效优先' : null, ' · ', link(viewingHistory ? '返回全部效力' : '查阅已废止文件',
+          `/${historyFilter.size ? '?' + historyFilter : ''}#resources`)));
       if (!data.items.length) {
         const beyond = (number(data.page) || 1) > 1;
         results.append(empty(beyond ? '这一页没有资料' : filtersActive ? '没有匹配的资源' : '资源尚未入库',

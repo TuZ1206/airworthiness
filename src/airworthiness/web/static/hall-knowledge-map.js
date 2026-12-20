@@ -8,8 +8,9 @@ const categoryLabels = {
 
 function refLinks(refs, chapter) {
   return el('ul', { class: 'knowledge-source-list' }, list(refs).map(ref =>
-    el('li', {}, link(`${ref.source_id} · ${ref.source_locator} ↗`,
-      resourceURL({ source_id: ref.source_id, chapter_id: chapter.id }), { class: 'knowledge-source-link' }))));
+    el('li', {}, link(`${ref.source_id} · ${ref.document_code} · ${ref.label || ref.source_locator} ↗`,
+      resourceURL({ source_id: ref.source_id, chapter_id: chapter.id }) + '#' + encodeURIComponent(ref.source_locator),
+      { class: 'knowledge-source-link', title: ref.quote }))));
 }
 
 function renderKnowledgeMap(map, chapter, inDocument = false) {

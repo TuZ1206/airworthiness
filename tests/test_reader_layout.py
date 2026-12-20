@@ -10,25 +10,6 @@ STATIC = ROOT / 'src/airworthiness/web/static'
 
 
 class ReaderLayoutTests(unittest.TestCase):
-    def test_no_chapter_content_displays_pending_review_phrase(self):
-        for folder in (ROOT / 'src/airworthiness', ROOT / 'data/chapters'):
-            for path in folder.rglob('*'):
-                if path.suffix in {'.js', '.html', '.py', '.csv', '.md'}:
-                    self.assertNotIn('待专业审核', path.read_text(encoding='utf-8'), str(path))
-
-    def test_chapter_cards_and_graph_show_aviation_content_without_processing_badges(self):
-        reader = (STATIC / 'hall-reader.js').read_text(encoding='utf-8')
-        graph = (STATIC / 'hall-graph.js').read_text(encoding='utf-8')
-        home = (STATIC / 'hall-home.js').read_text(encoding='utf-8')
-        self.assertNotIn('guide-source-flags', reader)
-        self.assertNotIn('badge(doc.content_kind)', reader)
-        self.assertNotIn('graph-node-flags', graph)
-        self.assertNotIn('登记有效', graph)
-        self.assertNotIn('提取正文待校对', graph)
-        self.assertNotIn('badge(resource.content_kind)', home)
-        self.assertNotIn('status-label', home)
-        self.assertNotIn("['文件效力', statuses[doc.document_status] || statuses.unknown]", reader)
-
     def test_all_chapter_guides_skip_redundant_intro_and_notice(self):
         reader = (STATIC / 'hall-reader.js').read_text(encoding='utf-8')
         self.assertNotIn("class: 'reader-description'", reader)

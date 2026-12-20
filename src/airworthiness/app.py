@@ -1,7 +1,7 @@
 """Offline resource hall. No credentials, Neo4j or model service required."""
 import os
 
-from flask import Flask, abort, jsonify, redirect, render_template, request, send_file, url_for
+from flask import Flask, abort, jsonify, render_template, request, send_file, url_for
 from werkzeug.exceptions import HTTPException
 
 from . import catalog
@@ -26,11 +26,17 @@ def create_app(settings=None):
     @app.get("/properties-preview")
     def properties_preview():
         """Read-only preview of a property-based entry to existing chapter sources."""
-        return render_template("properties-preview.html", property_groups=catalog.property_index(app.config["DATABASE"]))
+        groups = catalog.property_index(app.config["DATABASE"])
+        sources = {}
+        rank = {"effective": 0, "unknown": 1, "abolished": 2}
+        for group in groups:
+            group["items"].sort(key=lambda item: rank.get(item["document_status"], 1))
+            sources.update((item["source_id"], item) for item in group["items"])
+        return render_template("properties-preview.html", property_groups=groups, sources=sources)
 
-    @app.get("/quality")
+    @app.get("/quality", strict_slashes=False)
     def quality_page():
-        return redirect(url_for("home"))
+        return render_template("hall.html")
 
     @app.get("/chapters/<chapter_id>")
     def chapter_page(chapter_id):

@@ -37,3 +37,6 @@ _site/
 build/
 dist/
 .playwright-cli/
+# Keep archives containing local settings out of future uploads.
+*.zip
+*.rar

@@ -1,0 +1,50 @@
+{
+  "CH06-S004": {
+    "donor": "CH02-S069",
+    "donor_sha256": "98fefd50be1ab677addc523d71484346d0ba73e67a9c35d778fdacb698d5934d",
+    "pdf_sha256": "a46719fe8c8a07144d121e3a6abeaf64b886c4bcb4b97c8cb724804e40688c0d",
+    "pdf_url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/201511/P020151103347644472284.pdf",
+    "landing_sha256": "67c391f82acaf47115af46d80e6aa3d64ed47676bc6dd1f4936adc9456e8488b",
+    "target_sha256": "5e1dad4ed9147c4bd8212c23f7c63e7a918b6b57113dd54ed01096c477bfb57d"
+  },
+  "CH03-S002": {
+    "donor": "CH02-S030",
+    "donor_sha256": "1c02a7d6bc4193196ac6f1c9b8332e6a0f3886d908d1ae34a8ef8879e0e0d78c",
+    "pdf_sha256": "29162907a633098d83c0b1c373a89fbb7f94bc2cb2e57677869c3b7028787ede",
+    "pdf_url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202401/P020240110537776228169.pdf",
+    "landing_sha256": "aba70c8c5354c2c8943f76405dbc0b72244fe4bcf6e8ae8d80168aa1dad76305",
+    "target_sha256": "e2b171caeb4461c618ffe5f7c0a4ebc732e83a37bda34eb2f114a861748d29de"
+  },
+  "CH04-S002": {
+    "donor": "CH02-S030",
+    "donor_sha256": "1c02a7d6bc4193196ac6f1c9b8332e6a0f3886d908d1ae34a8ef8879e0e0d78c",
+    "pdf_sha256": "29162907a633098d83c0b1c373a89fbb7f94bc2cb2e57677869c3b7028787ede",
+    "pdf_url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202401/P020240110537776228169.pdf",
+    "landing_sha256": "aba70c8c5354c2c8943f76405dbc0b72244fe4bcf6e8ae8d80168aa1dad76305",
+    "target_sha256": "c1a7b239bd848c6aa850079f4b9e979a30eb833ddcca329a9cb118c8d016cbc4"
+  },
+  "CH05-S002": {
+    "donor": "CH02-S030",
+    "donor_sha256": "1c02a7d6bc4193196ac6f1c9b8332e6a0f3886d908d1ae34a8ef8879e0e0d78c",
+    "pdf_sha256": "29162907a633098d83c0b1c373a89fbb7f94bc2cb2e57677869c3b7028787ede",
+    "pdf_url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202401/P020240110537776228169.pdf",
+    "landing_sha256": "aba70c8c5354c2c8943f76405dbc0b72244fe4bcf6e8ae8d80168aa1dad76305",
+    "target_sha256": "def0d7ac420d4eadccd197102c1e89b9658b96f66e4d1587460222e4bc18100b"
+  },
+  "CH07-S002": {
+    "donor": "CH02-S030",
+    "donor_sha256": "1c02a7d6bc4193196ac6f1c9b8332e6a0f3886d908d1ae34a8ef8879e0e0d78c",
+    "pdf_sha256": "29162907a633098d83c0b1c373a89fbb7f94bc2cb2e57677869c3b7028787ede",
+    "pdf_url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202401/P020240110537776228169.pdf",
+    "landing_sha256": "aba70c8c5354c2c8943f76405dbc0b72244fe4bcf6e8ae8d80168aa1dad76305",
+    "target_sha256": "0ef209dd2cabf4dabe64489847cae29627e381b86a23562684e6f5265445e40c"
+  },
+  "CH09-S002": {
+    "donor": "CH02-S030",
+    "donor_sha256": "1c02a7d6bc4193196ac6f1c9b8332e6a0f3886d908d1ae34a8ef8879e0e0d78c",
+    "pdf_sha256": "29162907a633098d83c0b1c373a89fbb7f94bc2cb2e57677869c3b7028787ede",
+    "pdf_url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202401/P020240110537776228169.pdf",
+    "landing_sha256": "aba70c8c5354c2c8943f76405dbc0b72244fe4bcf6e8ae8d80168aa1dad76305",
+    "target_sha256": "6353214b943de7b0aee4ad99a782a459da55c8c0dd794119a29b142644e0004b"
+  }
+}

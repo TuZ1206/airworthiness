@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import Path
 
+from airworthiness.knowledge_maps import STATUSES
 from airworthiness.chapter_graph import build_chapter_graph
 from airworthiness.ingest import load_inputs
 
@@ -32,14 +33,14 @@ class ChapterGraphTests(unittest.TestCase):
                 self.assertEqual(graph["review_status"], "pending")
                 for node in graph["nodes"]:
                     self.assertTrue(node["source_locator"])
-                    self.assertEqual(node["review_status"], "pending")
+                    self.assertIn(node["review_status"], STATUSES)
                     self.assertIn(node["source_kind"], {"fulltext", "extracted"})
                     self.assertEqual(node["source_status"], "effective")
                 for relation in graph["relations"]:
                     self.assertIn(relation["from_node_id"], ids)
                     self.assertIn(relation["to_node_id"], ids)
                     self.assertTrue(relation["evidence"])
-                    self.assertEqual(relation["review_status"], "pending")
+                    self.assertIn(relation["review_status"], STATUSES)
                     self.assertIn(relation["source_kind"], {"fulltext", "extracted"})
                     self.assertEqual(relation["source_status"], "effective")
 

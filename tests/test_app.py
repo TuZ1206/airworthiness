@@ -3,6 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -33,13 +35,30 @@ class AppTests(unittest.TestCase):
         self.assertIn('html', self.client.get('/api/documents/CH03-S001').json)
         self.assertEqual(len(self.client.get('/api/quality').json['chapters']), 9)
 
-    def test_quality_page_returns_to_resource_overview(self):
+    def test_quality_page_is_available_without_redirect(self):
         response = self.client.get('/quality')
-        self.assertEqual(response.status_code, 302)
-        self.assertEqual(response.headers['Location'], '/')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.client.get('/quality/').status_code, 200)
+        self.assertIn('href="/quality"', response.get_data(as_text=True))
         home = self.client.get('/').get_data(as_text=True)
         self.assertNotIn('class="main-nav"', home)
         self.assertIn('id="chapter-rail"', home)
+
+    def test_property_directory_shows_every_exception_with_code_and_review(self):
+        response = self.client.get('/properties-preview')
+        self.assertEqual(response.status_code, 200)
+        soup = BeautifulSoup(response.data, 'html.parser', from_encoding='utf-8')
+        for status, label in [('abolished', '已废止'), ('unknown', '效力未确认')]:
+            records = self.client.get('/api/resources?status=' + status).json['items']
+            self.assertTrue(records, status)
+            for item in records:
+                links = soup.select('.property-group a[href$="?source=' + item['source_id'] + '"]')
+                self.assertTrue(links, item['source_id'])
+                for link in links:
+                    self.assertIn(item['document_code'], link.get_text())
+                    self.assertIn(label, link.select_one('.index-status').get_text())
+                    self.assertIn('审核', link.select_one('.index-status').get_text())
+                    self.assertIn('归类', link.select_one('.mapping-state').get_text())
 
     def test_invalid_requests_return_actionable_errors(self):
         for url in ['/api/resources?page=bad', '/api/resources?status=bad', '/api/resources?content_kind=bad', '/api/resources?chapter=ch99', '/api/resources?q=abc%00def']:

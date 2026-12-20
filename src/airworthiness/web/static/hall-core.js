@@ -13,9 +13,25 @@ const kinds = {
   fulltext: '网页正文',
   extracted: '文档正文',
   excerpt: '整理摘录',
-  metadata: '官方来源'
+  metadata: '仅状态信息'
 };
-const statuses = { effective: '有效', abolished: '已废止', unknown: '效力未确认' };
+const statuses = { effective: '台账有效', abolished: '已废止', unknown: '效力未确认' };
+const reviewLabels = { approved: '专业审核已通过', rejected: '专业审核未通过', revoked: '审核已撤销', update_required: '待重新审核' };
+
+function sourceLabels(doc) {
+  const status = Object.hasOwn(statuses, doc.document_status) ? doc.document_status : 'unknown';
+  const review = Object.hasOwn(reviewLabels, doc.review_status) ? reviewLabels[doc.review_status] : '待专业审核';
+  return { status, effect: statuses[status], review };
+}
+
+function sourceStatus(doc, { reader = false } = {}) {
+  const { status, effect, review } = sourceLabels(doc);
+  const caution = status === 'abolished' ? '仅供历史查阅' : status === 'unknown' ? '请先核对适用版本' : '';
+  return el('span', { class: `source-status is-${status}` },
+    el('strong', { class: 'source-effect' }, effect, reader && caution ? ` · ${caution}` : ''),
+    el('span', { class: 'source-version' }, doc.document_code || '文号待核'),
+    el('span', { class: 'source-review' }, review));
+}
 const state = {
   generation: 0,
   controller: null,
@@ -117,7 +133,7 @@ function errorBox(error, retry, inline = false) {
     error.status === 400 ? link('清除筛选', '/#resources', { class: 'button' }) : el('button', { class: 'button', type: 'button', onclick: retry }, '重新加载'));
 }
 
-async function api(path, signal) {
+async function api(path, signal, onProgress) {
   const controller = new AbortController();
   let timedOut = false;
   const abort = () => controller.abort();
@@ -125,7 +141,7 @@ async function api(path, signal) {
   else signal.addEventListener('abort', abort, { once: true });
   const timeout = window.setTimeout(() => { timedOut = true; controller.abort(); }, staticMode ? 90000 : 20000);
   try {
-    if (staticMode) return await staticRequest(path, basePath, controller.signal);
+    if (staticMode) return await staticRequest(path, basePath, controller.signal, onProgress);
     const response = await fetch(path, { signal: controller.signal, headers: { Accept: 'application/json' } });
     if (!response.ok) {
       const error = new Error(`HTTP ${response.status}`);
@@ -195,4 +211,4 @@ function updateChapterSelect(select, chapters, selected, all = true) {
 export const route = (...args) => state.route(...args);
 export const navigate = (...args) => state.navigate(...args);
 export { main, rail, announcer, mobile, reducedMotion, kinds, statuses, state, el, list, number, count, chapterNumber, query, sourceChapter, chapterURL, resourceURL, link, safeURL, officialLink, badge, sectionHeading, loading, empty, errorBox, api, overview, record, renderRail, selectField, updateChapterSelect };
-export { staticMode, basePath, sitePath, routePath };
+export { staticMode, basePath, sitePath, routePath, sourceLabels, sourceStatus };

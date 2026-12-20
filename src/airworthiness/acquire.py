@@ -117,7 +117,28 @@ def extract_html(data: bytes, url: str) -> Extraction:
     selector, container = max(containers, key=lambda item: len(item[1].get_text()), default=("", None))
     is_standard = urlsplit(url).hostname == "std.samr.gov.cn"
     if is_standard:
-        container = soup.select_one(".detail, .standard-detail, .std-detail, .main-content, .container") or container
+        # The first .container is generally the sign-in bar, not the standard.
+        if ("无法找到该页面" in visible or title.startswith("系统提示")
+                or re.search(r"找到相关结果约\s*0\s*个", visible)):
+            return Extraction("failed", method="html-error-page", title=title,
+                              note="标准平台未返回对应详情，需核对编号、年份或入口。")
+        fields = {}
+        for label in soup.select("dt.basicInfo-item"):
+            value = label.find_next_sibling()
+            if value and value.name == "dd":
+                fields.setdefault(label.get_text(" ", strip=True), value.get_text(" ", strip=True))
+        if fields.get("标准号"):
+            status = next((text for badge in soup.select(".s-status")
+                           if (text := badge.get_text(" ", strip=True)) in
+                           {"现行", "废止", "已废止", "即将实施", "即将废止", "已发布"}), "状态待核")
+            heading = soup.select_one("h4")
+            lines = ["- 标准状态：" + fields["标准号"] + " " + status]
+            lines.extend(f"- {name}：{fields[name]}" for name in
+                         ("发布日期", "实施日期", "全部代替标准", "被代替标准") if fields.get(name))
+            return Extraction("metadata", "\n".join(lines), method="html:samr-basic-info",
+                              title=heading.get_text(" ", strip=True) if heading else title,
+                              note="仅提取全国标准信息公共服务平台的版本信息，未收录标准正文。")
+        container = soup.select_one(".detail, .standard-detail, .std-detail, .main-content") or container
     if container:
         body = re.sub(r"\n[ \t]+", "\n", _markdown(container, url))
         body = re.sub(r"\n{3,}", "\n\n", body).strip()

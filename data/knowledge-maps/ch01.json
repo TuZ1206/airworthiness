@@ -1,16 +1,169 @@
 {
-  "chapter_id": "ch01", "title": "复合材料适航法规体系概论", "version": "v1", "review_status": "pending",
+  "chapter_id": "ch01",
+  "title": "复合材料适航法规体系概论",
+  "version": "v2",
+  "review_status": "pending",
   "nodes": [
-    {"knowledge_node_id":"KM-CH01-N001","name":"复合材料适航法规体系","category":"章节总览","summary":"组织法规层级、初始适航、产品标准和持续适航四条阅读主线。","source_refs":[{"source_id":"CH01-S001","source_locator":""}],"review_status":"pending"},
-    {"knowledge_node_id":"KM-CH01-N002","name":"法规资料与基本概念","category":"法规基础","summary":"按法律、行政法规、民航规章和规范性文件组织本章阅读；该组织不构成法定层级或效力判断。","source_refs":[{"source_id":"CH01-S001","source_locator":""},{"source_id":"CH01-S002","source_locator":""}],"review_status":"pending"},
-    {"knowledge_node_id":"KM-CH01-N003","name":"型号、生产与委任的证件链","category":"审定活动","summary":"从型号审定、生产批准和在授权范围内开展的委任活动理解初始适航责任链。","source_refs":[{"source_id":"CH01-S005","source_locator":""},{"source_id":"CH01-S006","source_locator":""}],"review_status":"pending"},
-    {"knowledge_node_id":"KM-CH01-N004","name":"产品适航标准与复合材料","category":"法规基础","summary":"按航空器类别进入适航标准，并区分公开正文与仅有状态信息的标准。","source_refs":[{"source_id":"CH01-S008","source_locator":""},{"source_id":"CH01-S020","source_locator":""}],"review_status":"pending"},
-    {"knowledge_node_id":"KM-CH01-N005","name":"持续适航与后续管理","category":"跨章接口","summary":"连接适航批准后的安全改进、适航指令和维修活动；跨境接受范围需另按双边文件和项目条件判断。","source_refs":[{"source_id":"CH01-S013","source_locator":""},{"source_id":"CH01-S014","source_locator":""}],"review_status":"pending"}
+    {
+      "knowledge_node_id": "KM-CH01-N001",
+      "name": "复合材料适航法规体系",
+      "category": "章节总览",
+      "summary": "从民用航空法的适航管理规定出发，分四条路径阅读本章。图中“组成”表示编者安排的阅读路线。",
+      "source_refs": [
+        {
+          "source_id": "CH01-S001",
+          "source_locator": "clause-35",
+          "label": "第三十五条",
+          "quote": "国务院根据本法制定民用航空器适航管理规定。"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "knowledge_node_id": "KM-CH01-N002",
+      "name": "法规资料与基本概念",
+      "category": "法规基础",
+      "summary": "对照法律中的民用航空器定义与行政法规中的适航管理范围。",
+      "source_refs": [
+        {
+          "source_id": "CH01-S001",
+          "source_locator": "clause-11",
+          "label": "第十一条",
+          "quote": "本法所称民用航空器，是指除用于执行军事、海关、警务、消防救援飞行任务外的航空器。"
+        },
+        {
+          "source_id": "CH01-S002",
+          "source_locator": "clause-3",
+          "label": "第三条",
+          "quote": "民用航空器的适航管理，是根据国家的有关规定，对民用航空器的设计、生产、使用和维修"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "knowledge_node_id": "KM-CH01-N003",
+      "name": "型号、生产与委任的证件链",
+      "category": "审定活动",
+      "summary": "在合格审定规定中查找型号合格审定与生产许可审定，再查阅型号合格审定程序对委任代表授权范围的说明。",
+      "source_refs": [
+        {
+          "source_id": "CH01-S005",
+          "source_locator": "paragraph-709773a54db9e727",
+          "label": "第21.2A条 · PDF 第5页",
+          "quote": "本规定适用于民用航空产品和零部件的型号合格审定"
+        },
+        {
+          "source_id": "CH01-S006",
+          "source_locator": "paragraph-64c774c43d13e515",
+          "label": "委任代表定义（22）· PDF 第13页",
+          "quote": "在授权范围内从事适航管理中有关审定、检验工作的个人。"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "knowledge_node_id": "KM-CH01-N004",
+      "name": "产品适航标准与复合材料",
+      "category": "法规基础",
+      "summary": "从运输类飞机适航标准查阅材料适用性和强度性能。行业标准另列为查找线索，其条文不作为本图的公开依据。",
+      "source_refs": [
+        {
+          "source_id": "CH01-S008",
+          "source_locator": "clause-25-603",
+          "label": "第25.603条 · 主文第146页",
+          "quote": "其损坏可能对安全性有不利影响的零件所用材料的适用性"
+        },
+        {
+          "source_id": "CH01-S020",
+          "source_locator": "第1章 范围 · PDF 第5页（印刷第1页）",
+          "role": "navigation",
+          "original_sha256": "ba374908a80f7dfdf01d40aba3ae16d500a82f9c415416a512dc63abd4f3e9c5"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "knowledge_node_id": "KM-CH01-N005",
+      "name": "持续适航与后续管理",
+      "category": "跨章接口",
+      "summary": "分别查阅运输类飞机的持续适航和安全改进要求，以及适航指令的颁发条件。",
+      "source_refs": [
+        {
+          "source_id": "CH01-S013",
+          "source_locator": "clause-26-1",
+          "label": "第26.1条 · PDF 第1页",
+          "quote": "本规章为支持运输类飞机的持续适航和安全改进"
+        },
+        {
+          "source_id": "CH01-S014",
+          "source_locator": "clause-2",
+          "label": "第二条",
+          "quote": "当民用航空产品处于下述情况之一时，颁发适航指令"
+        }
+      ],
+      "review_status": "pending"
+    }
   ],
   "relations": [
-    {"knowledge_relation_id":"KM-CH01-R001","from_node_id":"KM-CH01-N001","type":"组成","to_node_id":"KM-CH01-N002","source_refs":[{"source_id":"CH01-S001","source_locator":""}],"review_status":"pending"},
-    {"knowledge_relation_id":"KM-CH01-R002","from_node_id":"KM-CH01-N001","type":"组成","to_node_id":"KM-CH01-N003","source_refs":[{"source_id":"CH01-S005","source_locator":""}],"review_status":"pending"},
-    {"knowledge_relation_id":"KM-CH01-R003","from_node_id":"KM-CH01-N001","type":"组成","to_node_id":"KM-CH01-N004","source_refs":[{"source_id":"CH01-S008","source_locator":""}],"review_status":"pending"},
-    {"knowledge_relation_id":"KM-CH01-R004","from_node_id":"KM-CH01-N001","type":"组成","to_node_id":"KM-CH01-N005","source_refs":[{"source_id":"CH01-S013","source_locator":""}],"review_status":"pending"}
+    {
+      "knowledge_relation_id": "KM-CH01-R001",
+      "from_node_id": "KM-CH01-N001",
+      "type": "组成",
+      "to_node_id": "KM-CH01-N002",
+      "source_refs": [
+        {
+          "source_id": "CH01-S001",
+          "source_locator": "clause-35",
+          "label": "第三十五条",
+          "quote": "国务院根据本法制定民用航空器适航管理规定。"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "knowledge_relation_id": "KM-CH01-R002",
+      "from_node_id": "KM-CH01-N001",
+      "type": "组成",
+      "to_node_id": "KM-CH01-N003",
+      "source_refs": [
+        {
+          "source_id": "CH01-S005",
+          "source_locator": "paragraph-f5008e69abc573a4",
+          "label": "第21.2A条 · PDF 第5页",
+          "quote": "生产许可审定和适航合格审定，包括下列证件的申请、颁发"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "knowledge_relation_id": "KM-CH01-R003",
+      "from_node_id": "KM-CH01-N001",
+      "type": "组成",
+      "to_node_id": "KM-CH01-N004",
+      "source_refs": [
+        {
+          "source_id": "CH01-S008",
+          "source_locator": "clause-25-613",
+          "label": "第25.613条 · 主文第148页",
+          "quote": "材料的强度性能必须以足够的材料试验为依据"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "knowledge_relation_id": "KM-CH01-R004",
+      "from_node_id": "KM-CH01-N001",
+      "type": "组成",
+      "to_node_id": "KM-CH01-N005",
+      "source_refs": [
+        {
+          "source_id": "CH01-S013",
+          "source_locator": "clause-26-1",
+          "label": "第26.1条 · PDF 第1页",
+          "quote": "包括实施评估、制定设计更改、编制持续适航文件"
+        }
+      ],
+      "review_status": "pending"
+    }
   ]
 }
