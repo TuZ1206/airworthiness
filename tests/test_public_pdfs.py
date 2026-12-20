@@ -5,6 +5,10 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from zipfile import ZipFile
+
+from airworthiness.pdf_backup import restore
+from airworthiness.release import check_originals
 
 from airworthiness.acquire_http import Download
 from airworthiness.public_pdfs import prefetch, publication_candidates
@@ -49,6 +53,37 @@ class PublicPDFTests(unittest.TestCase):
 
     def acquired(self, digest=DIGEST, url=URL, kind="extracted"):
         return dict(content_kind=kind, originals=[dict(url=url, original_sha256=digest)])
+
+    def test_backup_and_release_gate_require_exact_eligible_originals(self):
+        self.write([self.row()], {"CH01-S001": self.acquired()})
+        pack = self.root / "verified.zip"
+        with ZipFile(pack, "w") as bundle:
+            bundle.writestr(DIGEST + ".pdf", PDF)
+            bundle.writestr("../unexpected.pdf", b"ignore")
+        checksum = hashlib.sha256(pack.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(ValueError, "archive checksum"):
+            restore(self.root, pack, "0" * 64)
+        self.assertEqual(restore(self.root, pack, checksum), 1)
+        self.assertEqual((self.root / ".cache/pages-originals" / (DIGEST + ".pdf")).read_bytes(), PDF)
+        self.assertFalse((self.root / ".cache/unexpected.pdf").exists())
+        report = prefetch(self.root, missing_only=True, fetcher=object())
+        self.assertEqual(report["backed_up"][0]["sha256"], DIGEST)
+        self.assertEqual(report["verified_bytes"], 0)
+        site = self.root / "site"
+        original = site / "originals/CH01-S001/0.pdf"
+        original.parent.mkdir(parents=True)
+        (site / "manifest.json").write_text('{"original_count":1}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            check_originals(self.root, site)
+        original.write_bytes(PDF)
+        check_originals(self.root, site)
+        original.write_bytes(PDF + b"changed")
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            check_originals(self.root, site)
+        with ZipFile(pack, "w") as bundle:
+            bundle.writestr(DIGEST + ".pdf", PDF + b"changed")
+        with self.assertRaisesRegex(ValueError, "PDF checksum"):
+            restore(self.root, pack, hashlib.sha256(pack.read_bytes()).hexdigest())
 
     def test_policy_excludes_standards_obsolete_unknown_and_metadata(self):
         rows = [self.row(), self.row("CH01-S002", "GB/T 1447-2005"),

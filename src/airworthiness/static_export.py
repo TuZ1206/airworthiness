@@ -7,6 +7,7 @@ PDF snapshots are published.
 """
 import argparse
 import gzip
+import hashlib
 from html import escape
 import json
 import os
@@ -172,7 +173,7 @@ def _source_revision(root):
     return None
 
 
-def export_site(root, output, base_path="/airworthiness", include_originals=False):
+def export_site(root, output, base_path="/airworthiness", include_originals=False, use_backup=False):
     """Export a new site and return its public ``manifest.json`` dictionary.
 
     JSON uses the existing API shapes, with all resource rows in ``{items:[]}``.
@@ -286,20 +287,31 @@ def export_site(root, output, base_path="/airworthiness", include_originals=Fals
                     if identity not in eligible_originals.get(source_id, ()):
                         continue
                     path = cached_original(root, doc, index)
-                    if path is None:
-                        continue
-                    try:
+                    if path is None and use_backup:
+                        path = root / ".cache/pages-originals" / (identity[2] + ".pdf")
+                        if not path.is_file():
+                            continue
                         _no_links(path)
-                        size = path.stat().st_size
-                    except (OSError, ValueError):
+                        if path.stat().st_size > MAX_ORIGINAL_BYTES:
+                            raise ValueError("Oversized backup PDF")
+                        data = path.read_bytes()
+                        if not data.startswith(b"%PDF-") or hashlib.sha256(data).hexdigest() != identity[2]:
+                            raise ValueError("Corrupt backup PDF")
+                    elif path is not None:
+                        try:
+                            _no_links(path)
+                            size = path.stat().st_size
+                        except (OSError, ValueError):
+                            continue
+                        if size > MAX_ORIGINAL_BYTES or original_bytes + size > MAX_ORIGINALS_BYTES:
+                            continue
+                        snapshot = original_snapshot(root, doc, index)
+                        if snapshot is None:
+                            continue
+                        with snapshot:
+                            data = snapshot.getvalue()
+                    else:
                         continue
-                    if size > MAX_ORIGINAL_BYTES or original_bytes + size > MAX_ORIGINALS_BYTES:
-                        continue
-                    snapshot = original_snapshot(root, doc, index)
-                    if snapshot is None:
-                        continue
-                    with snapshot:
-                        data = snapshot.getvalue()
                     if len(data) > MAX_ORIGINAL_BYTES or original_bytes + len(data) > MAX_ORIGINALS_BYTES:
                         continue
                     name = f"originals/{source_id}/{index}.pdf"
@@ -325,9 +337,10 @@ def main(argv=None):
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--base-path", default="/airworthiness")
     parser.add_argument("--include-originals", action="store_true")
+    parser.add_argument("--use-backup", action="store_true")
     args = parser.parse_args(argv)
     try:
-        manifest = export_site(args.root, args.output, args.base_path, args.include_originals)
+        manifest = export_site(args.root, args.output, args.base_path, args.include_originals, args.use_backup)
     except (ValueError, OSError, RuntimeError) as exc:
         parser.exit(2, f"Export failed: {exc}\n")
     print(json.dumps(manifest, ensure_ascii=True))

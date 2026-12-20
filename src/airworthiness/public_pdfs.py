@@ -81,7 +81,7 @@ def publication_candidates(root):
     return sorted(candidates, key=lambda item: (-len(item[3]), item[0])), sorted(conflicts)
 
 
-def prefetch(root, *, fetcher=None, max_bytes=MAX_FETCH_BYTES):
+def prefetch(root, *, fetcher=None, max_bytes=MAX_FETCH_BYTES, missing_only=False):
     root = Path(root).resolve()
     candidates, conflicts = publication_candidates(root)
     fetcher = fetcher or Fetcher(root / ".cache/acquisition", retries=0,
@@ -89,6 +89,13 @@ def prefetch(root, *, fetcher=None, max_bytes=MAX_FETCH_BYTES):
     report = {"candidates": len(candidates), "conflicts": conflicts,
               "verified": [], "skipped": [], "verified_bytes": 0}
     for request, final, expected, sources in candidates:
+        if missing_only:
+            backup = root / ".cache/pages-originals" / (expected + ".pdf")
+            if backup.is_file() and not backup.is_symlink() and 0 < backup.stat().st_size <= MAX_PDF_BYTES:
+                data = backup.read_bytes()
+                if data.startswith(b"%PDF-") and hashlib.sha256(data).hexdigest() == expected:
+                    report.setdefault("backed_up", []).append({"sources": sources, "sha256": expected})
+                    continue
         if report["verified_bytes"] >= max_bytes:
             report["skipped"].append({"sources": sources, "reason": "build byte budget"})
             continue
@@ -111,8 +118,9 @@ def prefetch(root, *, fetcher=None, max_bytes=MAX_FETCH_BYTES):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Prefetch eligible official PDFs for a Pages build")
     parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument("--missing-only", action="store_true")
     args = parser.parse_args(argv)
-    report = prefetch(args.root)
+    report = prefetch(args.root, missing_only=args.missing_only)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
 

@@ -433,6 +433,17 @@ class StaticExportTests(unittest.TestCase):
         self.assertEqual(self.read_json("manifest.json")["original_count"], 0)
         self.assertEqual(self.read_json("data/documents/CH01-S001.json")["static_originals"], [])
 
+    def test_verified_backup_replaces_missing_cache_only_when_requested(self):
+        backup = self.root / ".cache/pages-originals" / (hashlib.sha256(PDF).hexdigest() + ".pdf")
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        backup.write_bytes(PDF)
+        self.export(include_originals=True, use_backup=True)
+        self.assertEqual((self.output / "originals/CH01-S001/0.pdf").read_bytes(), PDF)
+        backup.write_bytes(PDF + b"changed")
+        self.output = self.work / "changed"
+        with self.assertRaisesRegex(ValueError, "Corrupt backup"):
+            self.export(include_originals=True, use_backup=True)
+
     def test_original_20_mib_boundary_is_enforced(self):
         for size in (20 * 1024 * 1024, 20 * 1024 * 1024 + 1):
             with self.subTest(size=size):

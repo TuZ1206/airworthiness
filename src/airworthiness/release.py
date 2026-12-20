@@ -1,10 +1,13 @@
 """Check library coverage against named, version-controlled registrations."""
 import argparse
 import gzip
+import hashlib
+from collections import Counter
 import json
 from pathlib import Path
 
 from .catalog import connect, quality
+from .public_pdfs import publication_candidates
 
 
 def regressions(report, baseline, readable, located):
@@ -69,16 +72,33 @@ def check_site(site, report):
             raise ValueError(f"Private file in release: {path}")
 
 
+def check_originals(root, site):
+    site = Path(site)
+    candidates, conflicts = publication_candidates(root)
+    expected = Counter((sid, digest) for _, _, digest, ids in candidates for sid in ids)
+    actual = Counter()
+    for path in (site / "originals").rglob("*.pdf"):
+        actual[path.parent.name, hashlib.sha256(path.read_bytes()).hexdigest()] += 1
+    manifest = json.loads((site / "manifest.json").read_text(encoding="utf-8"))
+    if (conflicts or not expected or actual != expected
+            or manifest["original_count"] != sum(actual.values())):
+        raise ValueError(f"Verified PDF coverage mismatch: {sum(actual.values())}/{sum(expected.values())}")
+    print("Verified PDF copies:", sum(actual.values()))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--database", type=Path, default=Path(".cache/library.sqlite3"))
     parser.add_argument("--site", type=Path, required=True)
+    parser.add_argument("--require-originals", action="store_true")
     args = parser.parse_args()
     report = quality(args.database)
     failures = check_catalog(Path.cwd(), args.database, report)
     if failures:
         raise SystemExit("\n".join(failures))
     check_site(args.site, report)
+    if args.require_originals:
+        check_originals(Path.cwd(), args.site)
     print(json.dumps(report["metrics"], ensure_ascii=False))
 
 
