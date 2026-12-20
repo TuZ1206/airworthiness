@@ -50,9 +50,27 @@ def check_site(site, report):
     docs = list((data / "documents").glob("*.json"))
     if len(docs) != report["totals"]["sources"]:
         raise ValueError("Incomplete document set")
+    # A compact pack must reproduce every published body under the same source ID.
+    resources = json.loads((data / "resources.json").read_text(encoding="utf-8"))["items"]
+    references = {r["source_id"]: r["search_pack"] for r in resources}
+    bodies = {}
+    for pack in (data / "search").glob("pack-*.json"):
+        raw = pack.read_bytes()
+        key = hashlib.sha256(raw).hexdigest()[:16]
+        if pack.stem != "pack-" + key:
+            raise ValueError("Search pack checksum mismatch")
+        for group in json.loads(raw):
+            for sid in group["ids"]:
+                if sid in bodies or references.get(sid) != key:
+                    raise ValueError("Unexpected search pack member")
+                bodies[sid] = group["body"]
+    if len(bodies) != len(docs) or len(resources) != len(docs):
+        raise ValueError("Incomplete search packs")
     hits = 0
     for p in docs:
         doc = json.loads(p.read_text(encoding="utf-8"))
+        if bodies.get(doc["source_id"]) != doc["body"]:
+            raise ValueError("Search pack body mismatch")
         for term in doc["glossary"]:
             if term["locator_status"] == "source_only":
                 continue

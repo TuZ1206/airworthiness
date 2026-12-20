@@ -139,9 +139,16 @@ async function api(path, signal, onProgress) {
   const abort = () => controller.abort();
   if (signal.aborted) controller.abort();
   else signal.addEventListener('abort', abort, { once: true });
-  const timeout = window.setTimeout(() => { timedOut = true; controller.abort(); }, staticMode ? 90000 : 20000);
+  const expire = () => { timedOut = true; controller.abort(); };
+  let timeout = window.setTimeout(expire, staticMode ? 90000 : 20000);
+  const progress = event => {
+    // Large static downloads time out on inactivity, not total time across all chapters.
+    clearTimeout(timeout);
+    if (!controller.signal.aborted) timeout = window.setTimeout(expire, 90000);
+    onProgress?.(event);
+  };
   try {
-    if (staticMode) return await staticRequest(path, basePath, controller.signal, onProgress);
+    if (staticMode) return await staticRequest(path, basePath, controller.signal, progress);
     const response = await fetch(path, { signal: controller.signal, headers: { Accept: 'application/json' } });
     if (!response.ok) {
       const error = new Error(`HTTP ${response.status}`);

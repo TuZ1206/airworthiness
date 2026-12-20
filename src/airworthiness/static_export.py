@@ -173,6 +173,39 @@ def _source_revision(root):
     return None
 
 
+def _search_packs(documents, write_json):
+    """Ship each distinct body once, keeping every chapter registration searchable."""
+    groups = {}
+    for doc, _ in documents:
+        groups.setdefault(doc["body"], []).append(doc["source_id"])
+    refs = {}
+
+    def flush(rows):
+        data = _json_bytes(rows)
+        name = hashlib.sha256(data).hexdigest()[:16]
+        write_json(f"data/search/pack-{name}.json", rows)
+        for row in rows:
+            for sid in row["ids"]:
+                refs[sid] = name
+
+    pack, size = [], 0
+    # Keep neighboring sources together, splitting only between distinct bodies.
+    for body, ids in groups.items():
+        length = len(body.encode("utf-8"))
+        if pack and size + length > 2 * 1024 * 1024:
+            flush(pack)
+            pack, size = [], 0
+        pack.append({"ids": ids, "body": body})
+        size += length
+    if pack:
+        flush(pack)
+    return refs
+
+
+def _json_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+
+
 def export_site(root, output, base_path="/airworthiness", include_originals=False, use_backup=False):
     """Export a new site and return its public ``manifest.json`` dictionary.
 
@@ -207,7 +240,7 @@ def export_site(root, output, base_path="/airworthiness", include_originals=Fals
         written_bytes += len(data)
 
     def write_json(name, value):
-        data = (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        data = _json_bytes(value)
         write(name, data)
         write(name + ".gz", gzip.compress(data, mtime=0))
 
@@ -250,7 +283,12 @@ def export_site(root, output, base_path="/airworthiness", include_originals=Fals
             write("static/" + name, data)
         write_json("data/overview.json", overview)
         write_json("data/quality.json", quality)
-        write_json("data/resources.json", {"items": [catalog._public(payload) for payload, _ in documents]})
+        refs = _search_packs(documents, write_json)
+        write_json("data/resources.json", {"items": [
+            dict(catalog._public(payload), search_pack=refs[payload["source_id"]])
+            for payload, _ in documents
+        ]})
+        # Keep the original chapter indexes for readers cached before this release.
         for chapter_id in chapter_ids:
             chapter = catalog.chapter(database, chapter_id)
             _glossary_routes(chapter, base)

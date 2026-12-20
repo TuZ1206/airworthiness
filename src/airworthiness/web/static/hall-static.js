@@ -111,6 +111,45 @@ async function snapshotJSON(path, signal) {
   return data;
 }
 
+// Match Python str.isspace and re.MULTILINE (only a newline starts a heading).
+const spaces = /[\p{White_Space}\u001c-\u001f]+/gu;
+const headings = /(^|\n)#{1,6}[\p{White_Space}\u001c-\u001f]+/gu;
+
+async function packedEntries(candidates, base, signal, progress) {
+  const packs = [...new Set(candidates.map(item => item.search_pack))];
+  if (packs.some(id => typeof id !== 'string' || !/^[0-9a-f]{16}$/.test(id))) {
+    throw new Error('Invalid search pack name');
+  }
+  const wanted = new Map(candidates.map(item => [item.source_id, item]));
+  const seen = new Set(), entries = [];
+  let cursor = 0;
+  async function loadNext() {
+    while (cursor < packs.length) {
+      const id = packs[cursor++];
+      const groups = await snapshotJSON(base + '/data/search/pack-' + id + '.json', signal);
+      checkAbort(signal);
+      if (!Array.isArray(groups)) throw new Error('Invalid search pack');
+      for (const group of groups) {
+        if (!Array.isArray(group?.ids) || typeof group.body !== 'string') throw new Error('Invalid body');
+        const plain = group.body.replace(headings, '$1').replace(spaces, '');
+        const text = group.body.replace(spaces, '');
+        for (const sid of group.ids) {
+          const item = wanted.get(sid);
+          if (!item) continue;
+          if (seen.has(sid) || item.search_pack !== id) throw new Error('Conflicting search pack member');
+          seen.add(sid);
+          const prefix = ((item.title || '') + (item.document_code || '')).replace(spaces, '');
+          entries.push({ source_id: sid, search_text: (prefix + text).toLowerCase(), plain });
+        }
+      }
+      progress(new Set(candidates.filter(item => !seen.has(item.source_id)).map(item => item.chapter_id)).size);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(packs.length, 5) }, loadNext));
+  if (seen.size !== candidates.length) throw new Error('Incomplete search packs');
+  return entries;
+}
+
 async function staticRequest(path, base, signal, onProgress) {
   checkAbort(signal);
   if (!/^(?:\/[A-Za-z0-9_-]+)*$/.test(base) || !path.startsWith('/api/')) throw requestError(404, '未找到资料。');
@@ -154,6 +193,13 @@ async function staticRequest(path, base, signal, onProgress) {
       [row.title, row.document_code].some(value => (value || '').replace(/\s/g, '').toLowerCase().includes(options.needle))
     ).sort((a, b) => statusRank(a) - statusRank(b)).slice(0, 5);
     onProgress?.({ preview, loaded: 0, total: chapters.length });
+    if (candidates.some(item => Object.hasOwn(item, 'search_pack'))) {
+      const packed = await packedEntries(candidates, base, signal, remaining => {
+        onProgress?.({ preview, loaded: chapters.length - remaining, total: chapters.length });
+      });
+      return searchResources(catalog.items, packed, url.searchParams);
+    }
+    // A cached catalog from an older deployment still points to chapter snapshots.
     for (let i = 0; i < chapters.length; i += 3) {
       const shards = await Promise.all(chapters.slice(i, i + 3).map(chapter => {
         if (!/^ch0[1-9]$/.test(chapter)) throw new Error('Invalid search shard');

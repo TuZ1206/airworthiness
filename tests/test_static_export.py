@@ -280,7 +280,14 @@ class StaticExportTests(unittest.TestCase):
         with catalog.connect(database) as db:
             rows = db.execute("SELECT payload,search_text FROM documents ORDER BY chapter_id,source_id").fetchall()
         public = self.read_json("data/resources.json")["items"]
+        lookup = {item["source_id"]: item.pop("search_pack") for item in public}
         self.assertEqual(public, [catalog._public(json.loads(row["payload"])) for row in rows])
+        for row in rows:
+            doc = json.loads(row["payload"])
+            name = lookup[doc["source_id"]]
+            self.assertRegex(name, r"^[0-9a-f]{16}$")
+            pack = self.read_json(f"data/search/pack-{name}.json")
+            self.assertEqual([r["body"] for r in pack if doc["source_id"] in r["ids"]], [doc["body"]])
         for row in rows:
             payload = json.loads(row["payload"])
             sid = payload["source_id"]

@@ -134,6 +134,104 @@ assert.equal(context.searchResources([],[],new URLSearchParams('page=-2&page_siz
 })().catch(e=>{console.error(e);process.exitCode=1;});
 """)
 
+    def test_compact_search_reuses_bodies_and_loads_only_selected_packs(self):
+        self.run_js(r"""
+(async()=>{
+ const {gzipSync}=require('node:zlib');
+ const pack='0123456789abcdef', other='fedcba9876543210';
+ const rows=[
+   {source_id:'CH01-S001',chapter_id:'ch01',title:'新标准',document_code:'AP-11R2',document_status:'effective',search_pack:pack},
+   {source_id:'CH02-S001',chapter_id:'ch02',title:'旧标准',document_code:'AP-11R1',document_status:'abolished',search_pack:pack},
+   {source_id:'CH03-S001',chapter_id:'ch03',title:'别项',document_code:'X',document_status:'effective',search_pack:other}];
+ const first='/nested/hall/data/search/pack-'+pack+'.json.gz';
+ const second='/nested/hall/data/search/pack-'+other+'.json.gz';
+ const payloads={
+   '/nested/hall/data/resources.json.gz':{items:rows},
+   [first]:[{ids:['CH01-S001','CH02-S001'],body:'## 条 款\n\nAbC 复合\n材 料'}],
+   [second]:[{ids:['CH03-S001'],body:'### 第二条\n\n其他正文'}]};
+ const calls=[];
+ context.fetch=async url=>{
+   calls.push(url);
+   assert.ok(Object.hasOwn(payloads,url),url);
+   return new Response(gzipSync(JSON.stringify(payloads[url])));
+ };
+ const search=q=>context.staticRequest('/api/resources?'+q,'/nested/hall',new AbortController().signal);
+ assert.equal((await search('chapter=ch01')).total,1);
+ assert.equal(calls.length,1);
+ const selected=await search('q=复合材料&chapter=ch01');
+ assert.equal(selected.total,1);
+ assert.equal(selected.items[0].snippet,'条款AbC复合材料');
+ assert.deepEqual(calls,['/nested/hall/data/resources.json.gz',first]);
+ assert.equal((await search('q=复合材料&status=abolished')).items[0].source_id,'CH02-S001');
+ assert.equal(calls.length,2);
+ const all=await search('q=abc复合材料');
+ assert.equal(all.total,2);
+ assert.equal(all.items[0].source_id,'CH01-S001');
+ assert.equal((await search('q=旧标准')).total,1);
+ assert.equal((await search('q=旧标准')).items[0].source_id,'CH02-S001');
+ assert.equal((await search('q=AP-11r2')).total,1);
+ assert.equal((await search('q=AP-11r2')).items[0].source_id,'CH01-S001');
+ assert.equal((await search('q=其他正文')).items[0].source_id,'CH03-S001');
+ assert.deepEqual(calls,['/nested/hall/data/resources.json.gz',first,second]);
+ // A cold query for both registrations must not start duplicate parallel fetches.
+ let coldRequests=0;
+ context.fetch=async url=>{
+   if(url.includes('/resources.json')) return new Response(JSON.stringify({items:rows.slice(0,2)}));
+   coldRequests++;
+   assert.equal(url,'/cold/data/search/pack-'+pack+'.json.gz');
+   return new Response(JSON.stringify(payloads[first]));
+ };
+ const cold=await context.staticRequest('/api/resources?q=复合材料','/cold',new AbortController().signal);
+ assert.equal(cold.total,2);
+ assert.equal(coldRequests,1);
+})().catch(e=>{console.error(e);process.exitCode=1;});
+""")
+
+    def test_bad_compact_indexes_cannot_yield_partial_search_results(self):
+        self.run_js(r"""
+(async()=>{
+ const a='CH01-S001',b='CH01-S002',pack='0123456789abcdef';
+ let serial=0;
+ async function reject(key,payload,invalidName=false){
+   const base='/bad'+(++serial), calls=[];
+   context.fetch=async url=>{
+     calls.push(url);
+     if(url.includes('/resources.json')) return new Response(JSON.stringify({items:[a,b].map(source_id=>
+       ({source_id,chapter_id:'ch01',title:'材料',document_code:'GB',search_pack:key}))}));
+     if(payload===null) return new Response('Unavailable',{status:503});
+     return new Response(JSON.stringify(payload));
+   };
+   await assert.rejects(context.staticRequest('/api/resources?q=材料',base,new AbortController().signal));
+   if(invalidName) assert.ok(calls.every(url=>url.startsWith(base+'/data/resources.json')),calls.join());
+ }
+ for(const bad of ['../chapter','0123456789abcdeF','abc','0123456789abcdef0','',42]){
+   await reject(bad,[{ids:[a,b],body:'正文'}],true);
+ }
+ for(const payload of [null,{},[],[{ids:[a],body:'材料'}],
+   [{ids:[a,b],body:'材料'},{ids:[a],body:'另一条'}],
+   [{ids:[a,a,b],body:'材料'}],[{ids:[a,b],body:17}],[{ids:a,body:'材料'}]]){
+   await reject(pack,payload);
+ }
+})().catch(e=>{console.error(e);process.exitCode=1;});
+""")
+
+    def test_legacy_catalog_still_uses_chapter_indexes_without_pack_names(self):
+        self.run_js(r"""
+(async()=>{
+ const calls=[];
+ const legacy={source_id:'CH02-S005',chapter_id:'ch02',title:'原版资料',document_code:'GB'};
+ context.fetch=async url=>{
+   calls.push(url);
+   const data=url.includes('/resources.json') ? {items:[legacy]} :
+     [{source_id:legacy.source_id,search_text:'原版资料gb材料试验',plain:'材料试验'}];
+   return new Response(JSON.stringify(data));
+ };
+ const result=await context.staticRequest('/api/resources?q=材料','/legacy',new AbortController().signal);
+ assert.equal(result.items[0].snippet,'材料试验');
+ assert.deepEqual(calls,['/legacy/data/resources.json.gz','/legacy/data/search/ch02.json.gz']);
+})().catch(e=>{console.error(e);process.exitCode=1;});
+""")
+
     def test_knowledge_node_preserves_canonical_review_evidence(self):
         self.run_js(r"""
 (async()=>{
