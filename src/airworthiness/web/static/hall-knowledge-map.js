@@ -1,5 +1,6 @@
 /* Human-authored chapter knowledge map. This is intentionally separate from CSV relation indexing. */
 import { el, list, link, resourceURL } from './hall-core.js';
+import { readingHash } from './hall-document-view.js';
 
 const categoryLabels = {
   concept: '核心概念', regulation: '法规基础', procedure: '程序活动',
@@ -9,7 +10,8 @@ const categoryLabels = {
 function refLinks(refs, chapter) {
   return el('ul', { class: 'knowledge-source-list' }, list(refs).map(ref =>
     el('li', {}, link(`${ref.source_id} · ${ref.document_code} · ${ref.label || ref.source_locator} ↗`,
-      resourceURL({ source_id: ref.source_id, chapter_id: chapter.id }) + '#' + encodeURIComponent(ref.source_locator),
+      resourceURL({ source_id: ref.source_id, chapter_id: chapter.id }, '') +
+        (ref.role === 'navigation' ? '' : readingHash(ref.source_locator)),
       { class: 'knowledge-source-link', title: ref.quote }))));
 }
 

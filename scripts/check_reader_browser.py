@@ -3,6 +3,7 @@
 Requires Node.js with playwright and a Chromium browser. With the package
 installed in editable mode, run python scripts/check_reader_browser.py
 --channel msedge, or pass --site <export-directory> for a Pages snapshot.
+Use --review-links to check canonical and legacy professional review links.
 """
 import argparse
 import json
@@ -40,9 +41,11 @@ def static_site(folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", type=Path)
+    parser.add_argument("--review-links", action="store_true", help="Click all first-chapter citations")
     parser.add_argument("--channel", default="")
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
+    script = "review_links_browser.cjs" if args.review_links else "reader_browser.cjs"
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
@@ -51,14 +54,14 @@ def main():
         else:
             app = create_app({"DATA_ROOT": ROOT, "DATABASE": Path(temp) / "reader-smoke.sqlite3"})
             prefix = ""
-        with make_server("127.0.0.1", 0, app) as server:
+        with make_server("127.0.0.1", 0, app, threaded=True) as server:
             threading.Thread(target=server.serve_forever, daemon=True).start()
             try:
                 subprocess.run([
-                    "node", str(ROOT / "tests/reader_browser.cjs"),
+                    "node", str(ROOT / "tests" / script),
                     f"http://127.0.0.1:{server.server_port}{prefix}",
                     "static" if args.site else "web", args.channel, str(args.screenshots or ""),
-                ], check=True, timeout=300)
+                ], check=True, timeout=600 if args.review_links else 300)
             finally:
                 server.shutdown()
 

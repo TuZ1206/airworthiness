@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 
 from .catalog import connect, quality
+from .glossary_context import POINTERS, related_passage
+from .review_evidence import current_documents, current_ledger
 from .public_pdfs import publication_candidates
 
 
@@ -33,9 +35,12 @@ def check_catalog(root, database, report=None):
     with connect(database) as db:
         readable = [r[0] for r in db.execute(
             "SELECT source_id FROM documents WHERE content_kind IN ('fulltext', 'extracted')")]
-        located = [r[0] for r in db.execute("SELECT term_id,payload FROM terms")
-                   if json.loads(r[1])["locator_status"] in {"text_match", "verified_clause"}]
-    return regressions(report or quality(database), baseline, readable, located)
+        terms = [json.loads(r[0]) for r in db.execute("SELECT payload FROM terms ORDER BY term_id")]
+        located = [t["term_id"] for t in terms if t["locator_status"] in {"text_match", "verified_clause"}]
+        documents, ledger = current_documents(db), current_ledger(db)
+        failures = [f"Stale related passage: {t['term_id']}" for t in terms
+                    if t.get("related_passage") != related_passage(t, documents, ledger)]
+    return failures + regressions(report or quality(database), baseline, readable, located)
 
 
 def check_site(site, report):
@@ -66,12 +71,18 @@ def check_site(site, report):
                 bodies[sid] = group["body"]
     if len(bodies) != len(docs) or len(resources) != len(docs):
         raise ValueError("Incomplete search packs")
-    hits = 0
+    hits, terms, context_docs = 0, {}, {}
+    context_sources = {sid for rule in POINTERS.values() for sid in (rule.source, rule.registration)}
     for p in docs:
         doc = json.loads(p.read_text(encoding="utf-8"))
         if bodies.get(doc["source_id"]) != doc["body"]:
             raise ValueError("Search pack body mismatch")
+        if doc["source_id"] in context_sources:
+            context_docs[doc["source_id"]] = doc
         for term in doc["glossary"]:
+            if term["term_id"] in terms or term["source_id"] != doc["source_id"]:
+                raise ValueError(f"Unexpected term registration: {term['term_id']}")
+            terms[term["term_id"]] = term
             if term["locator_status"] == "source_only":
                 continue
             anchor = term.get("locator_anchor")
@@ -82,12 +93,34 @@ def check_site(site, report):
             hits += 1
     if hits != report["metrics"]["term_hits"]:
         raise ValueError("Missing term references")
+    check_related_passages(data, terms, context_docs, report["metrics"])
     for p in data.rglob("*.json"):
         if gzip.decompress(Path(str(p) + ".gz").read_bytes()) != p.read_bytes():
             raise ValueError(f"Invalid static gzip copy: {p}")
     for path in site.rglob("*"):
         if path.is_file() and (path.name.startswith(".env") or path.suffix.lower() in {".db", ".sqlite3", ".zip"}):
             raise ValueError(f"Private file in release: {path}")
+
+
+def check_related_passages(data, terms, documents, metrics):
+    seen, count = set(), 0
+    for file in sorted((data / "chapters").glob("*.json")):
+        for item in json.loads(file.read_text(encoding="utf-8"))["glossary"]:
+            tid = item["term_id"]
+            if item != terms.get(tid) or tid in seen or item["chapter_id"] != file.stem:
+                raise ValueError(f"Chapter glossary mismatch: {tid}")
+            seen.add(tid)
+            passage = item.get("related_passage")
+            if passage != related_passage(item, documents, None):
+                raise ValueError(f"Invalid related passage: {tid}")
+            if passage:
+                doc = documents[passage["source_id"]]
+                if (item.get("locator_anchor") or item.get("definition_verified")
+                        or f'id="{passage["anchor"]}"' not in doc["html"]):
+                    raise ValueError(f"Missing or misclassified related passage: {tid}")
+                count += 1
+    if seen != terms.keys() or len(seen) != metrics["terms"] or count != metrics["related_passages"]:
+        raise ValueError("Incomplete glossary or related passages")
 
 
 def check_originals(root, site):

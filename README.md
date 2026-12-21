@@ -1,6 +1,12 @@
 # 民用航空适航法规资源大厅
 
-## 第五阶段 · 本机研究演示
+## 第六阶段 · 引用核查与本机演示
+
+[进度与复跑方法](docs/phase6-status.md) · [九章证据预审](docs/phase6-review.md) · [独立验收首测](docs/phase6-acceptance-first.md) · [同题复测](docs/phase6-acceptance-retest.md)
+
+正式专业问答保持关闭。预审只核对资料和定位，仍须专业人员签审。
+
+### 启动本机演示
 
 运行 `.\start-phase5.ps1` 打开[导师演示](http://127.0.0.1:5000/mentor-demo)。首页新增“按问题找资料”，模型外发默认关闭。运行 `.\start-phase5.ps1 -Stop` 可停止服务。第一章仍待专业审核，工作台只收集复核意见。
 

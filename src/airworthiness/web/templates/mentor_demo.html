@@ -13,7 +13,7 @@
 <section id="reader">
 <header><a href="/">适航资源馆</a><span>复合材料适航研究　/　内部演示</span><b>01　阅读导航</b></header>
 <div class="hero">
-  <p class="eyebrow">SITP　 /　 第五阶段</p>
+  <p class="eyebrow">SITP　 /　 第六阶段</p>
   <h1>从一个问题，找到法规原文</h1>
   <p>先识别术语，再筛选版本。读者可从候选条款回到原件，核对适用范围。</p>
   <a class="button" href="/#question-navigation">打开问题导航　↗</a>
@@ -46,17 +46,21 @@
 <tr><td>{{ label }} · 固定题</td><td>{{ row.hits }} / 30</td><td>{{ row.false_positives }} / 10</td><td>{{ row.median_ms }} ms</td></tr>
 {% endfor %}
 {% if holdout %}{% set row = holdout.results.local %}
-<tr><td>本机导航 · 独立补充题</td><td>{{ row.hits }} / 7</td><td>{{ row.false_positives }} / 3</td><td>{{ row.median_ms }} ms</td></tr>
+<tr><td>本机导航 · 原补充题</td><td>{{ row.hits }} / 7</td><td>{{ row.false_positives }} / 3</td><td>{{ row.median_ms }} ms</td></tr>
 {% endif %}
+{% for record,label in [(first,'独立验收 · 首测'),(retest,'同题复测 · 增加拦截后')] %}
+{% if record %}{% set row = record.results.local %}
+<tr><td>{{ label }}</td><td>{{ row.hits }} / 30</td><td>{{ row.false_positives }} / 10</td><td>{{ row.median_ms }} ms</td></tr>
+{% endif %}{% endfor %}
 </tbody></table>
-<p class="note">固定题用于调试。两种模式合计检查 {{ report.links.links }} 次站内链接，失效 {{ report.links.broken }} 次。{% if holdout %}独立补充题由另一智能体编写，首次未命中计划维修、设计供应商及 DTI 三题。{% endif %}尚未进行真实用户盲测，模拟成绩不能代表 DeepSeek。</p>
+<p class="note">固定题和原补充题用于调试。固定题两种模式共检查 {{ report.links.links }} 个链接，失效 {{ report.links.broken }} 次。{% if first %}独立题由另一智能体拟定，要求命中至少 27 题且零误荐。{% if retest %}同题复测不计作新盲测。{% endif %}{% endif %}尚未开展真人盲测或真实模型测试。</p>
 {% else %}<p class="note">当前资料版本暂无可用评测，请运行启动脚本的 -Evaluate 选项。</p>{% endif %}
 <h2>审核准备 <a href="/review-workbench">查看九章工作台　↗</a></h2>
-<p>首轮先核对第一章 7 份来源、5 个节点、4 条关系和 1 张整图。13 处引用中，12 处已有原文定位，另 1 处仅供导航。</p>
+<p>首轮先核对第一章 7 份来源、5 个节点、4 条关系和 1 张整图。13 处引用中，12 处可直达原文，另 1 处仅供导航。</p>
 <div class="bar" role="img" aria-label="新增133处中111处为候选定位，22处仍有缺口"><b>111 处候选定位</b><span>缺口 22</span></div>
-<p class="note">第二至九章分 50、45、38 处三批整理。缺口包括 14 处无公开正文、2 处受限扫描和 6 处依据不足。审核人核对原件并签审后，才能发布对应专业内容。</p>
-<h2>技术选择 <a href="/quality/">查看质量报告　↗</a></h2>
-<p>保留 SQLite。合成图上，SQLite 与 Neo4j 在撤销前后均各答对 4 题，小样本不足以判断大图性能。Dify 仅验证模拟接口，等待 Docker 环境后再测召回和撤销。</p>
+<p class="note">第二至九章已逐条登记。缺口包括 14 处无公开正文、2 处受限扫描和 6 处依据不足。审核人核对原件并签审后，才能发布对应专业内容。</p>
+<h2>下一步验证 <a href="/quality/">查看质量报告　↗</a></h2>
+<p>保留本机检索。优先核对容易混淆的相邻段落、缩写与版本，邀请学生、教师和工程人员各提供一组新问题。未通过独立验收和专业签审前，关闭正式问答。</p>
 <aside><strong>请导师确认</strong>　第一章的签审要求、适合参与的专业人员，以及下一轮应优先收集的真实问题。</aside>
 <footer><span>研究演示　·　仅供内部讨论</span><a href="#reader">返回现场试问　↑</a></footer>
 </section>

@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .ingest import load_inputs
+from .glossary_context import add_related_passages, current_glossary
 from .chapter_graph import build_chapter_graph
 from .identity import build_document_identity
 from .knowledge_maps import load_knowledge_maps, load_review_ledger, public_map, reviewed_map, reviewed_node
@@ -40,7 +41,7 @@ def input_fingerprint(root):
     paths = [path for folder in ("chapters", "acquired", "verification", "knowledge-maps", "reviews", "property-index")
              for path in sorted((root / "data" / folder).rglob("*"))]
     digest = hashlib.sha256()
-    for module in ("catalog.py", "chapter_graph.py", "identity.py", "bindings.py", "extraction_risks.py", "knowledge_maps.py", "review_evidence.py", "ingest.py", "reading.py", "locators.py", "verification.py", "property_index.py"):
+    for module in ("catalog.py", "chapter_graph.py", "identity.py", "bindings.py", "extraction_risks.py", "knowledge_maps.py", "review_evidence.py", "ingest.py", "reading.py", "locators.py", "glossary_context.py", "review_workbench.py", "verification.py", "property_index.py"):
         path = Path(__file__).with_name(module)
         digest.update(module.encode())
         digest.update(path.read_bytes() if path.is_file() else b"<not-installed>")
@@ -63,6 +64,7 @@ def build_catalog(root, path):
             doc["review_status"] = "update_required"
             issues.append({"kind": "unverified_approval", "source_id": sid,
                            "message": "审批记录与当前来源、版本或可引用正文不符，已撤下通过标记，需重新审核。"})
+    terms = add_related_passages(terms, by_source, review_ledger)
     knowledge_maps, _, knowledge_errors = load_knowledge_maps(root, chapters, docs, review_ledger)
     identity = build_document_identity(docs)
     property_rows = load_property_index(root, docs)
@@ -302,7 +304,8 @@ def chapter(path, chapter_id):
         result = json.loads(row[0])
         result["knowledge_map"] = reviewed_map(db, chapter_id)
         result["documents"] = [_public(json.loads(x[0])) for x in db.execute("SELECT payload FROM documents WHERE chapter_id=? ORDER BY source_id", (chapter_id,))]
-        result["glossary"] = [json.loads(x[0]) for x in db.execute("SELECT payload FROM terms WHERE chapter_id=? ORDER BY term_id", (chapter_id,))]
+        result["glossary"] = current_glossary(db, [json.loads(x[0]) for x in db.execute(
+            "SELECT payload FROM terms WHERE chapter_id=? ORDER BY term_id", (chapter_id,))])
     guide = result.get("guide")
     if guide:
         lines = ["## 本章定位", guide["positioning"], "## 专题路径"]
@@ -343,7 +346,8 @@ def document(path, source_id):
         result["navigation_note"] = NAVIGATION_NOTE
         if payload["content_kind"] == "extracted":
             result["extraction_note"] += " 自动阅读分段仅用于导航，不代表原文条款。"
-        result["glossary"] = [json.loads(x[0]) for x in db.execute("SELECT payload FROM terms WHERE source_id=? ORDER BY term_id", (source_id,))]
+        result["glossary"] = current_glossary(db, [json.loads(x[0]) for x in db.execute(
+            "SELECT payload FROM terms WHERE source_id=? ORDER BY term_id", (source_id,))])
         result["related_sources"] = []
         for other in db.execute("SELECT payload FROM documents WHERE source_id<>? ORDER BY source_id", (source_id,)):
             candidate = json.loads(other[0])
@@ -388,6 +392,7 @@ def quality(path):
         result["metrics"] = dict(**statuses, readable=readable, effective_readable=active,
             unique_bodies=len(unique), terms=len(terms), ocr_risks=len(risks),
             term_hits=sum(t["locator_status"] in {"text_match", "verified_clause"} for t in terms),
+            related_passages=sum(bool(t.get("related_passage")) for t in terms),
             stale_bindings=sum(i["kind"] == "stale_acquisition" for i in result["issues"]),
             canonical_documents=db.execute("SELECT count(*) FROM canonical_documents").fetchone()[0])
     return result

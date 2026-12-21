@@ -143,6 +143,44 @@ assert.equal(context.canEmbedOriginal({...doc, document_code:'HB 8605-2021'}), f
 assert.equal(context.canEmbedOriginal({...doc, document_status:'unknown'}), false);
 """)
 
+    def test_precise_text_fragments_normalize_without_capturing_unrelated_hashes(self):
+        self.run_js('hall-document-view.js', r"""
+for (const raw of ['clause-21-2a', 'paragraph-709773a54db9e727', 'page-146', 'chapter-1',
+                   'section-2fad--2', 'toc-clause-123']) {
+  for (const form of ['#' + raw, '#reading-' + raw, '#' + raw.replace('-', '%2D')]) {
+    assert.equal(context.readingHash(form), '#reading-' + raw);
+    assert.equal(context.initialDocumentMode({}, [], { hash: form }), 'text');
+  }
+}
+for (const hash of ['#chapter-graph', '#knowledge-map', '#reading-reading-clause-9',
+                    '#%ZZ', '#clause-4#bad', '#paragraph-1?source=CH01-S001']) {
+  assert.equal(context.readingHash(hash), '');
+  assert.equal(context.initialDocumentMode({}, [], { hash }), 'original');
+}
+""")
+
+    def test_knowledge_links_use_reader_ids_and_navigation_only_stays_on_the_file(self):
+        self.run_js('hall-document-view.js', r"""
+const base = '/chapters/ch01?source=CH01-S001';
+Object.assign(context, {
+  list: x => x, el: (tag, props, child) => child, link: (text, href) => href,
+  resourceURL: ({source_id}) => '/chapters/ch01?source=' + source_id
+});
+for (const name of ['hall-knowledge-map.js', 'hall-graph.js']) {
+  const source = fs.readFileSync(process.argv[1].replace('hall-document-view.js', name), 'utf8');
+  vm.runInContext(source.replace(/^import .*;\r?$/gm, '').replace(/^export .*;\r?$/gm, ''), context);
+}
+const row = {source_id:'CH01-S001', source_locator:'clause-35', quote:'原文'};
+const chapter = {id:'ch01'};
+const links = context.refLinks([row, {...row,source_locator:'reading-clause-35'},
+  {...row,role:'navigation'}, {...row,source_locator:undefined}], chapter);
+assert.deepEqual([...links], [base+'#reading-clause-35',base+'#reading-clause-35',base,base]);
+const record = { ...row, source_status:'effective', review_status:'approved', source_locator:'clause-35|原文' };
+assert.equal(context.graphSourceURL(record, chapter), base+'#reading-clause-35');
+assert.equal(context.graphSourceURL({...record,review_status:'pending'}, chapter), base);
+assert.equal(context.graphSourceURL({...record,source_locator:'按章节核对'}, chapter), base);
+""")
+
     def test_only_fixed_local_original_urls_can_enter_pdf_frame(self):
         self.run_js('hall-document-view.js', r"""
 const source='CH02-S006', good='/api/documents/CH02-S006/original';

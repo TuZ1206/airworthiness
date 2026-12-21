@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九章引用预审单 · 适航资源馆</title>
+<style>
+:root{--ink:#183349;--muted:#516a7b;--line:#d5e1e6;--brand:#006967;--paper:#fff;--soft:#eff7f5;--warn:#894516}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:var(--ink);font:16px/1.7 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main,header>div{width:min(1140px,93%);margin:auto}header{background:#112f44;color:white;padding:35px 0 30px;border-top:5px solid #36b4a2}header p{max-width:930px;margin:5px 0;color:#d4e5eb}
+h1,h2,h3,p{margin:.45em 0}h1{font-size:clamp(28px,4vw,40px);line-height:1.35}h2{font-size:24px;line-height:1.4;margin-top:34px}h3{font-size:18px;line-height:1.45}
+a{color:#036862;text-decoration-thickness:1px;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e69131}
+small,.muted,summary{font-size:14px;color:var(--muted)}strong{font-weight:700}code{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+.tag,.warn,.ok{display:inline-block;padding:3px 10px;border-radius:5px;font-size:14px;font-weight:600}
+.warn{color:var(--warn);background:#fff0df}.ok{color:var(--brand);background:#e5f5ef}.tag{background:#e8eef4;color:#375168}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stats>div,article,.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px}article{margin:13px 0;scroll-margin-top:100px}.stats b{display:block;font-size:27px;color:var(--brand);line-height:1.3}.stats .stop{color:#984715}
+.box{margin:16px 0}.notice{border-left:5px solid #c87828}.line,nav,.filters,.links{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}nav{margin:17px 0}.line{justify-content:space-between}.line h3{margin:0}
+.filters{position:sticky;top:0;z-index:1;background:#f3f6f8;padding:12px 0;border-bottom:1px solid var(--line)}input,select,button{font:inherit;color:var(--ink);background:white;padding:7px 10px;border:1px solid #aabdc8;border-radius:6px}input{flex:1 1 220px;min-width:120px}button{cursor:pointer}button.primary{background:var(--brand);color:white;border-color:var(--brand)}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}th,td{padding:9px 12px;border-bottom:1px solid var(--line)}th{white-space:nowrap;color:#335367;background:#ecf2f5}.table{overflow-x:auto}tr:last-child td{border:0}
+blockquote{margin:12px 0;border-left:3px solid #7294a6;background:#f2f6f9;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.action{background:var(--soft);padding:10px 16px;border-radius:6px}.alt{border:1px dashed #b7986e;border-radius:6px;padding:12px 16px;background:#fffaf2;margin-top:10px}
+summary{cursor:pointer}details{margin-top:10px}details p{font-size:14px;overflow-wrap:anywhere}.links{margin-top:10px;font-size:14px}
+[hidden]{display:none!important}footer{padding:30px 0 50px}section,div[id]{scroll-margin-top:90px}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.stats>div,article,.box{padding:13px}.filters{position:static}.stats b{font-size:22px}body{font-size:15px}h2{font-size:21px}.line{align-items:flex-start}th,td{padding:8px}}
+@media print{body{background:white;font-size:10pt}header{background:white;color:var(--ink);padding:8px 0}header p{color:var(--ink)}main,header>div{width:100%}nav,.filters,button,details,.links{display:none}article,.box,.stats>div{break-inside:avoid;padding:8px 12px}article{margin:7px 0}h2,h3{break-after:avoid}h2{font-size:16pt;margin-top:16px}h3{font-size:12pt}blockquote,.action{padding:5px 10px}small,.warn,.tag,.ok,.muted,td,th{font-size:9pt}.table{overflow:visible}td,th{padding:4px}a{color:inherit;text-decoration:none}.entry:after,.decision:after{content:"复核意见  ______________________________________________________________";display:block;padding-top:12px;color:#455c6c}}
+</style></head>
+<body><header id="top"><div><small style="color:#bbe5de">适航资源馆　/　内部复核　/　{{ as_of }}</small>
+<h1>九章引用预审单</h1><p>先审第一章 17 项，再核第二、六章 34 处候选。可按章筛选打印，在同批工作台记录意见。</p></div></header>
+<main>
+<div class="stats">
+<div><small>第一章正式签审</small><b class="stop">{{ '已通过' if summary.pilot_passed and not r6_due else '未通过' }}</b>{{ summary.pilot_signed }} / {{ summary.pilot_items }} 项有效批准</div>
+<div><small>第一章引用</small><b>{{ gates.ch01.bound }} 处</b>另有 1 处受控导航</div>
+<div><small>后续八章</small><b>{{ summary.following }} 处</b>{{ summary.following_status.get('候选定位',0) }} 处候选 · 22 处缺口</div>
+<div><small>本次原件比对</small><b>{{ summary.matches.get('补页匹配',0) }} 处补页</b>{{ summary.recovered_marked }} 处补核原有页标</div>
+</div>
+<div class="box notice"><strong>专业审核尚须由实际审核人完成</strong>
+<p>机器核对检查文号、登记批次、正文锚点和短引。原件页码均为 PDF 的物理页。原页命中、补页命中和下方改写建议均不能自动转成签审决定。</p>
+<p>本批共 {{ summary.matches.get('原页匹配',0) }} 处原页匹配、{{ summary.matches.get('补页匹配',0) }} 处补页匹配、{{ summary.matches.get('官网文字匹配',0) }} 处网页文字匹配，{% if summary.unverified %}另有 {{ summary.unverified|length }} 处短引未核到原件。{% else %}共 123 处短引。{% endif %}受控条文未复制。</p>
+<p><strong>换版提醒</strong>　<a href="{{ r6 }}">交通运输部令 2026 年第 22 号</a> 于 2027 年 1 月 1 日施行。{% if r6_due %}已到换版日，暂停沿用本批 R5 结论，须逐条复核。{% else %}本批按台账 R5 查看，跨施行日须重新核对 CCAR-21、适用条款及过渡安排。{% endif %}</p>
+<p><strong>文字层勘误</strong>　<a href="{{ ref_by_key['KM-CH03-N002@CH03-S002'].audit.official }}">AC-25-AA-2023-03</a> 封面图像为民航适函〔2023〕48号，提取层错为 68 号。不得据错误字号查版。原文中的不规则空格、换行及全角字符保留。</p>
+</div>
+<nav aria-label="预审目录"><a href="#gates">逐章门槛</a><a href="#pilot">第一章 17 项</a><a href="#refs">逐项引用</a><a href="#drill">撤回演练</a><a href="#handoff">复核回传</a><a href="http://127.0.0.1:5000/review-workbench">本机意见工作台 ↗</a></nav>
+<h2 id="gates">逐章签审门槛</h2>
+<p>签审按来源、节点、关系、章图逐项计算。下表“已绑定”只统计已写入图稿且通过正文复验的引用。后续章所需数按现稿推算，改换依据后须重新计算。</p>
+<div class="box table"><table><thead><tr><th>章节</th><th>已绑定 / 应核</th><th>候选</th><th>缺正文</th><th>受限</th><th>薄弱</th><th>有效批准 / 所需</th><th>公开节点 / 边</th></tr></thead><tbody>
+{% for c in order %}{% set g=gates[c] %}<tr><td><a href="#{{ c }}" data-goto="{{ c }}">{{ c[2:] }}　{{ chapters[c] }}</a></td><td>{{ g.bound }} / {{ g.ref_total }}</td>
+{% for state in ['候选定位','缺公开正文','识别受限','待补依据'] %}<td>{{ groups[c]|selectattr('status','equalto',state)|list|length }}</td>{% endfor %}
+<td>{{ g.signed }} / {{ g.required }}</td><td>{{ g.nodes }} / {{ g.relations }}</td></tr>{% endfor %}</tbody></table></div>
+<h2 id="pilot">第一章　17 项专业签审</h2>
+<p>七项来源全部核清后，逐项核五个节点、四条关系，最后审 v2 整图。每个对象下方的编号可跳到短引、页码和原件。批准时须验证当前内容指纹、签审人、时间及依据集合。</p>
+{% for p in pilot %}
+<article class="decision"><div class="line"><h3>{{ loop.index }} · {{ p.kind }}　{{ p.name }}</h3><span class="{{ 'ok' if p.signed else 'warn' }}">{{ '签审记录有效' if p.signed else '未通过' }} · {{ p.review_status }}</span></div>
+<small>{{ p.entity_id }}　对象状态 {{ p.item_status }}　台账指纹{{ '一致' if p.ledger_match else '已失配' }}</small>
+<p>{{ p.summary }}</p><p class="action"><strong>重点核查　</strong>{{ p.advice }}</p>
+<div class="links">{% for key in p.refs %}{% set r=ref_by_key[key] %}<a data-goto="ch01" href="#{{ key }}">{{ r.entity_id[-4:] }} / {{ r.source_id[-4:] }} · {{ r.code }}</a>{% endfor %}</div>
+<details><summary>审签对象与依据编号</summary><p><code>{{ p.key }}</code>　{{ p.basis_source_ids }}</p><p><code>{{ p.data_version }}</code></p></details>
+</article>{% endfor %}
+<h2 id="refs">原文与逐项处置</h2>
+<p>先看第 2、6 章，或只筛“6 处依据薄弱”核对修正建议。筛选只影响本节，打印时保留前面的门槛与第一章审核表。</p>
+<div class="filters">
+<select id="chapter" aria-label="选择章节"><option value="">全部九章</option><option value="priority">优先第二、六章</option>{% for c in order %}<option value="{{ c }}">{{ c[2:] }} · {{ chapters[c] }}</option>{% endfor %}</select>
+<select id="state" aria-label="按处置分类"><option value="">所有处置</option><option value="缺口">全部 22 处缺口</option><option value="待补依据">6 处依据薄弱</option><option value="缺公开正文">14 处缺正文</option><option value="识别受限">2 处识别受限</option><option>已定位</option><option>仅导航</option><option>候选定位</option><option>补页匹配</option></select>
+<input type="search" id="search" placeholder="搜编号、文号或原文" aria-label="查询引用">
+<output id="count" aria-live="polite">146 处</output><button id="reset">清空</button><button class="primary" id="print">打印</button></div>
+{% for c in order %}<section id="{{ c }}" data-ch="{{ c }}"><h2>{{ c[2:] }}　{{ chapters[c] }} {% if c in ['ch02','ch06'] %}<span class="ok">优先复核</span>{% endif %}</h2>
+{% for r in groups[c] %}{% set a=r.audit %}
+<article class="entry" id="{{ r.key }}" data-state="{{ r.status }}" data-match="{{ a.match }}">
+<div class="line"><h3>{{ r.name }}</h3><span class="{{ 'warn' if r.status in ['缺公开正文','识别受限','待补依据','仅导航'] else 'tag' }}">{{ r.status }}</span></div>
+<code>{{ r.key }}</code>　<small>对象 {{ r.item_status }} · 台账 {{ r.review_status }}{% if r.dependents %} · 两端须获批 {{ r.dependents|join(' → ') }}{% endif %}</small>
+<p>{{ r.summary }}</p>
+<div><strong>{{ r.code }}</strong>　{{ r.title }}　<small>台账日期 {{ r.date }} · 来源 {{ r.source_status }} · 效力登记 {{ r.document_status }}</small></div>
+<p>{% if r.section %}{{ r.section }}　{% endif %}{% if a.page %}<strong>PDF 第 {{ a.page }} / {{ a.total_pages }} 页</strong>　{% endif %}
+{% if not r.section and (not a.page or r.chapter == 'ch01' or '条' in r.label) %}{{ r.label if r.status=='仅导航' else r.label.split(' · ')[0].split('·')[0] }}{% elif a.match == '补页匹配' %}原无页标，已补定位{% endif %}</p>
+<span class="{{ 'ok' if a.match in ['原页匹配','补页匹配','官网文字匹配'] else 'warn' }}">{{ a.match }}</span>　<small>{{ a.origin }}</small>
+{% if r.quote %}<blockquote>{{ r.quote }}</blockquote>{% else %}<p class="muted">{{ r.reason }}</p>{% endif %}
+<p class="action"><strong>{{ '建议修正' if r.alternative else '处置意见' }}　</strong>{{ r.advice }}</p>
+<div class="links">{% if r.status != '仅导航' %}<a href="{{ r.reader }}" target="_blank" rel="noopener">本机{{ '正文定位' if r.source_locator else '资料页' }} ↗</a>{% endif %}
+<a href="{{ a.official }}" target="_blank" rel="noopener">官方登记 ↗</a>
+{% if a.pdf %}<a href="{{ a.pdf }}" target="_blank" rel="noopener">{{ '官网压缩包' if a.pdf.endswith('.rar') else '原件页' }} ↗</a>{% endif %}
+{% if r.code=='CCAR-21-R5' %}<a href="{{ r6 }}">2027 年施行的修订 ↗</a>{% endif %}</div>
+{% if r.alternative %}{% set other=r.alternative %}<div class="alt"><strong>替代段落待专家核对</strong>　{{ other.source_id }} · {{ other.code }} · {{ other.section }}　{{ other.audit.match }}
+{% if other.audit.page %} · PDF 第 {{ other.audit.page }} 页{% endif %}<blockquote>{{ other.quote }}</blockquote>
+<a href="{{ other.reader }}">回读替代段落 ↗</a>　{% if other.audit.pdf %}<a href="{{ other.audit.pdf }}">原件页 ↗</a>{% endif %}<br>
+<small>只供修改原主张时参考。不得把这条短引登记在原来源名下。原缺口保留。</small></div>{% endif %}
+<details><summary>定位及校验指纹</summary><p>锚点　<code>{{ r.source_locator or '无' }}</code><br>对象版本　<code>{{ r.data_version }}</code><br>台账原件　<code>{{ r.original_sha256 or '未提供' }}</code><br>本次核对的附件或网页　<code>{{ a.checked_sha256 or '未核' }}</code><br>意见对应指纹　<code>{{ r.fingerprint }}</code></p></details>
+</article>{% endfor %}</section>{% endfor %}
+<h2 id="drill">撤回、拒绝与变更演练</h2>
+<p>以下为内存中的虚构样本，只有一份测试来源、两个节点、一条关系和一张章图。演练使用正式可见性与问答规则，未对任何真实对象签署决定。独立签审记录仍有效时，上游撤回也会切断下游引用。</p>
+<div class="box table"><table><thead><tr><th>情形</th><th>独立签审有效</th><th>可见节点</th><th>可见关系</th><th>首节点问答</th><th>完整门槛</th></tr></thead><tbody>
+{% for x in exercise %}<tr><td>{{ x.name }}</td><td>{{ x.signed }} / 5</td><td>{{ x.nodes }}</td><td>{{ x.relations }}</td><td>{{ '可用' if x.context else '隐藏' }}</td><td>{{ '样本通过' if x.passed else '未通过' }}</td></tr>{% endfor %}
+</tbody></table></div>
+<h2 id="handoff">复核与回传</h2>
+<div class="box"><ol><li>按对象编号在<a href="http://127.0.0.1:5000/review-workbench">同批工作台</a>查找。先核原文条款和版本，再明确适用范围、例外、结论和拟修改文字。原件页及正文链接部分依赖本机服务。</li>
+<li>纸质单可在各项空白处写意见。电子意见请在原工作台登记实际审核人和时间，保存并导出 JSON，交复核负责人留存。不得将本页的机器意见直接当作专业签字。</li>
+<li>本批的补页与替代建议独立于旧稿，不会自动填入工作台。引用替换、限缩、撤销或换版后应重新验原文、重算指纹、复核上游批准，再决定章图能否开放。</li></ol>
+<small>工作台版本　<code>{{ data_signature }}</code></small></div>
+<footer><a href="#top">返回页首 ↑</a>　<small>内部预审件 · 不作为适航符合性结论</small></footer></main>
+<script>
+const byId=id=>document.getElementById(id), chapter=byId('chapter'), state=byId('state'), search=byId('search');
+function filter(){
+  let n=0;
+  const term=search.value.trim().toLowerCase();
+  for(const section of document.querySelectorAll('[data-ch]')){
+    const ch=section.dataset.ch, enabled=!chapter.value||chapter.value===ch||(chapter.value==='priority'&&['ch02','ch06'].includes(ch));
+    let visible=0;
+    for(const e of section.querySelectorAll('.entry')){
+      const tag=e.dataset.state;
+      const included=!state.value||state.value===tag||state.value===e.dataset.match||(state.value==='缺口'&&['缺公开正文','待补依据','识别受限'].includes(tag));
+      e.hidden=!(enabled&&included&&(!term||e.textContent.toLowerCase().includes(term)));
+      if(!e.hidden)visible++;
+    }
+    section.hidden=!visible;n+=visible;
+  }
+  byId('count').value=n+' 处';
+}
+function reset(ch=''){chapter.value=ch;state.value=search.value='';filter()}
+for(const el of [chapter,state,search])el.addEventListener('input',filter);
+for(const a of document.querySelectorAll('[data-goto]'))a.addEventListener('click',()=>reset(a.dataset.goto));
+byId('reset').addEventListener('click',()=>reset());
+byId('print').addEventListener('click',()=>window.print());
+</script></body></html>

@@ -9,7 +9,7 @@ import tempfile
 import threading
 import unicodedata
 
-from . import catalog, reading
+from . import catalog, reading, passage_search
 from .review_evidence import approved_source, current_documents, current_ledger
 
 
@@ -52,6 +52,7 @@ def _write_cache(path, fingerprint, texts):
             for key, (body, extracted) in texts.items():
                 conn.executemany("INSERT INTO passages VALUES (?,?,?,?,?,?,?)",
                                  ((key, *p) for p in _passages(body, extracted)))
+            passage_search.install(conn)
             conn.commit()
         os.replace(raw, path)
     finally:
@@ -101,7 +102,7 @@ class NavigationIndex:
                 candidates[sid] = key
         path = self.database.with_suffix(".navigation.sqlite3")
         signature = digest(json.dumps(sorted(texts)) + digest(Path(reading.__file__).read_text("utf-8")) +
-                           digest(Path(__file__).read_text("utf-8")))
+                           digest(Path(__file__).read_text("utf-8")) + "fts5-v1")
         if not _valid_cache(path, signature):
             _write_cache(path, signature, texts)
         groups = {key: [] for key in texts}

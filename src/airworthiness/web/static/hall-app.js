@@ -1,14 +1,15 @@
 /* Same-origin ES modules; no build step or inline scripts required. */
-import { main, state, mobile, reducedMotion, safeURL, renderRail, empty, link, errorBox, sitePath, routePath, staticMode } from './hall-core.js';
+import { main, state, safeURL, renderRail, empty, link, errorBox, sitePath, routePath, staticMode } from './hall-core.js';
 import { renderQuality } from './hall-quality.js';
 import { renderHome } from './hall-home.js';
-import { renderReader, saveReadingPosition, scheduleSave, hashTarget } from './hall-reader.js';
+import { renderReader, saveReadingPosition, scheduleSave, hashTarget, revealTarget } from './hall-reader.js';
 
 function clearReader() {
   saveReadingPosition();
   state.scrollReady = false;
   state.scrollKey = null;
   state.pane = null;
+  state.readingURL = null;
   state.observer?.disconnect();
   state.observer = null;
   for (const dispose of state.disposers) dispose();
@@ -48,40 +49,47 @@ async function route({ focus = false } = {}) {
   }
 }
 
+function samePageTarget(url) {
+  if (!state.pane || !state.readingURL || !url.hash) return null;
+  const current = new URL(state.readingURL);
+  if (current.pathname !== url.pathname || current.search !== url.search) return null;
+  const target = hashTarget(url.hash);
+  return target && state.pane.contains(target) ? target : null;
+}
+
 function navigate(path, { replace = false } = {}) {
   const url = safeURL(sitePath(path));
   if (!url || url.origin !== location.origin || routePath(url.pathname) === null) return;
-  saveReadingPosition();
-  if (replace) history.replaceState(null, '', url.href);
+  const target = samePageTarget(url);
+  saveReadingPosition(true);
+  if (replace) history.replaceState(history.state, '', url.href);
   else if (url.href !== location.href) history.pushState(null, '', url.href);
-  route({ focus: true });
+  if (target) revealTarget(target);
+  else route({ focus: true });
 }
 
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const anchor = event.target.closest('a');
   if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
-  if (anchor.dataset.tocTarget) {
-    const target = document.getElementById(anchor.dataset.tocTarget);
-    if (!target) return;
-    event.preventDefault();
-    if (target.closest('.document-text')) main.querySelector('.document-view')?.showText?.();
-    if (mobile.matches) main.querySelectorAll('.reader-sidebar, .glossary-sidebar').forEach(panel => { panel.open = false; });
-    history.replaceState(null, '', `${location.pathname}${location.search}#${encodeURIComponent(target.id)}`);
-    target.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-    target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-    return;
-  }
-  if (!anchor.hasAttribute('data-route')) return;
   const url = safeURL(anchor.href);
   if (!url || url.origin !== location.origin) return;
+  if (!anchor.hasAttribute('data-route') && !samePageTarget(url)) return;
   event.preventDefault();
   navigate(url.pathname + url.search + url.hash);
 });
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-window.addEventListener('popstate', () => route({ focus: true }));
+function followHistory() {
+  const target = samePageTarget(location);
+  if (target) revealTarget(target);
+  else route({ focus: true });
+}
+window.addEventListener('popstate', followHistory);
+// Some browsers deliver only hashchange for fragment navigation outside our click handler.
+window.addEventListener('hashchange', () => {
+  if (state.readingURL && state.readingURL !== location.href) followHistory();
+});
 window.addEventListener('scroll', scheduleSave, { passive: true });
 window.addEventListener('pagehide', saveReadingPosition);
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveReadingPosition(); });

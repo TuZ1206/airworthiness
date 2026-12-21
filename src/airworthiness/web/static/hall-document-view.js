@@ -54,9 +54,18 @@ function canEmbedOriginal(doc) {
     /^(?:CCAR|AP|AC|MD|CPG)-[A-Za-z0-9]/i.test(doc.document_code || '');
 }
 
+// A stored locator has no DOM prefix. Accept both generations of copied reader links.
+function readingHash(raw) {
+  if (typeof raw !== 'string') return '';
+  let id;
+  try { id = decodeURIComponent(raw.replace(/^#/, '')).replace(/^reading-/, ''); }
+  catch { return ''; }
+  return /^(?:(?:toc-)?(?:clause|chapter|page)-[0-9][0-9a-z-]*|(?:paragraph|section)-[0-9a-z-]+)$/.test(id)
+    ? '#reading-' + id : '';
+}
+
 function initialDocumentMode(doc, originals, { search = '', hash = '', base = '' } = {}) {
-  // Search and precise text anchors still land on the searchable transcript.
-  if (search || /^#(?:reading-|document-text)/.test(hash)) return 'text';
+  if (search || readingHash(hash) || hash === '#document-text' || hash === '#reading-content') return 'text';
   return 'original';
 }
 
@@ -174,5 +183,5 @@ function createDocumentView({ doc, originals, content, tools, search = '', hash 
   return shell;
 }
 
-export { createDocumentView, initialDocumentMode, isOriginalPath };
+export { createDocumentView, initialDocumentMode, isOriginalPath, readingHash };
 export { isStaticOriginalPath, isOfficialPDFPath, officialPDFs, pdfCandidates, canEmbedOriginal };

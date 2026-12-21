@@ -1,5 +1,13 @@
 /* Circles are source-backed nodes; colored lines are actual CSV relations. */
 import { el, list, link, resourceURL } from './hall-core.js';
+import { readingHash } from './hall-document-view.js';
+
+function graphSourceURL(item, chapter) {
+  const base = resourceURL({ source_id: item.source_id, chapter_id: chapter.id }, '');
+  const [anchor, quote] = String(item.source_locator || item.evidence || '').split('|');
+  return item.review_status === 'approved' && item.source_status === 'effective' && quote?.trim()
+    ? base + readingHash(anchor.trim()) : base;
+}
 
 const kindName = { law: '法规', norm: '规范', concept: '概念', process: '过程', material: '材料' };
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -207,7 +215,7 @@ function renderChapterGraph(chapter, inDocument = false) {
       el('h3', {}, node.name), node.code ? el('p', { class: 'graph-node-code' }, node.code) : null,
       node.summary ? el('p', { class: 'graph-node-summary' }, node.summary) : null,
       el('p', { class: 'graph-locator' }, `来源定位：${node.source_id} · ${node.source_locator || '条款待定位'}`),
-      link('查看来源资料 ↗', resourceURL({ source_id: node.source_id, chapter_id: chapter.id }, ''), { class: 'graph-source-link' }),
+      link('查看来源资料 ↗', graphSourceURL(node, chapter), { class: 'graph-source-link' }),
       el('h4', {}, `关联关系 · ${connected.length}`),
       connected.length ? el('ul', { class: 'graph-edge-list' }, connected.map(edge => {
         const outgoing = edge.from_node_id === id;
@@ -219,7 +227,8 @@ function renderChapterGraph(chapter, inDocument = false) {
             nodeButtons.get(peerId)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
           } }, el('span', { class: 'graph-edge-swatch', 'aria-hidden': 'true' }),
           `${outgoing ? '→' : '←'} ${edge.type} · ${peer?.name || peerId}`),
-          el('p', { class: 'graph-edge-evidence' }, `${edge.source_id} · ${edge.evidence}`));
+          el('p', { class: 'graph-edge-evidence' },
+            link(edge.source_id, graphSourceURL(edge, chapter)), ' · ', edge.evidence));
         item.style.setProperty('--relation-color', relationColor(edge.type));
         return item;
       })) : el('p', { class: 'graph-empty' }, '此节点在现有关系表中没有关联项。'));

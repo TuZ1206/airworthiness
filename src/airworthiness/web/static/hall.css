@@ -293,6 +293,7 @@ body[data-view="reader"] .chapter-rail, body[data-view="reader"] .site-footer { 
 .prose h4, .prose h5, .prose h6 { font-size: 17px; }
 .prose p { margin: .75em 0; }
 .prose .extracted-block { white-space: normal; overflow-wrap: anywhere; font-family: var(--sans); font-size: 16px; line-height: 1.85; margin: .5em 0; }
+.prose [id]:target { background-color: #fff1c9; box-shadow: -3px 0 #b57722; }
 .prose .extracted-reflow { margin: .5em 0; }
 .prose .extracted-reflow .extracted-block { display: inline; margin: 0; }
 .prose.preserve-lines .extracted-block { white-space: pre-wrap; }

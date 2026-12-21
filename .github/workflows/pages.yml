@@ -17,7 +17,7 @@ jobs:
     uses: ./.github/workflows/offline-tests.yml
   build:
     needs: verify
-    if: github.event_name != 'pull_request' && github.repository == 'TuZ1206/airworthiness' && (github.ref == 'refs/heads/feat/offline-resource-hall' || github.ref == 'refs/heads/fix/resource-hall-audit-20261220')
+    if: github.event_name != 'pull_request' && github.repository == 'TuZ1206/airworthiness' && (github.ref == 'refs/heads/feat/offline-resource-hall' || github.ref == 'refs/heads/fix/resource-hall-audit-20261220' || github.ref == 'refs/heads/fix/phase6-review-navigation')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -49,6 +49,16 @@ jobs:
         run: |
           python -m airworthiness.static_export --root . --output _site --base-path /airworthiness --include-originals --use-backup
           python -m airworthiness.release --site _site --require-originals
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser for citation checks
+        run: |
+          npm install --prefix "$RUNNER_TEMP/reader-browser" --ignore-scripts --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/reader-browser/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/reader-browser/node_modules" >> "$GITHUB_ENV"
+      - name: Exercise review links on the exact Pages artifact
+        run: python scripts/check_reader_browser.py --review-links --site _site
       - uses: actions/configure-pages@v5
         if: env.RELEASE == 'true'
       - uses: actions/upload-pages-artifact@v3

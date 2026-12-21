@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原件比对与标准入口 · 第六阶段</title>
+<style>
+*{{box-sizing:border-box}}body{{margin:0;background:#f4f6f7;color:#173348;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}}
+main{{max-width:1200px;margin:auto;padding:24px}}header{{background:#123247;color:white;padding:26px 32px;border-radius:10px}}
+header a{{color:#b8f0e9}}h1{{font-size:30px;margin:0}}h2{{font-size:22px;margin-top:36px}}h3{{margin:6px 0}}
+section,article{{background:white;border:1px solid #dde6ea;border-radius:8px;padding:18px;margin:18px 0}}
+table{{width:100%;border-collapse:collapse;font-size:15px}}th,td{{text-align:left;padding:10px;border-bottom:1px solid #e4ebee;vertical-align:top;overflow-wrap:anywhere}}
+th{{background:#eaf1f4}}td:first-child{{width:23%}}td:nth-child(2){{width:25%}}article td{{width:auto!important}}
+small,code{{display:block;color:#4e6675;overflow-wrap:anywhere}}summary{{cursor:pointer;color:#326678;font-size:14px;margin:8px 0}}
+nav{{position:sticky;top:0;display:flex;gap:10px;align-items:center;background:#f4f6f7;padding:10px 0;flex-wrap:wrap}}
+input,select,button{{padding:10px;border:1px solid #a5b7c2;background:white;color:#123247;border-radius:6px;font:inherit;max-width:100%}}
+input{{flex:1;min-width:240px}}button{{cursor:pointer}}a{{color:#046863}}tr[data-scope=automated]{{background:#faf8f2}}
+#standard,#pages{{scroll-margin-top:90px}}article{{overflow-x:auto}}article table{{min-width:570px}}
+@media(max-width:700px){{main,section,article,header{{padding:12px}}h1{{font-size:24px}}nav{{position:static}}table{{font-size:14px}}td,th{{padding:6px}}section table tr, #standard tr{{display:block;padding:.4em 0;border-bottom:1px solid #d4e0e5}}section td,#standard td{{width:100%!important;display:block;border:0}}section tr[hidden]{{display:none!important}}section thead,#standard thead{{display:none}}}}
+</style></head>
+<body><main>
+<header><h1>原件比对与标准入口</h1><p>第六阶段　{date}　·　仅供复核，未批准引文或改写原始提取件。</p>
+<a href="#pages">逐页核对</a>　<a href="#standard">标准核查</a>　<a href="review.json">下载完整记录</a></header>
+<p><strong>{stats[registrations]} 条登记对应 {stats[documents]} 份正文。</strong>原报告的 {stats[flagged]} 个去重位置，加上 147 个扫描补查页，共 {stats[locations]} 条记录，涉及 {stats[pages]} 个不同 PDF 页。当前生成时核对了 {stats[verified_local_pdfs]} 个本地法规 PDF 文件的指纹。</p>
+<p>在 {stats[visual_pages]} 个原件页上查看了图像。其中 201 页只抽看首处可疑符号，64 个断行定位到 8 个公式页，7 个扫描重点页放大核对，20 个扫描页浏览版面。另 127 页只做自动检查。不能据此认定其余文字、符号、勾选或数值无误。</p>
+<article><h3>已废止文件的两张例外表</h3>
+<p>CH05-S013 第 78 和 80 页，按栏位登记的候选读数。第 408 项 PC 列的 E 行有上下两条编号，不能照前一张表填值。只供历史溯源。</p>
+<table><thead><tr><th>项目</th><th>行</th><th>APIS</th><th>PC</th><th>PMA</th><th>CTSOA</th></tr></thead><tbody>{grid}</tbody></table></article>
+<h2 id="pages">逐页核对</h2>
+<p>原件按 PDF 物理页码定位。有行号时，行号指清洗后的正文。附录另起页码。官方旧址可能迁移，本地原件链接依赖核查时的缓存。</p>
+<nav><input id="query" aria-label="检索正文记录" placeholder="文号、登记号、页号或关键词"><select id="scope" aria-label="筛选核对方式"><option value="">全部方式</option>{options}</select>
+<button id="reset">重置</button><output id="count" aria-live="polite"></output><a href="#standard">标准核查 ↓</a></nav>
+{sections}
+<h2 id="standard">标准核查 · {stats[standards]} 项标准 / {stats[standard_registrations]} 条登记</h2>
+<p>第九章覆盖 HB 8605 与 9 项国家标准。下表按标准合并登记。取得文件、确认身份和允许引用分别判断，受限原件不随索引分发。</p>
+<table><thead><tr><th>标准及登记</th><th>状态与题名</th><th>本次结果</th></tr></thead><tbody>{standards}</tbody></table><p><a href="#pages">回到逐页核对 ↑</a></p>
+</main>
+<script>
+const q=document.getElementById('query'),mode=document.getElementById('scope');
+function filter(){{
+ let n=0;
+ for (const block of document.querySelectorAll('section[data-doc]')){{
+  const id=block.querySelector('h3').textContent+block.querySelector('small').textContent;
+  let shown=0;
+  for(const row of block.querySelectorAll('tbody tr')){{
+   row.hidden=(mode.value && row.dataset.scope!==mode.value)||!(id+' '+row.textContent).toLowerCase().includes(q.value.trim().toLowerCase());
+   if(!row.hidden)shown++;
+  }}
+  block.hidden=!shown;n+=shown;
+ }}
+ document.getElementById('count').textContent=n+' 条';
+}}
+q.addEventListener('input',filter);mode.addEventListener('change',filter);
+document.getElementById('reset').onclick=()=>{{q.value=mode.value='';filter()}};filter();
+</script></body></html>

@@ -1,6 +1,6 @@
 import { main, announcer, mobile, reducedMotion, state, el, list, count, chapterNumber, query, sourceChapter, chapterURL, resourceURL, link, officialLink, loading, errorBox, overview, record, renderRail, updateChapterSelect, route, navigate } from './hall-core.js';
 import { readingHTML, highlight, reflowExtractedBlocks, structureExtractedTables, guardExtractedGlyphs } from './hall-content.js';
-import { createDocumentView } from './hall-document-view.js';
+import { createDocumentView, readingHash } from './hall-document-view.js';
 import { renderChapterGraph } from './hall-graph.js';
 import { renderKnowledgeMap } from './hall-knowledge-map.js';
 import { staticMode, sourceLabels, sourceStatus } from './hall-core.js';
@@ -107,8 +107,19 @@ function glossaryTarget(item, chapter) {
     try { anchor = decodeURIComponent(new URL(item.anchor_or_url, location.href).hash.slice(1)); }
     catch { return base; }
   }
-  if (!/^(?:reading-)?(?:clause|chapter|page|paragraph|section)-[0-9a-z-]+$/.test(anchor)) return base;
-  return `${base}#${anchor.startsWith('reading-') ? anchor : `reading-${anchor}`}`;
+  return base + readingHash(anchor);
+}
+
+function relatedReading(item, chapter) {
+  const p = item.related_passage;
+  if (item.locator_status !== 'source_only' || !p || p.chapter_id !== chapter.id ||
+      !/^CH0[1-9]-S[0-9]{3}$/.test(p.source_id) || sourceChapter(p.source_id) !== chapter.id ||
+      !p.quote || !p.note || !readingHash(p.anchor)) return null;
+  return el('div', { class: 'related-passage' },
+    link(`相关原文 · ${p.source_id} · ${p.document_code} · ${p.label} ↗`,
+      chapterURL(chapter.id, p.source_id, '') + readingHash(p.anchor), { class: 'term-source' }),
+    el('p', { class: 'locator-evidence' }, p.quote),
+    el('p', { class: 'locator-kind' }, '仅供对照，未核验释义。', p.note));
 }
 
 function renderGlossary(container, entries, chapter) {
@@ -128,7 +139,8 @@ function renderGlossary(container, entries, chapter) {
         item.locator_status === 'text_match' ? '正文关键词匹配' : '仅定位来源',
         item.definition_verified ? ' · 释义已核验' : ' · 释义待核验'),
       ['text_match', 'verified_clause'].includes(item.locator_status) && item.locator_evidence ?
-        el('p', { class: 'locator-evidence' }, `原文片段：${item.locator_evidence}`) : null)));
+        el('p', { class: 'locator-evidence' }, `原文片段：${item.locator_evidence}`) : null,
+      relatedReading(item, chapter))));
     if (!filtered.length) rows.append(el('p', { class: 'sidebar-empty' }, term ? '没有匹配的术语。' : '当前内容暂无关联术语。'));
   };
   input.addEventListener('input', render);
@@ -373,6 +385,7 @@ async function renderReader(chapterId, signal, generation) {
   document.title = `${isDoc ? sourceLabels(doc).effect + ' · ' : ''}${title} · ${staticMode ? '适航法规资源馆' : '适航离线资源馆'}`;
   announcer.textContent = isDoc ? `已打开资料 ${title}，${sourceLabels(doc).effect}，${sourceLabels(doc).review}` : `已打开章节导读 ${title}`;
   state.pane = pane;
+  state.readingURL = location.href;
   state.scrollKey = `airworthiness:reading:${chapter.id}:${sourceId || 'guide'}`;
   pane.addEventListener('scroll', scheduleSave, { passive: true });
   restoreReadingPosition(pane, generation);
@@ -384,11 +397,16 @@ function scrollToReadingStart(pane) {
   else pane.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 }
 
-function saveReadingPosition() {
-  if (!state.scrollKey || !state.pane || !state.scrollReady) return;
+function saveReadingPosition(beforeNavigate = false) {
+  // At popstate, the address already belongs to the destination, not the outgoing pane.
+  if (!state.scrollKey || !state.pane || !state.scrollReady || state.readingURL !== location.href) return;
   const top = mobile.matches ? Math.max(0, -state.pane.getBoundingClientRect().top + document.querySelector('.site-header').offsetHeight) : state.pane.scrollTop;
   try {
-    sessionStorage.setItem(state.scrollKey, JSON.stringify({ top, windowY: window.scrollY, mobile: mobile.matches, hash: location.hash }));
+    const position = { key: state.scrollKey, top, windowY: window.scrollY, mobile: mobile.matches, hash: location.hash };
+    if (!location.hash) {
+      if (beforeNavigate === true) history.replaceState({ ...history.state, readingPosition: position }, '');
+      sessionStorage.setItem(state.scrollKey, JSON.stringify(position));
+    }
   } catch { /* Reading still works if the browser disables session storage. */ }
 }
 
@@ -398,18 +416,36 @@ function scheduleSave() {
   saveFrame = requestAnimationFrame(() => { saveFrame = 0; saveReadingPosition(); });
 }
 
-function hashTarget() {
-  if (!location.hash) return null;
+function hashTarget(hash = location.hash) {
+  if (!hash) return null;
   try {
-    const id = decodeURIComponent(location.hash.slice(1));
-    return document.getElementById(id) || document.getElementById(`reading-${id}`);
+    const id = decodeURIComponent(hash.slice(1));
+    return document.getElementById(readingHash(hash).slice(1) || id);
+  } catch { return null; }
+}
+
+function revealTarget(target) {
+  if (target.closest('.document-text')) {
+    main.querySelector('.document-view')?.showText?.();
+    const canonical = readingHash(location.hash);
+    if (canonical && canonical !== location.hash) {
+      history.replaceState(history.state, '', location.pathname + location.search + canonical);
+    }
   }
-  catch { return null; }
+  if (mobile.matches) main.querySelectorAll('.reader-sidebar, .glossary-sidebar').forEach(panel => { panel.open = false; });
+  state.readingURL = location.href;
+  target.scrollIntoView({ block: 'start' });
+  target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
 }
 
 function restoreReadingPosition(pane, generation) {
-  let saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem(state.scrollKey)); } catch { /* No saved position. */ }
+  let saved = history.state?.readingPosition;
+  if (saved?.key !== state.scrollKey) {
+    try { saved = JSON.parse(sessionStorage.getItem(state.scrollKey)); } catch { saved = null; }
+  }
+  // Prior builds also saved positions for fragment URLs. A deliberate deep link always wins.
+  if (saved?.hash || location.hash) saved = null;
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (generation !== state.generation) return;
     const top = Math.max(0, Number(saved?.top) || 0);
@@ -422,7 +458,7 @@ function restoreReadingPosition(pane, generation) {
       pane.scrollTop = top;
     }
     const target = hashTarget();
-    if (target && pane.contains(target) && (!saved || saved.hash !== location.hash)) target.scrollIntoView({ block: 'start' });
+    if (target && pane.contains(target)) revealTarget(target);
     state.scrollReady = true;
   }));
 }
@@ -450,4 +486,4 @@ function observeTOC(toc, pane) {
 }
 
 
-export { renderReader, saveReadingPosition, scheduleSave, hashTarget };
+export { renderReader, saveReadingPosition, scheduleSave, hashTarget, revealTarget };

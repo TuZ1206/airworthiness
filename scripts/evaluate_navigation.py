@@ -62,10 +62,25 @@ def match(row, chapter, code, fragment):
     return row["locator"] == fragment if fragment.startswith("clause-") else compact(fragment) in compact(row["quote"])
 
 
-def evaluate(root, live=False, holdout=False):
-    filename = "navigation-holdout.json" if holdout else "navigation-evaluation.json"
+SUITES = {
+    "evaluation": ("navigation-evaluation.json", 30, 10),
+    "holdout": ("navigation-holdout.json", 7, 3),
+    "challenge": ("navigation-independent-v1.json", 10, 4),
+    "detailed": ("navigation-independent-v2.json", 10, 4),
+    "independent": ("navigation-independent-v3.json", 10, 4),
+    "acceptance": ("navigation-acceptance.json", 30, 10),
+}
+
+
+def evaluate(root, live=False, suite="evaluation"):
+    if live and suite != "evaluation":
+        raise ValueError("补充题和验收题禁止外发。")
+    filename, positives, negatives = SUITES[suite]
     questions = json.loads((root / "data" / filename).read_text("utf-8"))
-    assert (len(questions["positives"]), len(questions["negatives"])) == ((7, 3) if holdout else (30, 10))
+    assert (len(questions["positives"]), len(questions["negatives"])) == (positives, negatives)
+    assert all(len(item) == 4 for item in questions["positives"])
+    assert all(len(item) == 2 for item in questions["negatives"])
+    assert len({item[0] for item in questions["positives"] + questions["negatives"]}) == positives + negatives
     n_pos = len(questions["positives"])
     model = QuestionModel(env={})
     app = create_app({"TESTING": True, "DATA_ROOT": root, "DATABASE": root / ".cache/library.sqlite3",
@@ -79,7 +94,7 @@ def evaluate(root, live=False, holdout=False):
              "formal_export": {key: len(v) for key, v in approved_graph_payload(database).items()}}
     cases = questions["positives"] + questions["negatives"]
     methods = {"local": model, "mock": QuestionModel(env={"AIRWORTHINESS_NAV_MODE": "mock"})}
-    if holdout:
+    if suite != "evaluation":
         methods = {"local": model}
     elif live:
         real = QuestionModel()
@@ -147,10 +162,37 @@ def report(stats):
     else:
         text.append("真实调用及回退按实际方式计数 " + json.dumps(stats["results"]["deepseek"]["modes"], ensure_ascii=False))
     text += ["", "## 本机逐题结果", "", "| 编号 | 问题 | 预期定位或拒绝原因 | 命中顺位 |", "|---:|---|---|---|"]
+    rounds = {
+        "phase6-independent-v1": ("第一组", "定位 3/10，误荐 1/4"),
+        "phase6-independent-v2": ("第二组", "定位 0/10，误荐 0/4"),
+        "phase6-independent-v3": ("第三组", "定位 8/10，误荐 1/4"),
+    }
+    if stats["case_set"] in rounds:
+        group, baseline = rounds[stats["case_set"]]
+        text = [
+            f"# 第六阶段 · {group}回归题", "",
+            f"初测{baseline}。已用于查错，本轮仅用于回归比较。",
+            f"首位命中 {v['top1']}/10，前三命中 {v['hits']}/10，无依据误荐 {v['false_positives']}/4。",
+            f"检查 {links['links']} 次站内链接，失效 {links['broken']} 次。",
+            "", *text[-2:]]
+    if stats["case_set"] == "phase6-final":
+        passed = v["hits"] >= 27 and not v["false_positives"] and not links["broken"]
+        status = "达到工程目标" if passed else "未达到工程目标"
+        text = [
+            "# 第六阶段 · 拒答保护复测", "",
+            "首次独立验收命中 22/30、误荐 5/10。以下为修复后的同题复测，不能计作新的独立验收。",
+            f"**{status}**。待真实用户和专业人员复核。",
+            f"本机首位命中 {v['top1']}/30，前三命中 {v['hits']}/30，无依据误荐 {v['false_positives']}/10。"
+            f"原有整句搜索前三项命中目标文件 {stats['literal_full_question_document_hits']}/30。",
+            "验收要求前三命中至少 27/30，反例误荐 0/10。按章节、文号及条款或指定短引同时匹配计分，"
+            "相同文号跨章重复收录仍按题目指定章节判定。反例只要返回候选即算误荐。",
+            f"检查 {links['links']} 次站内链接、{links['distinct_pdf_links']} 个不同本机 PDF 地址，失效 {links['broken']} 次。"
+            "未发起真实模型请求，不代表专业签审或可以开放问答。",
+            "", *text[-2:]]
     if stats["case_set"] == "independent-v1":
         text = [
             "# 九章问题导航 · 独立补充题", "",
-            "本次由另一位智能体独立从资料选题，首次运行前未用来调排序。题量小，尚未经过真实用户或专业审核人验证。",
+            "第五阶段首次独立评测定位命中 4/7。第六阶段已用这批题排查错误，本次只作为回归测试。",
             f"本机首位命中 {v['top1']}/7，前三位命中 {v['hits']}/7，误荐 {v['false_positives']}/3。原样全文搜索前三位命中文件 {stats['literal_full_question_document_hits']}/7。",
             f"核验 {links['links']} 次站内阅读链接，失效 {links['broken']} 个。严格按章节、文号和锚点或短引同时匹配计分。",
             "", *text[-2:]]
@@ -168,19 +210,23 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("评测需要启用校验，请移除 Python 优化选项。")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--allow-live-benchmark", action="store_true",
-                        help="允许将固定评测问题提交给已授权的 DeepSeek 接口，可能产生费用。")
     parser.add_argument("--output", type=Path, default=ROOT / ".cache/phase5")
-    parser.add_argument("--holdout", action="store_true", help="离线复现独立补充题。")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--allow-live-benchmark", action="store_true",
+                       help="允许将固定评测问题提交给已授权的 DeepSeek 接口，可能产生费用。")
+    for name in SUITES:
+        if name != "evaluation":
+            group.add_argument("--" + name, action="store_const", dest="suite", const=name, help=SUITES[name][0])
     args = parser.parse_args()
-    metrics = evaluate(ROOT, args.allow_live_benchmark, args.holdout)
-    stem = "holdout" if args.holdout else "evaluation"
+    stem = args.suite or "evaluation"
+    metrics = evaluate(ROOT, args.allow_live_benchmark, stem)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / (stem + ".json")).write_text(json.dumps(metrics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (args.output / (stem + ".md")).write_text(report(metrics), encoding="utf-8")
     for name, row in metrics["results"].items():
         print(name, {k: v for k, v in row.items() if k != "rows"})
     print(metrics["links"], metrics["formal_export"])
-    failed = any((not args.holdout and v["hits"] < 27) or v["false_positives"]
+    threshold = math.ceil(SUITES[stem][1] * 0.9)
+    failed = any(v["hits"] < threshold or v["false_positives"]
                  for v in metrics["results"].values())
     raise SystemExit(int(failed))

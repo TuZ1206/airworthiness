@@ -335,6 +335,8 @@ const link = (text, href, attrs={})=>el('a', {href, ...attrs}, text);
 const context = {URL, location, el, list, chapterURL, sourceChapter, link,
   document:{getElementById:()=>null}, kinds:{extracted:'提取正文'}, state:{}, mobile:{matches:false}};
 vm.createContext(context);
+const view = fs.readFileSync(process.argv[1].replace('hall-core.js','hall-document-view.js'), 'utf8');
+vm.runInContext(view.slice(view.indexOf('function readingHash('), view.indexOf('function initialDocumentMode(')), context);
 vm.runInContext(source, context);
 const core = fs.readFileSync(process.argv[1], 'utf8');
 vm.runInContext(core.slice(core.indexOf('const statuses ='), core.indexOf('const state =')), context);

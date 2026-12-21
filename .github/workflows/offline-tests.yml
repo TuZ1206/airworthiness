@@ -30,11 +30,21 @@ jobs:
         run: python -m airworthiness.cli validate
       - run: python scripts/check_knowledge_review.py ch01
       - run: python -m airworthiness.cli report --output output/data-quality-report.md
+      - name: Install isolated browser for citation checks
+        if: runner.os == 'Linux'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/reader-browser" --ignore-scripts --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/reader-browser/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/reader-browser/node_modules" >> "$GITHUB_ENV"
+      - name: Open the 12 review links in both reader URL formats
+        if: runner.os == 'Linux'
+        run: python scripts/check_reader_browser.py --review-links
       - name: Verify the static site without access to release assets
         if: runner.os == 'Linux'
         run: |
           python -m airworthiness.static_export --root . --output _site --base-path /airworthiness
           python -m airworthiness.release --site _site
+          python scripts/check_reader_browser.py --review-links --site _site
       - uses: actions/upload-artifact@v4
         with:
           name: quality-${{ matrix.os }}-${{ github.sha }}

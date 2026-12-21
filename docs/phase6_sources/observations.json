@@ -1,0 +1,5414 @@
+{
+  "checked_at": "2026-12-21",
+  "scope": "仅用于核对定位。全部保留原审核限制。未做合规判定、签署或正文替换。",
+  "standards": [
+    {
+      "standard_code": "HB 8605-2021",
+      "source_ids": [
+        "CH01-S020",
+        "CH03-S006",
+        "CH04-S007",
+        "CH07-S003",
+        "CH08-S002",
+        "CH09-S006"
+      ],
+      "access": "local_pdf",
+      "status": "现行",
+      "status_sha256": "3b767b22c0533c16fa056f04131d6a7a34f940e360c4813373cfd7f19eb44cfb",
+      "title": "飞机复合材料结构适航符合性验证通用要求",
+      "published": "2021-04-19",
+      "effective": "2021-07-01",
+      "access_sha256": "f4f1041f5992e75c0ad6f7105e3c4a284c1e9d1c336591ac8f8f4387c73f1b65",
+      "pdf_sha256": "ba374908a80f7dfdf01d40aba3ae16d500a82f9c415416a512dc63abd4f3e9c5",
+      "pages": 25,
+      "visual_pages": [
+        9,
+        10,
+        11
+      ],
+      "finding": "官方重取原件，与登记指纹一致。此次查看第九章对应的 PDF 第 9–11 页，印刷第 5–7 页。5.3 b) 1) 跨页，2) 在下一页，5.5 单列于印刷第 7 页。只确认位置，未裁定试验数量或适用性。"
+    },
+    {
+      "standard_code": "HB 7736-2004",
+      "source_ids": [
+        "CH04-S010"
+      ],
+      "access": "identity_unverified",
+      "status": "未核实",
+      "status_sha256": "fb1e62a40ad4497e2e2a566dffe2e7ce0324025726183782682b6c2ca76e408a",
+      "search": [
+        {
+          "url": "https://std.samr.gov.cn/search/stdPage?q=HB%207736&tid=BV_HB",
+          "hits": 0,
+          "sha256": "fb1e62a40ad4497e2e2a566dffe2e7ce0324025726183782682b6c2ca76e408a"
+        },
+        {
+          "url": "https://std.samr.gov.cn/search/stdPage?q=HB%207736-2004&tid=BV_HB",
+          "hits": 0,
+          "sha256": "fb1e62a40ad4497e2e2a566dffe2e7ce0324025726183782682b6c2ca76e408a"
+        },
+        {
+          "url": "https://std.samr.gov.cn/search/stdPage?q=%E9%A3%9E%E6%9C%BA%E5%A4%8D%E5%90%88%E6%9D%90%E6%96%99%E6%9E%84%E4%BB%B6%E5%88%B6%E9%80%A0%E5%B7%A5%E8%89%BA%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6%E8%A6%81%E6%B1%82&tid=BV_HB",
+          "hits": 0,
+          "sha256": "fb1e62a40ad4497e2e2a566dffe2e7ce0324025726183782682b6c2ca76e408a"
+        },
+        {
+          "url": "https://std.samr.gov.cn/search/stdPage?q=HB%208605-2021&tid=BV_HB",
+          "hits": 1,
+          "sha256": "9a821536065047625a597a7f2b469054f476c1be147752c32a583ae20592015a"
+        }
+      ],
+      "finding": "行业标准分类下按号、号年和原登记题名均未命中。对照检索 HB 8605-2021 命中一项。尚无法确认 HB 7736 的年份、分册、题名与效力，须回查原稿所引出版物封面。"
+    },
+    {
+      "standard_code": "GB/T 36439-2018",
+      "source_ids": [
+        "CH04-S008"
+      ],
+      "access": "verification_required",
+      "status": "现行",
+      "status_sha256": "934621433403a329bea330c5d23824f171aedaeea4ab94c363b6c4cfc311b19f",
+      "title": "无损检测 航空无损检测人员资格鉴定与认证",
+      "published": "2018-07-13",
+      "effective": "2019-02-01",
+      "access_sha256": "ad2506fabcf749fca140b28cf3501d6a9698f33bd697cc8b812dddd1b46d2a88",
+      "prompt_sha256": "ca0a980b0b19908045528be642d8d721828916583b2eb1173589f85f81255f62",
+      "finding": "官方入口列有预览与下载。实测下载出现验证码，止于验证页，未取正文。 新版自 2027-02-01 实施，核查日仍按 2018 版现行、2026 版即将实施区分。"
+    },
+    {
+      "standard_code": "GB/T 36439-2026",
+      "source_ids": [
+        "CH04-S011"
+      ],
+      "access": "verification_required",
+      "status": "即将实施",
+      "status_sha256": "c18a775e4cdf5cfc9f5f8a38f6439c60d8a33552373479f679c12359fe74606d",
+      "title": "无损检测 航空无损检测人员资格鉴定与认证",
+      "published": "2026-07-02",
+      "effective": "2027-02-01",
+      "access_sha256": "1ae67b16be2a7218d11f46e97587c1159d3f3010ce99dd72385c369dd2ff2d20",
+      "prompt_sha256": "ad0681c97f67758ced0d691ca9f6657e5361bba984990eb814e486d7d8c45f91",
+      "finding": "官方入口列有预览与下载。实测下载出现验证码，止于验证页，未取正文。 新版自 2027-02-01 实施，核查日仍按 2018 版现行、2026 版即将实施区分。"
+    },
+    {
+      "standard_code": "GB/T 1446-2005",
+      "source_ids": [
+        "CH09-S007"
+      ],
+      "access": "verification_required",
+      "status": "现行",
+      "status_sha256": "7d077f990ff27486af9ba6cac81c86334af5311077636df0e13eaba2262b5a52",
+      "title": "纤维增强塑料性能试验方法总则",
+      "published": "2005-05-18",
+      "effective": "2005-12-01",
+      "access_sha256": "fc7a984bf90ce0567e0be9b48fbf69a192b464cfaf96cf62e89238e913ffe8fa",
+      "prompt_sha256": "a2d3d89ff7ce165834af3879edfc59f66933f5c3a024da5f5a2ab7259e9d3718",
+      "finding": "官方入口列有预览与下载。实测下载出现验证码，止于验证页，未取正文。"
+    },
+    {
+      "standard_code": "GB/T 1447-2005",
+      "source_ids": [
+        "CH09-S008"
+      ],
+      "access": "copyright_restricted",
+      "status": "现行",
+      "status_sha256": "0fa212e281eaf0cd239f481f793fb91ea8035d12f8991a2747ddb325fe806f9d",
+      "title": "纤维增强塑料拉伸性能试验方法",
+      "published": "2005-05-18",
+      "effective": "2005-12-01",
+      "access_sha256": "45d48b30e8d5a7f77d68b6576732e8f51e1ebfe701f15c2690857e4ec5206676",
+      "finding": "平台明确版权限制，不提供在线阅读。请凭机构授权或合法出版物核实正文。"
+    },
+    {
+      "standard_code": "GB/T 1448-2005",
+      "source_ids": [
+        "CH09-S009"
+      ],
+      "access": "verification_required",
+      "status": "现行",
+      "status_sha256": "3f98c7abd621ff0370bf5049f482913841db4f3c8eb3cb2d52d9672e5fa466d1",
+      "title": "纤维增强塑料压缩性能试验方法",
+      "published": "2005-05-18",
+      "effective": "2005-12-01",
+      "access_sha256": "d638a38d704c066c2a2d4fdd009344042559f8715bf3a96e276f2c70feb8d42a",
+      "prompt_sha256": "8bdab8d6ec613476248043db001aebf9b0138626af1e860cafa4e997c7f4a987",
+      "finding": "官方入口列有预览与下载。实测下载出现验证码，止于验证页，未取正文。"
+    },
+    {
+      "standard_code": "GB/T 1449-2005",
+      "source_ids": [
+        "CH09-S010"
+      ],
+      "access": "copyright_restricted",
+      "status": "现行",
+      "status_sha256": "c488f9ec137c595121034f2fc4008b98198983f030bf155481149322efa914b9",
+      "title": "纤维增强塑料弯曲性能试验方法",
+      "published": "2005-05-18",
+      "effective": "2005-12-01",
+      "access_sha256": "9c00ceaa8ab65751de4208a7050394e29a6b648be29fe69e1d1a114130b38f2a",
+      "finding": "平台明确版权限制，不提供在线阅读。请凭机构授权或合法出版物核实正文。"
+    },
+    {
+      "standard_code": "GB/T 35465.2-2017",
+      "source_ids": [
+        "CH09-S011"
+      ],
+      "access": "verification_required",
+      "status": "现行",
+      "status_sha256": "3fb2a00e4e971dac868d0609141aaceb2ac18778772f3f068fe8214e8bf11836",
+      "title": "聚合物基复合材料疲劳性能测试方法 第2部分：线性或线性化应力寿命（S-N）和应变寿命（ε-N）疲劳数据的统计分析",
+      "published": "2017-12-29",
+      "effective": "2018-11-01",
+      "access_sha256": "8bbe8cbabec881a05f62a0ffa4f774ff4498442c6f4b7e3408c1ae888debdf4f",
+      "prompt_sha256": "f49da83a51512d967eaae20f3f00c53657d9f7c5d1d5fd715adb3ccae50af8b6",
+      "finding": "官方入口列有预览与下载。实测下载出现验证码，止于验证页，未取正文。"
+    },
+    {
+      "standard_code": "GB/T 3362-2017",
+      "source_ids": [
+        "CH09-S012"
+      ],
+      "access": "verification_required",
+      "status": "现行",
+      "status_sha256": "d3317ddd2d34b80e60012ab1d9120a27cbd2803cabc25c58d0f25cae2bea34d8",
+      "title": "碳纤维复丝拉伸性能试验方法",
+      "published": "2017-10-14",
+      "effective": "2018-09-01",
+      "access_sha256": "fef24272b9c7cc1a4c7edf217de239b46bef3bb70561a765a5ff14937d6bc4ef",
+      "prompt_sha256": "70444a9d0b92daddfe9644ed7218b341fd2f1c5c14ec66a6972b930b51b89fab",
+      "finding": "官方入口列有预览与下载。实测下载出现验证码，止于验证页，未取正文。 第1号修改单于 2020-03-06 发布，2021-02-01 实施。未取得修改单正文，未确认合并版本。",
+      "amendment_sha256": "e0a90da4d25e9dedf7b5f8bc1d91e212302297809f928ef227172af8a05e97d6",
+      "notice_sha256": "f8f1fa867124cb6920fbb0688bd693d0b746043557a4a6769b00bc3dc8d398a7"
+    },
+    {
+      "standard_code": "GB/T 4883-2008",
+      "source_ids": [
+        "CH09-S013"
+      ],
+      "access": "verification_required",
+      "status": "现行",
+      "status_sha256": "45befa73f27f22a8924b99d264547cb0ae6eb2d127663f1b398b68bb79acd394",
+      "title": "数据的统计处理和解释 正态样本离群值的判断和处理",
+      "published": "2008-07-16",
+      "effective": "2009-01-01",
+      "access_sha256": "d38debe24eb405d1fda65f56540d266371f8c3c5c27e23eab18762ac82a14b10",
+      "prompt_sha256": "5d707c8106f6baa17cb4e0c248f5d12d6ffcaa8593e3e8fbf1fb23bed9277c1e",
+      "finding": "官方入口列有预览与下载。实测下载出现验证码，止于验证页，未取正文。"
+    },
+    {
+      "standard_code": "GB/T 4882-2001",
+      "source_ids": [
+        "CH09-S014"
+      ],
+      "access": "copyright_restricted",
+      "status": "现行",
+      "status_sha256": "dcc8d8adddb59121746f88da305cef6b37e9dee93880b42d7918d87a525cdd02",
+      "title": "数据的统计处理和解释 正态性检验",
+      "published": "2001-03-05",
+      "effective": "2001-09-01",
+      "access_sha256": "892ec6a973d73bb18dc305333b7547666b9c2d946be3c5ccbc80b64e912f527c",
+      "finding": "平台明确版权限制，不提供在线阅读。请凭机构授权或合法出版物核实正文。"
+    },
+    {
+      "standard_code": "GB/T 3359-2009",
+      "source_ids": [
+        "CH09-S015"
+      ],
+      "access": "copyright_restricted",
+      "status": "现行",
+      "status_sha256": "4945f402a50eb70bb78018a4be5c1b70b2980b78098235c32295e4a35033a435",
+      "title": "数据的统计处理和解释 统计容忍区间的确定",
+      "published": "2009-10-15",
+      "effective": "2009-12-01",
+      "access_sha256": "43bfb8663629c42c3018f2fe64f9d21171a623171283cc81f255d5f12506e071",
+      "finding": "平台明确版权限制，不提供在线阅读。请凭机构授权或合法出版物核实正文。"
+    }
+  ],
+  "documents": [
+    {
+      "source_id": "CH01-S006",
+      "source_ids": [
+        "CH01-S006",
+        "CH03-S004",
+        "CH04-S005",
+        "CH05-S007",
+        "CH07-S005",
+        "CH08-S009",
+        "CH09-S004"
+      ],
+      "document_code": "AP-21-11R2",
+      "body_sha256": "67ad52599f65243ab604bd360919b1239e0b38bc39625a5eb5148122709b870c",
+      "originals": {
+        "主文": {
+          "sha256": "f65e0f8eb464760e99617ed1937960dd55d0755519cb6f32fcb44e13e21ff52e",
+          "pages": 233,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202607/P020260901517146096577.rar",
+          "member": "型号合格审定程序.pdf",
+          "archive_sha256": "16e5357646c6875f7e394aa50256a4721c82664c2330fb376974052e75039f40"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 202",
+          "pdf_page": 202,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06C",
+          "first_bbox_pt": [
+            106.2,
+            415.7,
+            116.7,
+            431.2
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 204",
+          "pdf_page": 204,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06C",
+          "first_bbox_pt": [
+            106.2,
+            235.7,
+            116.7,
+            251.2
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH01-S008",
+      "source_ids": [
+        "CH01-S008",
+        "CH03-S001",
+        "CH04-S001",
+        "CH05-S001",
+        "CH07-S001",
+        "CH08-S001",
+        "CH09-S001"
+      ],
+      "document_code": "CCAR-25-R4",
+      "body_sha256": "9b75d5223911fded44247cc29a7ef0e321282e837acc95798859b2a6db667a44",
+      "originals": {
+        "主文": {
+          "sha256": "43861c1d098de6559989acb9790127cfc8b86156c4bf58e685ef8c665959b4fd",
+          "pages": 434,
+          "url": "https://xxgk.mot.gov.cn/gz/202112/W020240527388257449467.pdf"
+        },
+        "附录": {
+          "sha256": "06bed76906df03a359b8486306d2d722f38fbbb372af8f1d0c2683e3c496377c",
+          "pages": 82,
+          "url": "https://xxgk.mot.gov.cn/gz/202112/P020240603531622519811.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 11",
+          "pdf_page": 11,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F8F7",
+          "first_bbox_pt": [
+            182.0,
+            348.7,
+            186.7,
+            363.4
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "分式及两侧括号，保留分子下标。"
+        },
+        {
+          "location": "页 104",
+          "pdf_page": 104,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F8FE",
+          "first_bbox_pt": [
+            196.3,
+            296.8,
+            202.2,
+            311.5
+          ],
+          "pdf_symbol_count": 15,
+          "finding": "副翼表用大括号关联两行，星号和正负号须随本行保留。"
+        },
+        {
+          "location": "页 附录32",
+          "pdf_page": 32,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F028",
+          "first_bbox_pt": [
+            152.3,
+            434.8,
+            156.2,
+            453.6
+          ],
+          "pdf_symbol_count": 17,
+          "finding": "标定系数为多项相乘，注意下标及分母。"
+        },
+        {
+          "location": "页 附录56",
+          "pdf_page": 56,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F057",
+          "first_bbox_pt": [
+            341.3,
+            306.3,
+            350.7,
+            320.9
+          ],
+          "pdf_symbol_count": 9,
+          "finding": "Ω 与括号指数 11/6 均须保留。"
+        },
+        {
+          "location": "页 附录57",
+          "pdf_page": 57,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0E5",
+          "first_bbox_pt": [
+            154.6,
+            132.6,
+            167.8,
+            154.6
+          ],
+          "pdf_symbol_count": 7,
+          "finding": "求和符号及绝对值，注意两个指数项。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH01-S009",
+      "source_ids": [
+        "CH01-S009"
+      ],
+      "document_code": "CCAR-27-R3",
+      "body_sha256": "f1c041983854d11eb8008b66c6e43caffcfbb7fb36ffbc1861a1ba9537406467",
+      "originals": {
+        "主文": {
+          "sha256": "cefe2551f6363471caec610def478e242e6aec86443e9d2f9710f8e660b339cb",
+          "pages": 218,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/MHGZ/202512/P020260109540248294318.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 30",
+          "pdf_page": 30,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F057",
+          "first_bbox_pt": [
+            157.0,
+            431.6,
+            166.2,
+            446.2
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "分母含 ΩR。"
+        },
+        {
+          "location": "页 34",
+          "pdf_page": 34,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0B4",
+          "first_bbox_pt": [
+            292.6,
+            492.9,
+            299.1,
+            507.5
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "分式外有乘号，50 磅在括号外。"
+        },
+        {
+          "location": "页 52",
+          "pdf_page": 52,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0FA",
+          "first_bbox_pt": [
+            285.7,
+            318.7,
+            290.3,
+            333.3
+          ],
+          "pdf_symbol_count": 15,
+          "finding": "积分上下限与括号需复核。"
+        },
+        {
+          "location": "页 76",
+          "pdf_page": 76,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F02B",
+          "first_bbox_pt": [
+            187.3,
+            213.2,
+            193.8,
+            227.8
+          ],
+          "pdf_symbol_count": 9,
+          "finding": "分式中加号与括号不可省。"
+        },
+        {
+          "location": "页 170",
+          "pdf_page": 170,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F02D",
+          "first_bbox_pt": [
+            189.3,
+            443.6,
+            195.8,
+            458.2
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "分母中有时间差，保留括号和下标。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH01-S010",
+      "source_ids": [
+        "CH01-S010"
+      ],
+      "document_code": "CCAR-29-R3",
+      "body_sha256": "fa0102c863d16ea8efd61a874c6088d6657a26db5a23852b4445b9dd5df36a47",
+      "originals": {
+        "主文": {
+          "sha256": "78dd3be2ad46824594a7757a7a86fe6219e3b6948a22447aa9572703bd2910a4",
+          "pages": 285,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/MHGZ/202512/P020260109540448543665.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 36",
+          "pdf_page": 36,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F057",
+          "first_bbox_pt": [
+            140.5,
+            511.1,
+            149.6,
+            525.6
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "分母含 ΩR。"
+        },
+        {
+          "location": "页 41",
+          "pdf_page": 41,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0B4",
+          "first_bbox_pt": [
+            290.3,
+            125.7,
+            296.8,
+            140.3
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "分式外有乘号，50 磅在括号外。"
+        },
+        {
+          "location": "页 60",
+          "pdf_page": 60,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0FA",
+          "first_bbox_pt": [
+            277.7,
+            708.1,
+            282.2,
+            722.7
+          ],
+          "pdf_symbol_count": 12,
+          "finding": "积分外层带 2.5 次幂。"
+        },
+        {
+          "location": "页 61",
+          "pdf_page": 61,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F02D",
+          "first_bbox_pt": [
+            121.1,
+            197.9,
+            127.6,
+            212.5
+          ],
+          "pdf_symbol_count": 1,
+          "finding": "时间差中是减号，后接释义。"
+        },
+        {
+          "location": "页 85",
+          "pdf_page": 85,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F02B",
+          "first_bbox_pt": [
+            173.5,
+            221.5,
+            180.0,
+            236.1
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "分式中加号与括号不可省。"
+        },
+        {
+          "location": "页 225",
+          "pdf_page": 225,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F02D",
+          "first_bbox_pt": [
+            175.4,
+            138.7,
+            181.9,
+            153.3
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "分母中有时间差，保留括号和下标。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S002",
+      "source_ids": [
+        "CH02-S002",
+        "CH04-S006",
+        "CH06-S003"
+      ],
+      "document_code": "AP-21-31R3",
+      "body_sha256": "1ca68cbe91c570ab49e8ecd9d38ca4f54acd9962570adb8376d4a1930c059ad2",
+      "originals": {
+        "主文": {
+          "sha256": "b07f381983a3cbad349e59170f24048ee337f9cce12b951c56bb1d98fe3837fa",
+          "pages": 264,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202607/P020260811557900332825.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 16",
+          "pdf_page": 16,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            118.3,
+            112.5,
+            125.2,
+            129.2
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 39",
+          "pdf_page": 39,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            125.6,
+            202.5,
+            132.5,
+            219.2
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 58",
+          "pdf_page": 58,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0FC",
+          "first_bbox_pt": [
+            226.0,
+            551.5,
+            237.0,
+            567.1
+          ],
+          "pdf_symbol_count": 30,
+          "finding": "抽看首处为表格勾号。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 175",
+          "pdf_page": 175,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            111.4,
+            214.5,
+            118.2,
+            231.2
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 209",
+          "pdf_page": 209,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            391.8,
+            131.7,
+            397.3,
+            145.0
+          ],
+          "pdf_symbol_count": 11,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 210",
+          "pdf_page": 210,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            391.8,
+            99.7,
+            397.3,
+            113.0
+          ],
+          "pdf_symbol_count": 14,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 214",
+          "pdf_page": 214,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            95.9,
+            313.3,
+            106.6,
+            326.6
+          ],
+          "pdf_symbol_count": 13,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 215",
+          "pdf_page": 215,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            95.9,
+            79.6,
+            106.6,
+            92.9
+          ],
+          "pdf_symbol_count": 15,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 220",
+          "pdf_page": 220,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            84.8,
+            290.4,
+            95.5,
+            303.7
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 221",
+          "pdf_page": 221,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            84.8,
+            124.3,
+            95.5,
+            137.6
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 224",
+          "pdf_page": 224,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            221.5,
+            100.7,
+            234.8
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 225",
+          "pdf_page": 225,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            199.1,
+            304.8,
+            209.8,
+            318.1
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 229",
+          "pdf_page": 229,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            100.9,
+            158.5,
+            111.6,
+            171.8
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 236",
+          "pdf_page": 236,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            124.4,
+            446.0,
+            131.3,
+            462.6
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 242",
+          "pdf_page": 242,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            90.0,
+            221.4,
+            100.7,
+            234.7
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 244",
+          "pdf_page": 244,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            480.1,
+            100.7,
+            493.4
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 245",
+          "pdf_page": 245,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            91.9,
+            268.9,
+            102.6,
+            282.2
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 247",
+          "pdf_page": 247,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            84.8,
+            306.3,
+            95.5,
+            319.6
+          ],
+          "pdf_symbol_count": 9,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 248",
+          "pdf_page": 248,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            247.8,
+            130.0,
+            258.5,
+            143.3
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 251",
+          "pdf_page": 251,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            547.8,
+            100.7,
+            561.1
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 254",
+          "pdf_page": 254,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            85.3,
+            244.8,
+            96.0,
+            258.1
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 260",
+          "pdf_page": 260,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A3",
+          "first_bbox_pt": [
+            229.9,
+            99.0,
+            237.9,
+            108.4
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S003",
+      "source_ids": [
+        "CH02-S003",
+        "CH06-S011"
+      ],
+      "document_code": "AP-21-52R1",
+      "body_sha256": "bbf3bfe7f534121c4cd410ede67009b3c0ea22cb4d5aba429ca36ebe51f444b6",
+      "originals": {
+        "主文": {
+          "sha256": "67db262e973fbdcee9bd0e8189f6dbd0b856f825289f6bd9f6af76f8f41b2e58",
+          "pages": 23,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202607/P020260811558625396785.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 20",
+          "pdf_page": 20,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A3",
+          "first_bbox_pt": [
+            226.4,
+            107.0,
+            234.5,
+            116.5
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S004",
+      "source_ids": [
+        "CH02-S004"
+      ],
+      "document_code": "AP-21-12R1",
+      "body_sha256": "aa9a1bba0a28d025feba877aa3e8701131d849d9e50f6419c8587687c538fbfe",
+      "originals": {
+        "主文": {
+          "sha256": "57aa296894375736c24b0d48ed5b7e36ca19d7696134742179bd0b0c21f92312",
+          "pages": 103,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202607/P020260811559165868642.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 86",
+          "pdf_page": 86,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A3",
+          "first_bbox_pt": [
+            191.1,
+            132.6,
+            195.6,
+            138.0
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 89",
+          "pdf_page": 89,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F077",
+          "first_bbox_pt": [
+            129.0,
+            413.4,
+            137.1,
+            428.9
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为菱形列表。保留列表层级。"
+        },
+        {
+          "location": "页 91",
+          "pdf_page": 91,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F077",
+          "first_bbox_pt": [
+            129.0,
+            443.4,
+            137.1,
+            458.9
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为菱形列表。保留列表层级。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S006",
+      "source_ids": [
+        "CH02-S006",
+        "CH06-S005"
+      ],
+      "document_code": "AP-21-18",
+      "body_sha256": "47eb59df4dbad010d63da9af981a908d0cb9c3af72a6b6eb25277fdab215d096",
+      "originals": {
+        "主文": {
+          "sha256": "6e71f2a760921cbd965bfb3d75563bec2464f255bdc1f7d3bfcac9a6171d734a",
+          "pages": 99,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202607/P020260701729785929463.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 23",
+          "pdf_page": 23,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            119.9,
+            262.5,
+            126.7,
+            279.2
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 53",
+          "pdf_page": 53,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A3",
+          "first_bbox_pt": [
+            90.0,
+            222.2,
+            100.7,
+            234.8
+          ],
+          "pdf_symbol_count": 17,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 54",
+          "pdf_page": 54,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            205.9,
+            82.0,
+            216.6,
+            95.3
+          ],
+          "pdf_symbol_count": 28,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 55",
+          "pdf_page": 55,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            205.9,
+            82.0,
+            216.6,
+            95.3
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 56",
+          "pdf_page": 56,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            121.4,
+            412.5,
+            128.3,
+            429.2
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 57",
+          "pdf_page": 57,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            126.6,
+            112.5,
+            133.5,
+            129.2
+          ],
+          "pdf_symbol_count": 9,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 58",
+          "pdf_page": 58,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            126.6,
+            472.5,
+            133.5,
+            489.2
+          ],
+          "pdf_symbol_count": 1,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 61",
+          "pdf_page": 61,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            84.8,
+            327.5,
+            95.5,
+            340.8
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 62",
+          "pdf_page": 62,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            180.8,
+            146.8,
+            191.5,
+            160.1
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 64",
+          "pdf_page": 64,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            95.6,
+            326.8,
+            106.3,
+            340.1
+          ],
+          "pdf_symbol_count": 7,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 65",
+          "pdf_page": 65,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            170.2,
+            361.2,
+            180.9,
+            374.5
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 70",
+          "pdf_page": 70,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            112.9,
+            208.2,
+            123.6,
+            221.5
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 75",
+          "pdf_page": 75,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            90.0,
+            523.3,
+            100.7,
+            536.6
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 76",
+          "pdf_page": 76,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            215.2,
+            98.1,
+            225.9,
+            111.4
+          ],
+          "pdf_symbol_count": 15,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 77",
+          "pdf_page": 77,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            215.2,
+            78.0,
+            225.9,
+            91.3
+          ],
+          "pdf_symbol_count": 15,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 78",
+          "pdf_page": 78,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            215.2,
+            98.1,
+            225.9,
+            111.4
+          ],
+          "pdf_symbol_count": 13,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 83",
+          "pdf_page": 83,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            95.6,
+            268.2,
+            106.3,
+            281.5
+          ],
+          "pdf_symbol_count": 19,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 84",
+          "pdf_page": 84,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            212.5,
+            79.6,
+            223.2,
+            92.9
+          ],
+          "pdf_symbol_count": 32,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 85",
+          "pdf_page": 85,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            212.5,
+            79.6,
+            223.2,
+            92.9
+          ],
+          "pdf_symbol_count": 13,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 86",
+          "pdf_page": 86,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            121.4,
+            532.5,
+            128.3,
+            549.2
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 87",
+          "pdf_page": 87,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            121.4,
+            112.5,
+            128.3,
+            129.2
+          ],
+          "pdf_symbol_count": 1,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 88",
+          "pdf_page": 88,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            121.4,
+            112.5,
+            128.3,
+            129.2
+          ],
+          "pdf_symbol_count": 1,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 89",
+          "pdf_page": 89,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            95.6,
+            446.2,
+            106.3,
+            459.5
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 90",
+          "pdf_page": 90,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            95.6,
+            203.4,
+            106.3,
+            216.7
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 93",
+          "pdf_page": 93,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            110.8,
+            358.9,
+            121.5,
+            372.2
+          ],
+          "pdf_symbol_count": 9,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 95",
+          "pdf_page": 95,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            110.8,
+            455.7,
+            121.5,
+            469.0
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S007",
+      "source_ids": [
+        "CH02-S007",
+        "CH05-S006"
+      ],
+      "document_code": "AP-21-14R3",
+      "body_sha256": "be1cf0f87c4e4e648fcee16aab82fce7a0447860638c2872a33823bca3daebdf",
+      "originals": {
+        "主文": {
+          "sha256": "8709dee76862046881a3dd26dd520cb09a3a930232afd2c4668198e23f71cd2a",
+          "pages": 88,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202607/P020260811559928266969.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 37",
+          "pdf_page": 37,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            173.9,
+            261.7,
+            183.3,
+            273.4
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 54",
+          "pdf_page": 54,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A3",
+          "first_bbox_pt": [
+            448.2,
+            322.7,
+            457.6,
+            333.8
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 55",
+          "pdf_page": 55,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06C",
+          "first_bbox_pt": [
+            113.9,
+            257.3,
+            122.8,
+            270.6
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 56",
+          "pdf_page": 56,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06C",
+          "first_bbox_pt": [
+            113.9,
+            317.3,
+            122.8,
+            330.6
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 59",
+          "pdf_page": 59,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A3",
+          "first_bbox_pt": [
+            219.4,
+            128.3,
+            227.4,
+            137.7
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 77",
+          "pdf_page": 77,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            169.6,
+            335.2,
+            180.3,
+            348.5
+          ],
+          "pdf_symbol_count": 16,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 79",
+          "pdf_page": 79,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            414.8,
+            258.1,
+            422.9,
+            268.1
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 83",
+          "pdf_page": 83,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            414.8,
+            258.1,
+            422.9,
+            268.1
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S015",
+      "source_ids": [
+        "CH02-S015"
+      ],
+      "document_code": "AC-21-AA-2025-09R2",
+      "body_sha256": "2390c56f851bcca39b24606eaf2312fd045674b4c35f6d0522e484c48a2511f8",
+      "originals": {
+        "主文": {
+          "sha256": "aa1c4b2d819ce45ca1709133b223fc7b7121a383322c7e6a17fa92559271d469",
+          "pages": 143,
+          "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/GFXWJ/202506/P020250630520696727974.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "行 2048",
+          "pdf_page": 27,
+          "scope": "formula",
+          "printed_page": 26,
+          "line_codepoints": [
+            "U+F8F7"
+          ],
+          "finding": "NA.341(c) 最大气动弯矩式，六个私用区字符对应分式外的大括弧构件。核对 0.02、1/4 两处上标及末项分母。"
+        },
+        {
+          "location": "行 2049",
+          "pdf_page": 27,
+          "scope": "formula",
+          "printed_page": 26,
+          "line_codepoints": [
+            "U+F8F8"
+          ],
+          "finding": "NA.341(c) 最大气动弯矩式，六个私用区字符对应分式外的大括弧构件。核对 0.02、1/4 两处上标及末项分母。"
+        },
+        {
+          "location": "行 2050",
+          "pdf_page": 27,
+          "scope": "formula",
+          "printed_page": 26,
+          "line_codepoints": [
+            "U+F8F6"
+          ],
+          "finding": "NA.341(c) 最大气动弯矩式，六个私用区字符对应分式外的大括弧构件。核对 0.02、1/4 两处上标及末项分母。"
+        },
+        {
+          "location": "行 2051",
+          "pdf_page": 27,
+          "scope": "formula",
+          "printed_page": 26,
+          "line_codepoints": [
+            "U+F8EC"
+          ],
+          "finding": "NA.341(c) 最大气动弯矩式，六个私用区字符对应分式外的大括弧构件。核对 0.02、1/4 两处上标及末项分母。"
+        },
+        {
+          "location": "行 2052",
+          "pdf_page": 27,
+          "scope": "formula",
+          "printed_page": 26,
+          "line_codepoints": [
+            "U+F8ED"
+          ],
+          "finding": "NA.341(c) 最大气动弯矩式，六个私用区字符对应分式外的大括弧构件。核对 0.02、1/4 两处上标及末项分母。"
+        },
+        {
+          "location": "行 2053",
+          "pdf_page": 27,
+          "scope": "formula",
+          "printed_page": 26,
+          "line_codepoints": [
+            "U+F8EB"
+          ],
+          "finding": "NA.341(c) 最大气动弯矩式，六个私用区字符对应分式外的大括弧构件。核对 0.02、1/4 两处上标及末项分母。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S021",
+      "source_ids": [
+        "CH02-S021"
+      ],
+      "document_code": "AC-66-FS-008-R1",
+      "body_sha256": "90baf7b4700cfb0d56f36b510bd914dc105703c53f2619a4de2c53150fd79d5c",
+      "originals": {
+        "主文": {
+          "sha256": "23a96a42c1a491144722ecd37f625998916924c68c2d719b44d5c81db0056515",
+          "pages": 43,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202501/P020250106489829713856.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 27",
+          "pdf_page": 27,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            369.9,
+            261.9,
+            374.9,
+            274.2
+          ],
+          "pdf_symbol_count": 14,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 28",
+          "pdf_page": 28,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            369.9,
+            90.4,
+            374.9,
+            102.7
+          ],
+          "pdf_symbol_count": 19,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 29",
+          "pdf_page": 29,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            369.9,
+            104.7,
+            374.9,
+            116.9
+          ],
+          "pdf_symbol_count": 19,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 30",
+          "pdf_page": 30,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            369.9,
+            90.4,
+            374.9,
+            102.7
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S027",
+      "source_ids": [
+        "CH02-S027"
+      ],
+      "document_code": "AC-33-AA-2024-01R1",
+      "body_sha256": "51a684656cb3511cba04020e6e95b6d60b5266fc362682ab81b047afd203c278",
+      "originals": {
+        "主文": {
+          "sha256": "447f9c5bc5e4304ba9d6ba389fc47647bf91a25aac7d871264c4e6366a204556",
+          "pages": 453,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202406/P020240618576167173469.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 187",
+          "pdf_page": 187,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F050",
+          "first_bbox_pt": [
+            232.3,
+            384.8,
+            241.5,
+            397.5
+          ],
+          "pdf_symbol_count": 20,
+          "finding": "抽看首处为表格勾号。须逐格复核行列和选中状态。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S030",
+      "source_ids": [
+        "CH02-S030",
+        "CH03-S002",
+        "CH04-S002",
+        "CH05-S002",
+        "CH07-S002",
+        "CH09-S002"
+      ],
+      "document_code": "AC-25-AA-2023-03",
+      "body_sha256": "9ba6f9488eb1f53fbdb7532bafa50974b38c9a5c8644fdbc062b345bf3cb0655",
+      "originals": {
+        "主文": {
+          "sha256": "29162907a633098d83c0b1c373a89fbb7f94bc2cb2e57677869c3b7028787ede",
+          "pages": 415,
+          "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/GFXWJ/202401/P020240110537776228169.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "行 3591",
+          "pdf_page": 55,
+          "scope": "formula",
+          "printed_page": 52,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "回归系数 R1 至 R8 的八个缺字均在求和符号处，上界 n、下界 1。R2 和 R4 带平方。下方常数关系需专业复核，不自行修正式子。"
+        },
+        {
+          "location": "行 3600",
+          "pdf_page": 55,
+          "scope": "formula",
+          "printed_page": 52,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "回归系数 R1 至 R8 的八个缺字均在求和符号处，上界 n、下界 1。R2 和 R4 带平方。下方常数关系需专业复核，不自行修正式子。"
+        },
+        {
+          "location": "行 3612",
+          "pdf_page": 55,
+          "scope": "formula",
+          "printed_page": 52,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "回归系数 R1 至 R8 的八个缺字均在求和符号处，上界 n、下界 1。R2 和 R4 带平方。下方常数关系需专业复核，不自行修正式子。"
+        },
+        {
+          "location": "行 3621",
+          "pdf_page": 55,
+          "scope": "formula",
+          "printed_page": 52,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "回归系数 R1 至 R8 的八个缺字均在求和符号处，上界 n、下界 1。R2 和 R4 带平方。下方常数关系需专业复核，不自行修正式子。"
+        },
+        {
+          "location": "行 3633",
+          "pdf_page": 55,
+          "scope": "formula",
+          "printed_page": 52,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "回归系数 R1 至 R8 的八个缺字均在求和符号处，上界 n、下界 1。R2 和 R4 带平方。下方常数关系需专业复核，不自行修正式子。"
+        },
+        {
+          "location": "行 3648",
+          "pdf_page": 55,
+          "scope": "formula",
+          "printed_page": 52,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "回归系数 R1 至 R8 的八个缺字均在求和符号处，上界 n、下界 1。R2 和 R4 带平方。下方常数关系需专业复核，不自行修正式子。"
+        },
+        {
+          "location": "行 3656",
+          "pdf_page": 55,
+          "scope": "formula",
+          "printed_page": 52,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "回归系数 R1 至 R8 的八个缺字均在求和符号处，上界 n、下界 1。R2 和 R4 带平方。下方常数关系需专业复核，不自行修正式子。"
+        },
+        {
+          "location": "行 3670",
+          "pdf_page": 55,
+          "scope": "formula",
+          "printed_page": 52,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "回归系数 R1 至 R8 的八个缺字均在求和符号处，上界 n、下界 1。R2 和 R4 带平方。下方常数关系需专业复核，不自行修正式子。"
+        },
+        {
+          "location": "行 5174",
+          "pdf_page": 76,
+          "scope": "formula",
+          "printed_page": 73,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "设计突风速度项为括号中的 H/350 整体取 1/6 次幂，H 用英尺。"
+        },
+        {
+          "location": "行 5177",
+          "pdf_page": 76,
+          "scope": "formula",
+          "printed_page": 73,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "设计突风速度项为括号中的 H/350 整体取 1/6 次幂，H 用英尺。"
+        },
+        {
+          "location": "行 5180",
+          "pdf_page": 76,
+          "scope": "formula",
+          "printed_page": 73,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "设计突风速度项为括号中的 H/350 整体取 1/6 次幂，H 用英尺。"
+        },
+        {
+          "location": "行 5343",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5345",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5349",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5351",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5359",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5360",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5364",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5366",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5368",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5372",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5374",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5377",
+          "pdf_page": 78,
+          "scope": "formula",
+          "printed_page": 75,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "功率谱公式含 Ω、平方及分母外层 11/6 次幂，注意方括号范围。"
+        },
+        {
+          "location": "行 5478",
+          "pdf_page": 79,
+          "scope": "formula",
+          "printed_page": 76,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "连续紊流响应的两个积分式都带整体 1/2 次幂。星号表示复共轭，保留上下标。"
+        },
+        {
+          "location": "行 5480",
+          "pdf_page": 79,
+          "scope": "formula",
+          "printed_page": 76,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "连续紊流响应的两个积分式都带整体 1/2 次幂。星号表示复共轭，保留上下标。"
+        },
+        {
+          "location": "行 5486",
+          "pdf_page": 79,
+          "scope": "formula",
+          "printed_page": 76,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "连续紊流响应的两个积分式都带整体 1/2 次幂。星号表示复共轭，保留上下标。"
+        },
+        {
+          "location": "行 5496",
+          "pdf_page": 79,
+          "scope": "formula",
+          "printed_page": 76,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "连续紊流响应的两个积分式都带整体 1/2 次幂。星号表示复共轭，保留上下标。"
+        },
+        {
+          "location": "行 5499",
+          "pdf_page": 79,
+          "scope": "formula",
+          "printed_page": 76,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "连续紊流响应的两个积分式都带整体 1/2 次幂。星号表示复共轭，保留上下标。"
+        },
+        {
+          "location": "行 5504",
+          "pdf_page": 79,
+          "scope": "formula",
+          "printed_page": 76,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "连续紊流响应的两个积分式都带整体 1/2 次幂。星号表示复共轭，保留上下标。"
+        },
+        {
+          "location": "行 5526",
+          "pdf_page": 79,
+          "scope": "formula",
+          "printed_page": 76,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "连续紊流响应的两个积分式都带整体 1/2 次幂。星号表示复共轭，保留上下标。"
+        },
+        {
+          "location": "行 5529",
+          "pdf_page": 79,
+          "scope": "formula",
+          "printed_page": 76,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "连续紊流响应的两个积分式都带整体 1/2 次幂。星号表示复共轭，保留上下标。"
+        },
+        {
+          "location": "行 5606",
+          "pdf_page": 79,
+          "scope": "formula",
+          "printed_page": 76,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "相关系数为分式。实部算子括号包含传递函数的乘积，注意 i、j 下标和共轭星号。"
+        },
+        {
+          "location": "行 5619",
+          "pdf_page": 79,
+          "scope": "formula",
+          "printed_page": 76,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "相关系数为分式。实部算子括号包含传递函数的乘积，注意 i、j 下标和共轭星号。"
+        },
+        {
+          "location": "行 5706",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5707",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5711",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5713",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5716",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5731",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5732",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5736",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5738",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5741",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5760",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5761",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5765",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5767",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5770",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5786",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5787",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5791",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5793",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 5796",
+          "pdf_page": 80,
+          "scope": "formula",
+          "printed_page": 77,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "图 25.341-4 下方两组切线式的正负号不同。AB、EF 有成对的 ± 和 ∓，CD、GH 为 ±，根式须保留括号。"
+        },
+        {
+          "location": "行 6905",
+          "pdf_page": 101,
+          "scope": "formula",
+          "printed_page": 98,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "使用功试验公式 25.723-1 的括号包住整个分式，分子含 (1−L)d。勿与下一页储备功试验的 25.723-2 混用。"
+        },
+        {
+          "location": "行 6917",
+          "pdf_page": 101,
+          "scope": "formula",
+          "printed_page": 98,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "使用功试验公式 25.723-1 的括号包住整个分式，分子含 (1−L)d。勿与下一页储备功试验的 25.723-2 混用。"
+        },
+        {
+          "location": "行 14290",
+          "pdf_page": 231,
+          "scope": "formula",
+          "printed_page": 228,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "25.907-1 为来流角与动压的乘积。需核 Ψ、ρ 和 V 的平方，并保留原单位。"
+        },
+        {
+          "location": "行 14293",
+          "pdf_page": 231,
+          "scope": "formula",
+          "printed_page": 228,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "25.907-1 为来流角与动压的乘积。需核 Ψ、ρ 和 V 的平方，并保留原单位。"
+        },
+        {
+          "location": "行 14296",
+          "pdf_page": 231,
+          "scope": "formula",
+          "printed_page": 228,
+          "line_codepoints": [
+            "U+FFFD"
+          ],
+          "finding": "25.907-1 为来流角与动压的乘积。需核 Ψ、ρ 和 V 的平方，并保留原单位。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S033",
+      "source_ids": [
+        "CH02-S033"
+      ],
+      "document_code": "AP-21-AA-2023-32R1",
+      "body_sha256": "1ddfd6eb8deb3975800d4c456bb4ed70c77b3af9aa13cc7e31d43314cb26ed91",
+      "originals": {
+        "主文": {
+          "sha256": "433277e6a5173db5e87ead6ad4da7cdb089d898adacb7efa96260b00e5468184",
+          "pages": 73,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202312/P020231223453467744066.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 46",
+          "pdf_page": 46,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            381.1,
+            100.7,
+            394.3
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 47",
+          "pdf_page": 47,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            237.2,
+            81.2,
+            247.9,
+            94.4
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 48",
+          "pdf_page": 48,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            170.1,
+            314.0,
+            175.6,
+            327.2
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 61",
+          "pdf_page": 61,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            167.2,
+            179.2,
+            177.9,
+            192.4
+          ],
+          "pdf_symbol_count": 11,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 63",
+          "pdf_page": 63,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            140.7,
+            477.4,
+            151.4,
+            490.7
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S042",
+      "source_ids": [
+        "CH02-S042"
+      ],
+      "document_code": "AC-145-FS-001R1",
+      "body_sha256": "b30edb15424661139a4885a913795e7f430f3c0e2cf155e7ea9c15ba34036185",
+      "originals": {
+        "主文": {
+          "sha256": "12522fd6341f507e6476524cea53f0b022a244f2ee0da97adabb319dea67dd3c",
+          "pages": 19,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/202208/P020220819361337943349.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 13",
+          "pdf_page": 13,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            99.1,
+            121.4,
+            105.6,
+            136.9
+          ],
+          "pdf_symbol_count": 1,
+          "finding": "点位于“人”和“工时”之间，不能按普通列表符号批量删除。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S055",
+      "source_ids": [
+        "CH02-S055",
+        "CH06-S008"
+      ],
+      "document_code": "AP-183-AA-2018-11",
+      "body_sha256": "39b8796dcc43bbc6811566b8de77c2f61a385590c53e77b791d4af34a80418d3",
+      "originals": {
+        "主文": {
+          "sha256": "d5702ea39944a794920465c8f30887f496f18880159a047490e26629f859b66f",
+          "pages": 84,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/201808/P020180831375722397987.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 82",
+          "pdf_page": 82,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F070",
+          "first_bbox_pt": [
+            91.3,
+            527.3,
+            100.8,
+            539.0
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S061",
+      "source_ids": [
+        "CH02-S061"
+      ],
+      "document_code": "AC-21-AA-2015-25R1",
+      "body_sha256": "5e9a348156f7551d1c7addf4538518ba7f04419b2342b5e605557f3c09f506ea",
+      "originals": {
+        "主文": {
+          "sha256": "cfab252403c6fca3ae7f6eb841f7c9384a9ff810710e8d20e13da502268039d1",
+          "pages": 11,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/201511/P020151103347469964932.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 8",
+          "pdf_page": 8,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06C",
+          "first_bbox_pt": [
+            122.0,
+            651.8,
+            132.4,
+            667.1
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 9",
+          "pdf_page": 9,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06C",
+          "first_bbox_pt": [
+            122.0,
+            78.7,
+            132.4,
+            94.1
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 10",
+          "pdf_page": 10,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06C",
+          "first_bbox_pt": [
+            122.0,
+            109.9,
+            132.4,
+            125.3
+          ],
+          "pdf_symbol_count": 7,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 11",
+          "pdf_page": 11,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06C",
+          "first_bbox_pt": [
+            122.0,
+            109.9,
+            132.4,
+            125.3
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH02-S068",
+      "source_ids": [
+        "CH02-S068"
+      ],
+      "document_code": "AC-21-AA-2013-18",
+      "body_sha256": "993d548acb54b1a04aec912eabcd703cd19642bcc58fdd569a9905b1ea21c405",
+      "originals": {
+        "主文": {
+          "sha256": "9456a326c07271e944e431156be845dd0c8c6de12b1651e54d2763c8b154e9b1",
+          "pages": 36,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/GFXWJ/201511/P020151103347655781599.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 12",
+          "pdf_page": 12,
+          "scope": "glyph_sample",
+          "printed_page": 5,
+          "first_codepoint": "U+F06C",
+          "first_bbox_pt": [
+            271.7,
+            704.1,
+            283.4,
+            711.9
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "横向双语表中为四个圆点列表项，不能跨列合并。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH05-S010",
+      "source_ids": [
+        "CH05-S010"
+      ],
+      "document_code": "CCAR-36-R2",
+      "body_sha256": "44fa1df426f77781c8e068bcf45f7ace027a3d9dfd7c290616acd6ca2249740c",
+      "originals": {
+        "主文": {
+          "sha256": "7dd1e92dd6c1a563157f4fb045485a7497415e61bdb73bf6c16fccb3e3e97487",
+          "pages": 193,
+          "url": "https://www.caac.gov.cn/XXGK/XXGK/MHGZ/201802/P020180226364226951610.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 56",
+          "pdf_page": 56,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F028",
+          "first_bbox_pt": [
+            153.1,
+            361.6,
+            157.0,
+            384.9
+          ],
+          "pdf_symbol_count": 68,
+          "finding": "对数内部有嵌套指数，核对下标。"
+        },
+        {
+          "location": "页 63",
+          "pdf_page": 63,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F028",
+          "first_bbox_pt": [
+            202.7,
+            85.4,
+            206.7,
+            108.8
+          ],
+          "pdf_symbol_count": 45,
+          "finding": "求和上下限为 24 与 1，注意上划线。"
+        },
+        {
+          "location": "页 68",
+          "pdf_page": 68,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0E9",
+          "first_bbox_pt": [
+            221.7,
+            685.1,
+            226.3,
+            699.8
+          ],
+          "pdf_symbol_count": 17,
+          "finding": "积分上下限为时间函数，注意方括号。"
+        },
+        {
+          "location": "页 69",
+          "pdf_page": 69,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F028",
+          "first_bbox_pt": [
+            357.7,
+            258.1,
+            361.7,
+            281.4
+          ],
+          "pdf_symbol_count": 38,
+          "finding": "反对数参数是分式，保留括号。"
+        },
+        {
+          "location": "页 79",
+          "pdf_page": 79,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F028",
+          "first_bbox_pt": [
+            116.9,
+            417.0,
+            120.3,
+            444.0
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "表内符号有上划线，单位列为 dB。"
+        },
+        {
+          "location": "页 83",
+          "pdf_page": 83,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F028",
+          "first_bbox_pt": [
+            119.3,
+            202.5,
+            123.3,
+            224.1
+          ],
+          "pdf_symbol_count": 128,
+          "finding": "10 的上标含负指数及括号，勿按线性文字计算。"
+        },
+        {
+          "location": "页 121",
+          "pdf_page": 121,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F02B",
+          "first_bbox_pt": [
+            291.8,
+            153.8,
+            296.7,
+            164.7
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "高度的上下偏差不对称，米与英尺各有一组。"
+        },
+        {
+          "location": "页 122",
+          "pdf_page": 122,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F028",
+          "first_bbox_pt": [
+            296.6,
+            111.8,
+            300.6,
+            135.5
+          ],
+          "pdf_symbol_count": 15,
+          "finding": "对数底为 10，注意方括号与速度下标。"
+        },
+        {
+          "location": "页 135",
+          "pdf_page": 135,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0E9",
+          "first_bbox_pt": [
+            265.8,
+            458.6,
+            270.4,
+            473.3
+          ],
+          "pdf_symbol_count": 14,
+          "finding": "注意平方项、根式范围和外层 1/2 次幂。"
+        },
+        {
+          "location": "页 180",
+          "pdf_page": 180,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F028",
+          "first_bbox_pt": [
+            306.0,
+            695.5,
+            310.0,
+            717.2
+          ],
+          "pdf_symbol_count": 12,
+          "finding": "积分号与绝对值、平方并存，核对上下限。"
+        },
+        {
+          "location": "页 181",
+          "pdf_page": 181,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F028",
+          "first_bbox_pt": [
+            333.7,
+            142.5,
+            336.0,
+            156.2
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "求和上限带括号，指数含时间函数。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH05-S013",
+      "source_ids": [
+        "CH05-S013"
+      ],
+      "document_code": "AP-21-AA-2010-04R4",
+      "body_sha256": "e93710378842bae0339d36ae93f8057c37872b58b42517ba7da1b394957deb21",
+      "originals": {
+        "主文": {
+          "sha256": "42d48fa16ffb5b7091bfa61d0fd5a8e286996974dff4f2abeaa544f2e2c2e308",
+          "pages": 133,
+          "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/GFXWJ/201511/P020151103347593004919.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 1",
+          "pdf_page": 1,
+          "scope": "scan_detail",
+          "ocr_chars": 60,
+          "dark_pixels_per_million": 18863,
+          "finding": "封面可辨 AP-21-AA-2010-04R4，日期 2010-08-09。OCR 编号和日期含杂字。本件已废止。"
+        },
+        {
+          "location": "页 2",
+          "pdf_page": 2,
+          "scope": "automated",
+          "ocr_chars": 222,
+          "dark_pixels_per_million": 27032,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 3",
+          "pdf_page": 3,
+          "scope": "automated",
+          "ocr_chars": 498,
+          "dark_pixels_per_million": 47403,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 4",
+          "pdf_page": 4,
+          "scope": "automated",
+          "ocr_chars": 670,
+          "dark_pixels_per_million": 53201,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 5",
+          "pdf_page": 5,
+          "scope": "automated",
+          "ocr_chars": 158,
+          "dark_pixels_per_million": 11880,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 6",
+          "pdf_page": 6,
+          "scope": "automated",
+          "ocr_chars": 594,
+          "dark_pixels_per_million": 53423,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 7",
+          "pdf_page": 7,
+          "scope": "automated",
+          "ocr_chars": 638,
+          "dark_pixels_per_million": 54736,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 8",
+          "pdf_page": 8,
+          "scope": "automated",
+          "ocr_chars": 581,
+          "dark_pixels_per_million": 48738,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 9",
+          "pdf_page": 9,
+          "scope": "automated",
+          "ocr_chars": 650,
+          "dark_pixels_per_million": 56172,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 10",
+          "pdf_page": 10,
+          "scope": "automated",
+          "ocr_chars": 813,
+          "dark_pixels_per_million": 66104,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 11",
+          "pdf_page": 11,
+          "scope": "automated",
+          "ocr_chars": 591,
+          "dark_pixels_per_million": 48460,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 12",
+          "pdf_page": 12,
+          "scope": "automated",
+          "ocr_chars": 624,
+          "dark_pixels_per_million": 52589,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 13",
+          "pdf_page": 13,
+          "scope": "automated",
+          "ocr_chars": 493,
+          "dark_pixels_per_million": 40102,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 14",
+          "pdf_page": 14,
+          "scope": "automated",
+          "ocr_chars": 624,
+          "dark_pixels_per_million": 51932,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 15",
+          "pdf_page": 15,
+          "scope": "automated",
+          "ocr_chars": 554,
+          "dark_pixels_per_million": 44203,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 16",
+          "pdf_page": 16,
+          "scope": "automated",
+          "ocr_chars": 500,
+          "dark_pixels_per_million": 42517,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 17",
+          "pdf_page": 17,
+          "scope": "automated",
+          "ocr_chars": 625,
+          "dark_pixels_per_million": 51804,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 18",
+          "pdf_page": 18,
+          "scope": "automated",
+          "ocr_chars": 639,
+          "dark_pixels_per_million": 58453,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 19",
+          "pdf_page": 19,
+          "scope": "automated",
+          "ocr_chars": 803,
+          "dark_pixels_per_million": 68196,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 20",
+          "pdf_page": 20,
+          "scope": "automated",
+          "ocr_chars": 635,
+          "dark_pixels_per_million": 52950,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 21",
+          "pdf_page": 21,
+          "scope": "automated",
+          "ocr_chars": 687,
+          "dark_pixels_per_million": 58075,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 22",
+          "pdf_page": 22,
+          "scope": "automated",
+          "ocr_chars": 683,
+          "dark_pixels_per_million": 58737,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 23",
+          "pdf_page": 23,
+          "scope": "automated",
+          "ocr_chars": 637,
+          "dark_pixels_per_million": 56094,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 24",
+          "pdf_page": 24,
+          "scope": "automated",
+          "ocr_chars": 806,
+          "dark_pixels_per_million": 69465,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 25",
+          "pdf_page": 25,
+          "scope": "automated",
+          "ocr_chars": 709,
+          "dark_pixels_per_million": 61842,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 26",
+          "pdf_page": 26,
+          "scope": "automated",
+          "ocr_chars": 643,
+          "dark_pixels_per_million": 57179,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 27",
+          "pdf_page": 27,
+          "scope": "automated",
+          "ocr_chars": 794,
+          "dark_pixels_per_million": 66728,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 28",
+          "pdf_page": 28,
+          "scope": "automated",
+          "ocr_chars": 707,
+          "dark_pixels_per_million": 60323,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 29",
+          "pdf_page": 29,
+          "scope": "automated",
+          "ocr_chars": 696,
+          "dark_pixels_per_million": 59021,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 30",
+          "pdf_page": 30,
+          "scope": "automated",
+          "ocr_chars": 582,
+          "dark_pixels_per_million": 51921,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 31",
+          "pdf_page": 31,
+          "scope": "automated",
+          "ocr_chars": 742,
+          "dark_pixels_per_million": 63667,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 32",
+          "pdf_page": 32,
+          "scope": "automated",
+          "ocr_chars": 744,
+          "dark_pixels_per_million": 63717,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 33",
+          "pdf_page": 33,
+          "scope": "automated",
+          "ocr_chars": 573,
+          "dark_pixels_per_million": 54236,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 34",
+          "pdf_page": 34,
+          "scope": "automated",
+          "ocr_chars": 336,
+          "dark_pixels_per_million": 32585,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 35",
+          "pdf_page": 35,
+          "scope": "automated",
+          "ocr_chars": 814,
+          "dark_pixels_per_million": 40859,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 36",
+          "pdf_page": 36,
+          "scope": "automated",
+          "ocr_chars": 636,
+          "dark_pixels_per_million": 24511,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 37",
+          "pdf_page": 37,
+          "scope": "automated",
+          "ocr_chars": 511,
+          "dark_pixels_per_million": 24105,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 38",
+          "pdf_page": 38,
+          "scope": "automated",
+          "ocr_chars": 136,
+          "dark_pixels_per_million": 17333,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 39",
+          "pdf_page": 39,
+          "scope": "automated",
+          "ocr_chars": 162,
+          "dark_pixels_per_million": 15703,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 40",
+          "pdf_page": 40,
+          "scope": "automated",
+          "ocr_chars": 225,
+          "dark_pixels_per_million": 20365,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 41",
+          "pdf_page": 41,
+          "scope": "automated",
+          "ocr_chars": 142,
+          "dark_pixels_per_million": 21094,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 42",
+          "pdf_page": 42,
+          "scope": "automated",
+          "ocr_chars": 200,
+          "dark_pixels_per_million": 23832,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 43",
+          "pdf_page": 43,
+          "scope": "automated",
+          "ocr_chars": 433,
+          "dark_pixels_per_million": 39490,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 44",
+          "pdf_page": 44,
+          "scope": "automated",
+          "ocr_chars": 111,
+          "dark_pixels_per_million": 18479,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 45",
+          "pdf_page": 45,
+          "scope": "automated",
+          "ocr_chars": 145,
+          "dark_pixels_per_million": 17895,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 46",
+          "pdf_page": 46,
+          "scope": "automated",
+          "ocr_chars": 330,
+          "dark_pixels_per_million": 28067,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 47",
+          "pdf_page": 47,
+          "scope": "automated",
+          "ocr_chars": 294,
+          "dark_pixels_per_million": 24633,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 48",
+          "pdf_page": 48,
+          "scope": "automated",
+          "ocr_chars": 181,
+          "dark_pixels_per_million": 23415,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 49",
+          "pdf_page": 49,
+          "scope": "automated",
+          "ocr_chars": 635,
+          "dark_pixels_per_million": 57630,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 50",
+          "pdf_page": 50,
+          "scope": "automated",
+          "ocr_chars": 599,
+          "dark_pixels_per_million": 54230,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 51",
+          "pdf_page": 51,
+          "scope": "automated",
+          "ocr_chars": 542,
+          "dark_pixels_per_million": 49806,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 52",
+          "pdf_page": 52,
+          "scope": "automated",
+          "ocr_chars": 574,
+          "dark_pixels_per_million": 52616,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 53",
+          "pdf_page": 53,
+          "scope": "automated",
+          "ocr_chars": 476,
+          "dark_pixels_per_million": 51693,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 54",
+          "pdf_page": 54,
+          "scope": "automated",
+          "ocr_chars": 421,
+          "dark_pixels_per_million": 42678,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 55",
+          "pdf_page": 55,
+          "scope": "automated",
+          "ocr_chars": 519,
+          "dark_pixels_per_million": 44376,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 56",
+          "pdf_page": 56,
+          "scope": "automated",
+          "ocr_chars": 405,
+          "dark_pixels_per_million": 36947,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 57",
+          "pdf_page": 57,
+          "scope": "automated",
+          "ocr_chars": 409,
+          "dark_pixels_per_million": 43051,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 58",
+          "pdf_page": 58,
+          "scope": "automated",
+          "ocr_chars": 425,
+          "dark_pixels_per_million": 40013,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 59",
+          "pdf_page": 59,
+          "scope": "automated",
+          "ocr_chars": 233,
+          "dark_pixels_per_million": 20110,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 60",
+          "pdf_page": 60,
+          "scope": "automated",
+          "ocr_chars": 510,
+          "dark_pixels_per_million": 45950,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 61",
+          "pdf_page": 61,
+          "scope": "automated",
+          "ocr_chars": 525,
+          "dark_pixels_per_million": 51209,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 62",
+          "pdf_page": 62,
+          "scope": "automated",
+          "ocr_chars": 374,
+          "dark_pixels_per_million": 45494,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 63",
+          "pdf_page": 63,
+          "scope": "automated",
+          "ocr_chars": 501,
+          "dark_pixels_per_million": 41950,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 64",
+          "pdf_page": 64,
+          "scope": "automated",
+          "ocr_chars": 435,
+          "dark_pixels_per_million": 40664,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 65",
+          "pdf_page": 65,
+          "scope": "automated",
+          "ocr_chars": 80,
+          "dark_pixels_per_million": 10717,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 66",
+          "pdf_page": 66,
+          "scope": "automated",
+          "ocr_chars": 567,
+          "dark_pixels_per_million": 56617,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 67",
+          "pdf_page": 67,
+          "scope": "automated",
+          "ocr_chars": 370,
+          "dark_pixels_per_million": 37754,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 68",
+          "pdf_page": 68,
+          "scope": "automated",
+          "ocr_chars": 463,
+          "dark_pixels_per_million": 48777,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 69",
+          "pdf_page": 69,
+          "scope": "automated",
+          "ocr_chars": 294,
+          "dark_pixels_per_million": 36157,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 70",
+          "pdf_page": 70,
+          "scope": "automated",
+          "ocr_chars": 381,
+          "dark_pixels_per_million": 35684,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 71",
+          "pdf_page": 71,
+          "scope": "automated",
+          "ocr_chars": 397,
+          "dark_pixels_per_million": 41438,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 72",
+          "pdf_page": 72,
+          "scope": "automated",
+          "ocr_chars": 415,
+          "dark_pixels_per_million": 40213,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 73",
+          "pdf_page": 73,
+          "scope": "automated",
+          "ocr_chars": 125,
+          "dark_pixels_per_million": 13510,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 74",
+          "pdf_page": 74,
+          "scope": "automated",
+          "ocr_chars": 545,
+          "dark_pixels_per_million": 51370,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 75",
+          "pdf_page": 75,
+          "scope": "automated",
+          "ocr_chars": 631,
+          "dark_pixels_per_million": 49767,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 76",
+          "pdf_page": 76,
+          "scope": "automated",
+          "ocr_chars": 363,
+          "dark_pixels_per_million": 35762,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 77",
+          "pdf_page": 77,
+          "scope": "scan_detail",
+          "printed_page": 72,
+          "ocr_chars": 499,
+          "dark_pixels_per_million": 46596,
+          "finding": "首项为 405，误识为 40S。表头从左到右为 APIS、PC、PMA、CTSOA。A 行四列为 P，E 行四列为 N。表后为分级列表。"
+        },
+        {
+          "location": "页 78",
+          "pdf_page": 78,
+          "scope": "scan_detail",
+          "printed_page": 73,
+          "ocr_chars": 389,
+          "dark_pixels_per_million": 38872,
+          "finding": "406 中“计时器、安培表或”跨行衔接伏特表。406、407 的 A 行四列为 P，E 行四列为 N。408 不可照抄前表，PC 列 E 行有两条编号。"
+        },
+        {
+          "location": "页 79",
+          "pdf_page": 79,
+          "scope": "automated",
+          "ocr_chars": 514,
+          "dark_pixels_per_million": 51275,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 80",
+          "pdf_page": 80,
+          "scope": "scan_detail",
+          "printed_page": 75,
+          "ocr_chars": 375,
+          "dark_pixels_per_million": 36241,
+          "finding": "页首为“标记／追溯”，OCR 误作“追泪”。411 的 A 行四列为 P，E 行四列为 N。412 的 APIS 列为条号，不可用邻列代填。"
+        },
+        {
+          "location": "页 81",
+          "pdf_page": 81,
+          "scope": "automated",
+          "ocr_chars": 593,
+          "dark_pixels_per_million": 55076,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 82",
+          "pdf_page": 82,
+          "scope": "automated",
+          "ocr_chars": 441,
+          "dark_pixels_per_million": 45149,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 83",
+          "pdf_page": 83,
+          "scope": "automated",
+          "ocr_chars": 501,
+          "dark_pixels_per_million": 48015,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 84",
+          "pdf_page": 84,
+          "scope": "automated",
+          "ocr_chars": 340,
+          "dark_pixels_per_million": 37682,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 85",
+          "pdf_page": 85,
+          "scope": "automated",
+          "ocr_chars": 386,
+          "dark_pixels_per_million": 43101,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 86",
+          "pdf_page": 86,
+          "scope": "automated",
+          "ocr_chars": 523,
+          "dark_pixels_per_million": 51949,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 87",
+          "pdf_page": 87,
+          "scope": "automated",
+          "ocr_chars": 529,
+          "dark_pixels_per_million": 51019,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 88",
+          "pdf_page": 88,
+          "scope": "automated",
+          "ocr_chars": 363,
+          "dark_pixels_per_million": 36730,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 89",
+          "pdf_page": 89,
+          "scope": "automated",
+          "ocr_chars": 389,
+          "dark_pixels_per_million": 40603,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 90",
+          "pdf_page": 90,
+          "scope": "automated",
+          "ocr_chars": 597,
+          "dark_pixels_per_million": 49884,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 91",
+          "pdf_page": 91,
+          "scope": "automated",
+          "ocr_chars": 409,
+          "dark_pixels_per_million": 35128,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 92",
+          "pdf_page": 92,
+          "scope": "automated",
+          "ocr_chars": 402,
+          "dark_pixels_per_million": 38884,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 93",
+          "pdf_page": 93,
+          "scope": "automated",
+          "ocr_chars": 434,
+          "dark_pixels_per_million": 39985,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 94",
+          "pdf_page": 94,
+          "scope": "automated",
+          "ocr_chars": 464,
+          "dark_pixels_per_million": 39429,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 95",
+          "pdf_page": 95,
+          "scope": "automated",
+          "ocr_chars": 106,
+          "dark_pixels_per_million": 9287,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 96",
+          "pdf_page": 96,
+          "scope": "automated",
+          "ocr_chars": 601,
+          "dark_pixels_per_million": 53885,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 97",
+          "pdf_page": 97,
+          "scope": "scan_detail",
+          "printed_page": 92,
+          "ocr_chars": 441,
+          "dark_pixels_per_million": 47764,
+          "finding": "标题为统计质量控制（SQC），并非 SQO。501 和 502 的 A 行四列为 P，E 行四列为 N。502 中另有 SPC，不要混淆。"
+        },
+        {
+          "location": "页 98",
+          "pdf_page": 98,
+          "scope": "automated",
+          "ocr_chars": 444,
+          "dark_pixels_per_million": 48566,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 99",
+          "pdf_page": 99,
+          "scope": "automated",
+          "ocr_chars": 403,
+          "dark_pixels_per_million": 42055,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 100",
+          "pdf_page": 100,
+          "scope": "automated",
+          "ocr_chars": 492,
+          "dark_pixels_per_million": 49345,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 101",
+          "pdf_page": 101,
+          "scope": "automated",
+          "ocr_chars": 390,
+          "dark_pixels_per_million": 42818,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 102",
+          "pdf_page": 102,
+          "scope": "automated",
+          "ocr_chars": 559,
+          "dark_pixels_per_million": 51086,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 103",
+          "pdf_page": 103,
+          "scope": "automated",
+          "ocr_chars": 435,
+          "dark_pixels_per_million": 45845,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 104",
+          "pdf_page": 104,
+          "scope": "automated",
+          "ocr_chars": 585,
+          "dark_pixels_per_million": 56194,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 105",
+          "pdf_page": 105,
+          "scope": "automated",
+          "ocr_chars": 315,
+          "dark_pixels_per_million": 39763,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 106",
+          "pdf_page": 106,
+          "scope": "automated",
+          "ocr_chars": 497,
+          "dark_pixels_per_million": 46902,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 107",
+          "pdf_page": 107,
+          "scope": "automated",
+          "ocr_chars": 430,
+          "dark_pixels_per_million": 44581,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 108",
+          "pdf_page": 108,
+          "scope": "automated",
+          "ocr_chars": 370,
+          "dark_pixels_per_million": 33909,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 109",
+          "pdf_page": 109,
+          "scope": "automated",
+          "ocr_chars": 387,
+          "dark_pixels_per_million": 32501,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 110",
+          "pdf_page": 110,
+          "scope": "automated",
+          "ocr_chars": 452,
+          "dark_pixels_per_million": 42239,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 111",
+          "pdf_page": 111,
+          "scope": "automated",
+          "ocr_chars": 387,
+          "dark_pixels_per_million": 42868,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 112",
+          "pdf_page": 112,
+          "scope": "automated",
+          "ocr_chars": 556,
+          "dark_pixels_per_million": 52015,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 113",
+          "pdf_page": 113,
+          "scope": "automated",
+          "ocr_chars": 356,
+          "dark_pixels_per_million": 38761,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 114",
+          "pdf_page": 114,
+          "scope": "automated",
+          "ocr_chars": 328,
+          "dark_pixels_per_million": 36814,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 115",
+          "pdf_page": 115,
+          "scope": "automated",
+          "ocr_chars": 390,
+          "dark_pixels_per_million": 39557,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 116",
+          "pdf_page": 116,
+          "scope": "automated",
+          "ocr_chars": 730,
+          "dark_pixels_per_million": 67401,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 117",
+          "pdf_page": 117,
+          "scope": "automated",
+          "ocr_chars": 536,
+          "dark_pixels_per_million": 52639,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 118",
+          "pdf_page": 118,
+          "scope": "automated",
+          "ocr_chars": 401,
+          "dark_pixels_per_million": 42912,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 119",
+          "pdf_page": 119,
+          "scope": "automated",
+          "ocr_chars": 441,
+          "dark_pixels_per_million": 44031,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 120",
+          "pdf_page": 120,
+          "scope": "automated",
+          "ocr_chars": 560,
+          "dark_pixels_per_million": 63684,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 121",
+          "pdf_page": 121,
+          "scope": "automated",
+          "ocr_chars": 417,
+          "dark_pixels_per_million": 44915,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 122",
+          "pdf_page": 122,
+          "scope": "automated",
+          "ocr_chars": 491,
+          "dark_pixels_per_million": 47419,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 123",
+          "pdf_page": 123,
+          "scope": "automated",
+          "ocr_chars": 523,
+          "dark_pixels_per_million": 52238,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 124",
+          "pdf_page": 124,
+          "scope": "automated",
+          "ocr_chars": 430,
+          "dark_pixels_per_million": 41649,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 125",
+          "pdf_page": 125,
+          "scope": "automated",
+          "ocr_chars": 414,
+          "dark_pixels_per_million": 43246,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 126",
+          "pdf_page": 126,
+          "scope": "automated",
+          "ocr_chars": 549,
+          "dark_pixels_per_million": 48599,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 127",
+          "pdf_page": 127,
+          "scope": "automated",
+          "ocr_chars": 426,
+          "dark_pixels_per_million": 37826,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 128",
+          "pdf_page": 128,
+          "scope": "automated",
+          "ocr_chars": 370,
+          "dark_pixels_per_million": 39702,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 129",
+          "pdf_page": 129,
+          "scope": "automated",
+          "ocr_chars": 364,
+          "dark_pixels_per_million": 37799,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 130",
+          "pdf_page": 130,
+          "scope": "automated",
+          "ocr_chars": 323,
+          "dark_pixels_per_million": 33497,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 131",
+          "pdf_page": 131,
+          "scope": "automated",
+          "ocr_chars": 234,
+          "dark_pixels_per_million": 25106,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 132",
+          "pdf_page": 132,
+          "scope": "automated",
+          "ocr_chars": 599,
+          "dark_pixels_per_million": 47403,
+          "finding": "脚本核对物理页、渲染与 OCR 文字量。字形、栏位和表格关系仍待逐项比对。"
+        },
+        {
+          "location": "页 133",
+          "pdf_page": 133,
+          "scope": "scan_detail",
+          "ocr_chars": 0,
+          "dark_pixels_per_million": 0,
+          "finding": "目视原页为空白，未见正文或页码。OCR 占位说明不属于文件正文。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH05-S014",
+      "source_ids": [
+        "CH05-S014"
+      ],
+      "document_code": "AP-21-AA-2023-14R2",
+      "body_sha256": "19c4ffa38c896e7f5ca55460a6e8400b7543ad3362a7816f38afd99ca58706f2",
+      "originals": {
+        "主文": {
+          "sha256": "a5a54bd41898dcf76d013b81e9e14e498f880d3707c56bd8e2b45bcb0574b486",
+          "pages": 45,
+          "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/GFXWJ/202312/P020231223448102021222.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 35",
+          "pdf_page": 35,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            169.6,
+            325.7,
+            180.3,
+            339.0
+          ],
+          "pdf_symbol_count": 12,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH06-S014",
+      "source_ids": [
+        "CH06-S014"
+      ],
+      "document_code": "AP-21-AA-2022-31R1",
+      "body_sha256": "34f3b5b775e47049b26d66f314535448edcdb57df523b1a5e601deb211b76ab0",
+      "originals": {
+        "主文": {
+          "sha256": "177747135a7cf08633078a18f5d75c43ecd9b95d2f83157d0c45019fece8efdf",
+          "pages": 244,
+          "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/GFXWJ/202210/P020221026343387808635.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 13",
+          "pdf_page": 13,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            110.5,
+            517.6,
+            117.2,
+            533.7
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 20",
+          "pdf_page": 20,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            110.5,
+            486.4,
+            117.2,
+            502.4
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 24",
+          "pdf_page": 24,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            167.3,
+            361.6,
+            173.9,
+            377.6
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 34",
+          "pdf_page": 34,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            117.9,
+            642.4,
+            124.5,
+            658.5
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 39",
+          "pdf_page": 39,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            117.6,
+            205.5,
+            124.2,
+            221.6
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 42",
+          "pdf_page": 42,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            117.6,
+            455.2,
+            124.3,
+            471.3
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 43",
+          "pdf_page": 43,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            167.3,
+            642.4,
+            174.0,
+            658.5
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 44",
+          "pdf_page": 44,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            167.3,
+            80.7,
+            173.9,
+            96.8
+          ],
+          "pdf_symbol_count": 7,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 45",
+          "pdf_page": 45,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            199.1,
+            236.7,
+            205.7,
+            252.8
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 46",
+          "pdf_page": 46,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            199.0,
+            80.7,
+            205.6,
+            96.8
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 47",
+          "pdf_page": 47,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            202.6,
+            642.4,
+            209.3,
+            658.5
+          ],
+          "pdf_symbol_count": 1,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 48",
+          "pdf_page": 48,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            202.7,
+            80.7,
+            209.3,
+            96.8
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 50",
+          "pdf_page": 50,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            202.7,
+            236.7,
+            209.3,
+            252.8
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 53",
+          "pdf_page": 53,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            160.2,
+            424.0,
+            166.9,
+            440.0
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 60",
+          "pdf_page": 60,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0FC",
+          "first_bbox_pt": [
+            212.0,
+            588.8,
+            221.5,
+            602.1
+          ],
+          "pdf_symbol_count": 30,
+          "finding": "抽看首处为表格勾号。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 65",
+          "pdf_page": 65,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            117.8,
+            267.9,
+            124.5,
+            284.0
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 66",
+          "pdf_page": 66,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            110.2,
+            236.7,
+            116.8,
+            252.8
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 67",
+          "pdf_page": 67,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            110.2,
+            80.7,
+            116.8,
+            96.8
+          ],
+          "pdf_symbol_count": 1,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 68",
+          "pdf_page": 68,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            409.4,
+            100.7,
+            422.7
+          ],
+          "pdf_symbol_count": 9,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 69",
+          "pdf_page": 69,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            237.1,
+            82.1,
+            247.8,
+            95.4
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 70",
+          "pdf_page": 70,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            131.9,
+            328.6,
+            137.4,
+            341.9
+          ],
+          "pdf_symbol_count": 11,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 71",
+          "pdf_page": 71,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0D8",
+          "first_bbox_pt": [
+            181.2,
+            81.4,
+            190.7,
+            94.7
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为箭头列表。保留列表层级。"
+        },
+        {
+          "location": "页 72",
+          "pdf_page": 72,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            304.4,
+            314.3,
+            315.1,
+            327.6
+          ],
+          "pdf_symbol_count": 13,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 73",
+          "pdf_page": 73,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            304.4,
+            82.1,
+            315.1,
+            95.4
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 75",
+          "pdf_page": 75,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            124.9,
+            131.7,
+            135.6,
+            145.0
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 76",
+          "pdf_page": 76,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            84.8,
+            305.0,
+            95.5,
+            318.3
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 77",
+          "pdf_page": 77,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            177.1,
+            107.0,
+            187.8,
+            120.3
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 78",
+          "pdf_page": 78,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            124.8,
+            177.4,
+            130.3,
+            190.7
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 84",
+          "pdf_page": 84,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            240.1,
+            100.7,
+            253.4
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 85",
+          "pdf_page": 85,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            166.3,
+            229.1,
+            177.0,
+            242.4
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 94",
+          "pdf_page": 94,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            264.9,
+            100.7,
+            278.2
+          ],
+          "pdf_symbol_count": 32,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 95",
+          "pdf_page": 95,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            251.4,
+            82.1,
+            262.1,
+            95.4
+          ],
+          "pdf_symbol_count": 48,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 96",
+          "pdf_page": 96,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            232.0,
+            155.0,
+            242.7,
+            168.3
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 99",
+          "pdf_page": 99,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            90.0,
+            265.5,
+            100.7,
+            278.8
+          ],
+          "pdf_symbol_count": 13,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 100",
+          "pdf_page": 100,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            90.0,
+            103.4,
+            100.7,
+            116.7
+          ],
+          "pdf_symbol_count": 9,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 102",
+          "pdf_page": 102,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            387.7,
+            100.7,
+            401.0
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 103",
+          "pdf_page": 103,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            94.9,
+            107.0,
+            105.6,
+            120.3
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 104",
+          "pdf_page": 104,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            700.3,
+            100.7,
+            713.6
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 107",
+          "pdf_page": 107,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            132.2,
+            137.2,
+            142.9,
+            150.5
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 110",
+          "pdf_page": 110,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            94.2,
+            567.1,
+            104.9,
+            580.4
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 112",
+          "pdf_page": 112,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            232.2,
+            676.0,
+            242.9,
+            689.3
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 113",
+          "pdf_page": 113,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            82.2,
+            82.1,
+            92.9,
+            95.4
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 228",
+          "pdf_page": 228,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            103.6,
+            218.5,
+            110.2,
+            234.6
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 238",
+          "pdf_page": 238,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            138.9,
+            452.9,
+            145.5,
+            468.9
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 239",
+          "pdf_page": 239,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            138.8,
+            80.7,
+            145.5,
+            96.8
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 241",
+          "pdf_page": 241,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            391.8,
+            171.4,
+            397.3,
+            184.7
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 242",
+          "pdf_page": 242,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            391.8,
+            78.9,
+            397.3,
+            92.2
+          ],
+          "pdf_symbol_count": 15,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 243",
+          "pdf_page": 243,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            391.8,
+            78.9,
+            397.3,
+            92.2
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH06-S015",
+      "source_ids": [
+        "CH06-S015"
+      ],
+      "document_code": "AP-21-AA-2023-31R2",
+      "body_sha256": "d461f7926a3fe51fd02a30ea4a89a2991273e47e96f30e1477ab90674db72c4a",
+      "originals": {
+        "主文": {
+          "sha256": "3fbd2b344267009ec28f5a99ab18a649409b3f41a03a04b3b5c7c2fe223a5e88",
+          "pages": 246,
+          "url": "https://www.caac.gov.cn/cms_files/filemanager/2113174473/caachistory/XXGK/XXGK/GFXWJ/202312/P020231223439819753329.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 12",
+          "pdf_page": 12,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            110.5,
+            392.1,
+            117.0,
+            407.6
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 19",
+          "pdf_page": 19,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            110.5,
+            392.1,
+            117.0,
+            407.6
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 23",
+          "pdf_page": 23,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            167.3,
+            236.1,
+            173.8,
+            251.6
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 33",
+          "pdf_page": 33,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            117.9,
+            454.5,
+            124.3,
+            470.0
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 37",
+          "pdf_page": 37,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            117.6,
+            641.7,
+            124.1,
+            657.2
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 41",
+          "pdf_page": 41,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            117.6,
+            204.8,
+            124.1,
+            220.3
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 42",
+          "pdf_page": 42,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            167.3,
+            392.1,
+            173.8,
+            407.6
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 43",
+          "pdf_page": 43,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            199.1,
+            672.9,
+            205.6,
+            688.4
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 44",
+          "pdf_page": 44,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            199.1,
+            80.0,
+            205.6,
+            95.5
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 45",
+          "pdf_page": 45,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            202.7,
+            360.9,
+            209.2,
+            376.4
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 46",
+          "pdf_page": 46,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            202.7,
+            298.5,
+            209.2,
+            314.0
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 47",
+          "pdf_page": 47,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            202.7,
+            236.1,
+            209.2,
+            251.6
+          ],
+          "pdf_symbol_count": 1,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 48",
+          "pdf_page": 48,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            202.7,
+            579.3,
+            209.2,
+            594.8
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 51",
+          "pdf_page": 51,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            160.2,
+            735.3,
+            166.7,
+            750.8
+          ],
+          "pdf_symbol_count": 1,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 52",
+          "pdf_page": 52,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            160.2,
+            80.0,
+            166.7,
+            95.5
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 64",
+          "pdf_page": 64,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            117.9,
+            485.7,
+            124.3,
+            501.2
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 65",
+          "pdf_page": 65,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            110.2,
+            454.5,
+            116.6,
+            470.0
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 66",
+          "pdf_page": 66,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            110.2,
+            173.6,
+            116.6,
+            189.1
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 67",
+          "pdf_page": 67,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            396.4,
+            100.7,
+            409.7
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 68",
+          "pdf_page": 68,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            237.2,
+            81.2,
+            247.9,
+            94.4
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 69",
+          "pdf_page": 69,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            131.9,
+            327.7,
+            137.4,
+            340.9
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 71",
+          "pdf_page": 71,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            304.5,
+            307.4,
+            315.2,
+            320.6
+          ],
+          "pdf_symbol_count": 13,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 72",
+          "pdf_page": 72,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            304.5,
+            81.2,
+            315.2,
+            94.4
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 74",
+          "pdf_page": 74,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            124.9,
+            130.7,
+            135.6,
+            144.0
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 75",
+          "pdf_page": 75,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            84.9,
+            298.0,
+            95.6,
+            311.3
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 76",
+          "pdf_page": 76,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            177.2,
+            106.0,
+            187.9,
+            119.2
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 77",
+          "pdf_page": 77,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            124.8,
+            176.4,
+            130.3,
+            189.7
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 83",
+          "pdf_page": 83,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            233.1,
+            100.7,
+            246.3
+          ],
+          "pdf_symbol_count": 6,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 84",
+          "pdf_page": 84,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            166.4,
+            228.2,
+            177.1,
+            241.4
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 93",
+          "pdf_page": 93,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            257.9,
+            100.7,
+            271.2
+          ],
+          "pdf_symbol_count": 32,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 94",
+          "pdf_page": 94,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            251.4,
+            81.2,
+            262.1,
+            94.4
+          ],
+          "pdf_symbol_count": 48,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 95",
+          "pdf_page": 95,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            232.0,
+            154.0,
+            242.7,
+            167.2
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 98",
+          "pdf_page": 98,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            90.0,
+            258.5,
+            100.7,
+            271.8
+          ],
+          "pdf_symbol_count": 13,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 99",
+          "pdf_page": 99,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F06F",
+          "first_bbox_pt": [
+            90.0,
+            102.4,
+            100.7,
+            115.6
+          ],
+          "pdf_symbol_count": 9,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 101",
+          "pdf_page": 101,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            374.7,
+            100.7,
+            388.0
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 102",
+          "pdf_page": 102,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            94.9,
+            81.2,
+            105.6,
+            94.4
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 103",
+          "pdf_page": 103,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            90.0,
+            693.4,
+            100.7,
+            706.6
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 106",
+          "pdf_page": 106,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            132.3,
+            136.4,
+            143.0,
+            149.6
+          ],
+          "pdf_symbol_count": 3,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 110",
+          "pdf_page": 110,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            97.1,
+            91.4,
+            107.8,
+            104.6
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 112",
+          "pdf_page": 112,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F0A8",
+          "first_bbox_pt": [
+            235.1,
+            221.6,
+            245.8,
+            234.8
+          ],
+          "pdf_symbol_count": 5,
+          "finding": "抽看首处为空方框。须逐格复核行列和选中状态。"
+        },
+        {
+          "location": "页 230",
+          "pdf_page": 230,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            103.6,
+            230.7,
+            110.2,
+            246.7
+          ],
+          "pdf_symbol_count": 2,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 240",
+          "pdf_page": 240,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            138.9,
+            452.0,
+            145.5,
+            468.0
+          ],
+          "pdf_symbol_count": 8,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 241",
+          "pdf_page": 241,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            138.9,
+            79.8,
+            145.5,
+            95.9
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 243",
+          "pdf_page": 243,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            391.9,
+            176.6,
+            397.4,
+            189.8
+          ],
+          "pdf_symbol_count": 4,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 244",
+          "pdf_page": 244,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            391.9,
+            78.0,
+            397.4,
+            91.3
+          ],
+          "pdf_symbol_count": 15,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        },
+        {
+          "location": "页 245",
+          "pdf_page": 245,
+          "scope": "glyph_sample",
+          "first_codepoint": "U+F09F",
+          "first_bbox_pt": [
+            391.9,
+            78.0,
+            397.4,
+            91.3
+          ],
+          "pdf_symbol_count": 10,
+          "finding": "抽看首处为圆点列表。保留列表层级。"
+        }
+      ]
+    },
+    {
+      "source_id": "CH08-S007",
+      "source_ids": [
+        "CH08-S007"
+      ],
+      "document_code": "AC-25.1529-1",
+      "body_sha256": "1fbeec3f77b72b650f0dffe509c20ba06a349b8d0b096872d58cd4d61cc3fe59",
+      "originals": {
+        "主文": {
+          "sha256": "d01b166bde42a42de531770ff1e046f07491b7bb8daaa2951f2cdbb5b3bc4ff8",
+          "pages": 21,
+          "url": "https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/GFXWJ/201511/P020151103347692049750.pdf"
+        }
+      },
+      "samples": [
+        {
+          "location": "页 1",
+          "pdf_page": 1,
+          "scope": "scan_layout",
+          "ocr_chars": 57,
+          "dark_pixels_per_million": 21982,
+          "finding": "封面编号和生效日期可见，OCR 在题名后生出零碎拉丁字母。"
+        },
+        {
+          "location": "页 2",
+          "pdf_page": 2,
+          "scope": "scan_layout",
+          "printed_page": 1,
+          "ocr_chars": 342,
+          "dark_pixels_per_million": 65191,
+          "finding": "首页正文为目的、依据、相关文件，右上有签批区域，勿用 OCR 推断签批人。"
+        },
+        {
+          "location": "页 3",
+          "pdf_page": 3,
+          "scope": "scan_layout",
+          "printed_page": 2,
+          "ocr_chars": 523,
+          "dark_pixels_per_million": 92286,
+          "finding": "第4节背景与说明承接引文，页面末尾出现第5节标题。"
+        },
+        {
+          "location": "页 4",
+          "pdf_page": 4,
+          "scope": "scan_layout",
+          "printed_page": 3,
+          "ocr_chars": 136,
+          "dark_pixels_per_million": 23423,
+          "finding": "印刷第3页正文很短，下部留白，保留为独立页。"
+        },
+        {
+          "location": "页 5",
+          "pdf_page": 5,
+          "scope": "scan_layout",
+          "printed_page": 4,
+          "ocr_chars": 397,
+          "dark_pixels_per_million": 72591,
+          "finding": "附件另起，区分 FAA 通告日期与封面日期。"
+        },
+        {
+          "location": "页 6",
+          "pdf_page": 6,
+          "scope": "scan_layout",
+          "printed_page": 5,
+          "ocr_chars": 458,
+          "dark_pixels_per_million": 70487,
+          "finding": "第3至5节包含英文缩写与编号，引用应逐字核准。"
+        },
+        {
+          "location": "页 7",
+          "pdf_page": 7,
+          "scope": "scan_layout",
+          "printed_page": 6,
+          "ocr_chars": 647,
+          "dark_pixels_per_million": 117229,
+          "finding": "CMR 定义续页，a、b、c 分项，不宜把英文括注另作条目。"
+        },
+        {
+          "location": "页 8",
+          "pdf_page": 8,
+          "scope": "scan_layout",
+          "printed_page": 7,
+          "ocr_chars": 574,
+          "dark_pixels_per_million": 101912,
+          "finding": "上半页承前页 d、e 项，下半页为第6节，分项重新从 a 起。"
+        },
+        {
+          "location": "页 9",
+          "pdf_page": 9,
+          "scope": "scan_layout",
+          "printed_page": 8,
+          "ocr_chars": 630,
+          "dark_pixels_per_million": 106855,
+          "finding": "区分失效状态的四种严重程度与页末引出的概率术语。"
+        },
+        {
+          "location": "页 10",
+          "pdf_page": 10,
+          "scope": "scan_detail",
+          "printed_page": 9,
+          "ocr_chars": 637,
+          "dark_pixels_per_million": 96993,
+          "finding": "第6节 c 项的上标依次为 −5、−5、−7、−7、−9、−9。可能为 1×10⁻⁵ 或以上，极少为 1×10⁻⁵ 或以下但大于 1×10⁻⁷ 数量级，极端少为 1×10⁻⁷ 或以下但大于 1×10⁻⁹ 数量级，极不可能为 1×10⁻⁹ 或以下。保留原措辞，禁止将 OCR 直接用于计算。"
+        },
+        {
+          "location": "页 11",
+          "pdf_page": 11,
+          "scope": "scan_layout",
+          "printed_page": 10,
+          "ocr_chars": 592,
+          "dark_pixels_per_million": 103170,
+          "finding": "第6节 d、e 项接续概率术语，以下为第7节 SSA。"
+        },
+        {
+          "location": "页 12",
+          "pdf_page": 12,
+          "scope": "scan_layout",
+          "printed_page": 11,
+          "ocr_chars": 498,
+          "dark_pixels_per_million": 90365,
+          "finding": "第8与9节相邻，候选项的缩写 CCMR 与 CMR 要分开。"
+        },
+        {
+          "location": "页 13",
+          "pdf_page": 13,
+          "scope": "scan_layout",
+          "printed_page": 12,
+          "ocr_chars": 385,
+          "dark_pixels_per_million": 105335,
+          "finding": "图1横向流程图。OCR 将箭头及框内缩写读成散乱文字，关系必须按图复核。"
+        },
+        {
+          "location": "页 14",
+          "pdf_page": 14,
+          "scope": "scan_layout",
+          "printed_page": 13,
+          "ocr_chars": 553,
+          "dark_pixels_per_million": 98762,
+          "finding": "页首仍在说明图1，第10节在下半页开始。"
+        },
+        {
+          "location": "页 15",
+          "pdf_page": 15,
+          "scope": "scan_layout",
+          "printed_page": 14,
+          "ocr_chars": 587,
+          "dark_pixels_per_million": 106691,
+          "finding": "第10节承接前页，进入第11节时须保留层级。"
+        },
+        {
+          "location": "页 16",
+          "pdf_page": 16,
+          "scope": "scan_layout",
+          "printed_page": 15,
+          "ocr_chars": 496,
+          "dark_pixels_per_million": 94311,
+          "finding": "区分括号数字与罗马序号，选择条件跨页。"
+        },
+        {
+          "location": "页 17",
+          "pdf_page": 17,
+          "scope": "scan_layout",
+          "printed_page": 16,
+          "ocr_chars": 577,
+          "dark_pixels_per_million": 106758,
+          "finding": "第12节用一个星和两个星区分两类 CMR，时间间隔存在误字。不可忽略星号或调换条件。"
+        },
+        {
+          "location": "页 18",
+          "pdf_page": 18,
+          "scope": "scan_layout",
+          "printed_page": 17,
+          "ocr_chars": 561,
+          "dark_pixels_per_million": 108467,
+          "finding": "时间间隔字形多次错识。第12节的短期延长条件与第13节更改要求应分开。"
+        },
+        {
+          "location": "页 19",
+          "pdf_page": 19,
+          "scope": "scan_layout",
+          "printed_page": 18,
+          "ocr_chars": 407,
+          "dark_pixels_per_million": 77048,
+          "finding": "第13节后续 b 至 f 项，不能把首行当独立条件。"
+        },
+        {
+          "location": "页 20",
+          "pdf_page": 20,
+          "scope": "scan_layout",
+          "printed_page": 19,
+          "ocr_chars": 464,
+          "dark_pixels_per_million": 91070,
+          "finding": "附录一从本页开始，问题 a 至 d 接续到下一页。"
+        },
+        {
+          "location": "页 21",
+          "pdf_page": 21,
+          "scope": "scan_layout",
+          "printed_page": 20,
+          "ocr_chars": 313,
+          "dark_pixels_per_million": 59165,
+          "finding": "附录问题 e 至 j，页尾为署名区域，不作为条款。"
+        }
+      ]
+    }
+  ],
+  "table_candidates": {
+    "columns": [
+      "APIS",
+      "PC",
+      "PMA",
+      "CTSOA"
+    ],
+    "408": {
+      "A": [
+        "P",
+        "§21.143",
+        "§21.143",
+        "§21.143"
+      ],
+      "E": [
+        "N",
+        "§21.165 / §21.147",
+        "§21.308",
+        "§21.312"
+      ]
+    },
+    "412": {
+      "A": [
+        "§21.125",
+        "P",
+        "P",
+        "P"
+      ],
+      "E": [
+        "§21.123",
+        "N",
+        "N",
+        "N"
+      ]
+    }
+  }
+}

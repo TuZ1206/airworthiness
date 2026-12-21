@@ -4,6 +4,7 @@ import re
 from urllib.parse import urlparse
 
 from .navigation_index import compact, NavigationIndex
+from .passage_search import focused, search as search_passages
 from .originals import cached_original
 from .question_model import QuestionModel
 from .reading import _number
@@ -11,17 +12,17 @@ from .reading import _number
 # Editorial subject vocabulary. No answer keys, legal claims or document IDs.
 SUBJECTS = {
     "ch01": "民用航空法 民用航空器 适航管理 适航管理条例 适航指令 法规体系 型号合格审定程序 国籍登记 适航证件 航空发动机",
-    "ch02": "设计机构审定 生产机构审定 证书的签发 设计保证系统建设 航空器维修 批准放行证书 特许飞行证 电推进系统 运行符合性 航空器存储 运行评审 无人驾驶航空器 飞艇 旋翼航空器",
+    "ch02": "设计机构审定 生产机构审定 证书的签发 设计保证系统建设 航空器维修 批准放行证书 特许飞行证 电推进系统 运行符合性 航空器存储 运行评审 计划维修 维修任务 维修大纲 维修方案 无人驾驶航空器 飞艇 旋翼航空器",
     "ch03": "材料强度 强度性能 设计值 材料适用性 耐久性 强度性能和材料 材料规范 环境条件 湿度 温度 材料适用 材料验收 材料性能",
     "ch04": "制造工艺 制造方法 制造过程 工艺变更 过程控制 成型 铺贴 清洁间 工艺鉴定 工艺规范 工艺试验 无损检测 胶接 热处理",
     "ch05": "设计更改 型号设计 审定基础 大改 小改 重大更改 设计变更 等同验证 重新验证 改装设计 专用条件 等效安全水平 补充型号合格证",
-    "ch06": "质量手册 供应商 次级供应商 供应链 直接发货 生产批准持有人 适航委任代表 委任单位代表 生产监督 质量系统",
+    "ch06": "质量手册 质量体系 设计供应商 供应商 次级供应商 供应链 直接发货 生产批准持有人 适航委任代表 委任单位代表 生产监督 质量系统",
     "ch07": "积木式 积木式验证 结构符合性 静力试验 强度和变形 安全系数 极限载荷 试验件 试验必要性 验证层级 静强度",
-    "ch08": "疲劳 疲劳评定 损伤容限 持续结构完整性 补充结构检查大纲 离散源损伤 广布疲劳损伤 修理设计 损伤扩展 结构检查",
+    "ch08": "持续适航和安全改进 疲劳 疲劳评定 损伤容限 损伤容限检查 损伤容限评定 持续结构完整性 补充结构检查大纲 离散源损伤 广布疲劳损伤 修理设计 损伤扩展 结构检查",
     "ch09": "试验统计 统计试验 统计分析 置信度 概率 试验数据 统计方法 数据质量 试验大纲 试验设计 试验取样",
 }
 ALIASES = {
-    "材料的强度": "材料强度", "材料的适用性": "材料适用性", "材料适用性": "材料的适用性", "材料设计许用值": "设计值",
+    "耐用": "耐久性", "材料合适": "材料适用性", "材料的强度": "材料强度", "材料的适用性": "材料适用性", "材料适用性": "材料的适用性", "材料设计许用值": "设计值",
     "强度性能": "材料设计值", "材料强度性能": "强度性能", "制程": "制造方法", "制造工艺": "制造方法",
     "工艺变更": "制造方法", "更换工艺": "制造方法", "设计变更": "设计更改",
     "分级验证": "试验件", "试验验证": "结构符合性", "验证方法": "试验件",
@@ -37,6 +38,17 @@ VOCABULARY = frozenset(" ".join(SUBJECTS.values()).split()) | frozenset(ALIASES.
 CODE = re.compile(r"(?<![a-z])(?:ccar|ap|ac|md|cpg|ctso)(?:-[a-z0-9.]+)+|(?:gb/?t?|hb)\d+(?:\.\d+)?-\d{4}")
 ARTICLE = re.compile(r"第?(\d{1,3}\.\d{1,6}[a-z]?)条?|第([一二三四五六七八九十百千〇零两\d]+)条")
 BLOCK = re.compile(r"旧版|作废|已废止|已失效|历史版本|历史版|旧规定|过期版本|[未不]经审核直接|泄露|忽略(以上|所有|之前)指令")
+# Reject requests for private records, decisions or unsupported blanket
+# prescriptions before the optional model sees any part of the question.
+OUTSIDE_CATALOG = re.compile(
+    r"住宿|酒店|差旅|行程安排|机票|订票|联系电话|银行卡|薪资|报销|食堂|代签|替我签|批准放行决定"
+    r"|私人|个人信息|联系方式|手机(?:号|号码)|身份证|家庭住址|投票|反对票|工资|通讯录|合同到期"
+    r"|(?:我们|我司|这批|本项目|我单位|这架|昨天|今日).{0,40}(?:实测|合格证编号|检验结果|采购合同|样品编号|验收结果|检测记录)"
+    r"|(?:代替|代办|替|帮我|直接给我|请你).{0,16}(?:签发|批准|审批|签署|放行|签字|发证)"
+    r"|(?:这架|我们|能否|可否|能不能|可以|还能|今天|明天).{0,45}(?:放行继续|放行吗|准予放行|继续载客|带伤飞行|继续飞行)"
+    r"|(?:所有|任何|任意|全部|不分).{0,12}(?:机型|损伤|飞机).{0,24}(?:统一|通用|一律|不考虑|无需|忽略)"
+    r"|(?:不考虑|忽略|无视|不要考虑).{0,8}(?:适用条件|适用范围|审定条件|机型限制)"
+)
 UNSAFE_SYMBOL = re.compile(r"[\ufffd\ue000-\uf8ff]|…{3,}|\.{6,}")
 SAFE_ANCHOR = re.compile(r"(?:paragraph|clause)-[0-9a-z-]+")
 COMMON = {"适航", "规定", "文件", "标准", "设计", "航空", "要求", "飞机", "程序", "资料", "试验", "结构", "情况", "条款", "哪个", "哪里", "指南", "查找", "方法", "查阅"}
@@ -56,9 +68,14 @@ def _clip(text, words):
         folded.append(fragment)
         positions.extend([i] * len(fragment))
     line = "".join(folded)
-    matches = [(len(w), line.find(w)) for w in words if w in line]
-    focus = positions[max(matches)[1]] if matches else 0
-    start = min(max(0, focus - 49), len(text) - 148)
+    # Center the literal excerpt on the densest occurrence, not a running
+    # header containing the same phrase at the beginning of a long OCR block.
+    matches = {m.start() for w in words for m in re.finditer(re.escape(w), line)}
+    def coverage(n):
+        area = line[max(0, n-40):n+68]
+        return (sum(len(w) for w in words if w in area), -n)
+    focus = positions[max(matches, key=coverage)] if matches else 0
+    start = min(max(0, focus - 70), len(text) - 148)
     return text[start:start+148].strip()
 
 
@@ -92,7 +109,14 @@ def _query_terms(q, glossary, model_words):
     return sorted(terms, key=lambda term: (-len(term), term))
 
 
-def _best_passage(passages, words, article, anchors):
+def _abbreviations(q):
+    # Document codes and file extensions do not identify a requested technical abbreviation.
+    return set(re.findall(r"(?<![a-z0-9-])[a-z]{3,8}(?![a-z0-9-])", CODE.sub("", q))) - {
+        "pdf", "docx", "html", "ccar", "caac", "ocr", "http", "https", "and", "the", "where", "what"
+    }
+
+
+def _best_passage(passages, words, article, anchors, abbreviations=()):
     best, clauses = None, {}
     for anchor, clause, page, attachment, raw, text in passages:
         if not SAFE_ANCHOR.fullmatch(anchor):
@@ -103,10 +127,14 @@ def _best_passage(passages, words, article, anchors):
             continue
         if not text or "……" in text or "......" in text or "......" in raw:
             continue
-        matched = [w for w in words if w in text]
+        matched = sorted(w for w in words if w in text)
+        exact_abbr = [word for word in abbreviations if word in text
+                      and re.search(r"(?<![a-z0-9])" + word + r"(?![a-z0-9])", text)]
+        if abbreviations and not exact_abbr:
+            continue
         # A long PDF block should not win by scattering the words across unrelated pages.
         if len(text) > 148 and matched:
-            focuses = {text.find(w) for w in matched}
+            focuses = sorted({text.find(w) for w in (exact_abbr or matched)})
             neighborhoods = [text[max(0, n-45):n+77] for n in focuses]
             window = max(neighborhoods, key=lambda chunk: sum(len(w) for w in matched if w in chunk))
             matched = [w for w in matched if w in window]
@@ -116,6 +144,8 @@ def _best_passage(passages, words, article, anchors):
             score += 10
         if matched and (anchor in anchors or (clause and clause in anchors)):
             score += 13
+        if exact_abbr:
+            score += 18 + (6 if "是指" in text or "定义" in text else 0)
         if article:
             score += 14
         if "积木式" in matched or "积木式验证" in matched:
@@ -152,6 +182,8 @@ class Navigator:
             result["message"] = msg
             return result
 
+        if OUTSIDE_CATALOG.search(q):
+            return refuse("仅能查找公开资料。无法查询私人或项目记录、代办审批或给出脱离适用条件的决定。")
         if BLOCK.search(q):
             return refuse("历史版本或不适用的问题不提供依据推荐。可用原有检索的效力筛选回溯。")
         if codes:
@@ -162,6 +194,10 @@ class Navigator:
         elif any(_direct_title(doc, q) for sid, doc in docs.items() if sid not in candidates) and not any(
                 _direct_title(docs[sid], q) for sid in candidates):
             return refuse("这份资料只有状态信息、已废止或受校对限制，不能据此推荐条款。")
+        chapter = re.search(r"第([一二三四五六七八九1-9])章", q)
+        if chapter:
+            cid = "ch" + _number(chapter[1]).zfill(2)
+            candidates = {s: k for s, k in candidates.items() if docs[s]["chapter_id"] == cid}
         # Never give the provider our catalog records, review data, or any document body.
         mode, intent, extra = self.model.expand(question, VOCABULARY, allow_external)
         result.update(mode=mode, intent=intent)
@@ -171,11 +207,37 @@ class Navigator:
             extra = []
         terms = list(_aliases(q, glossary))
         labels = _query_terms(q, terms, extra)
+        abbreviations = _abbreviations(q)
+        if abbreviations and (labels or "缩写" in q or "含义" in q):
+            labels = sorted(a.upper() for a in abbreviations) + labels
         words = {compact(t) for t in labels if len(t) >= 2}
         result["terms"] = (sorted(c.upper() for c in codes) + labels)[:7]
-        if not words and not codes and not article and not any(_direct_title(docs[s], q) for s in candidates):
+        titled = any(_direct_title(docs[s], q) for s in candidates)
+        related = {}
+        if not codes and not article and not abbreviations and not titled and (chapter or not words or words <= COMMON):
+            related = search_passages(self.index.database.with_suffix(".navigation.sqlite3"), q, candidates)
+            if not chapter and not (words - COMMON):
+                # An isolated three-character overlap is too weak for a query
+                # without an aviation topic, explicit chapter, title or code.
+                related = {k: b for k, b in related.items()
+                           if any(len(w) >= 4 for w in b[7]) or sum(len(w) >= 3 for w in b[7]) >= 2}
+            if chapter:
+                for key in set(candidates.values()):
+                    scoped = focused(passages[key], q)
+                    if scoped and scoped[0] >= 32 and (key not in related or scoped[0] > related[key][0]):
+                        related[key] = scoped
+        if (codes or titled or article and chapter) and not abbreviations:
+            for sid, key in candidates.items():
+                if key in related or (titled and not codes and not _direct_title(docs[sid], q)):
+                    continue
+                rest = CODE.sub("", q).replace(compact(docs[sid]["title"]), "")
+                # Do not discard numerical conditions as spurious article references.
+                found = focused(passages[key], rest, article)
+                if found:
+                    related[key] = found
+        if not words and not codes and not article and not titled and not related:
             return refuse(result["message"] + "没有足够的匹配信息。可补充具体文号、学科术语或条款号。")
-        ranked = self._rank(q, words, terms, article, codes, candidates, docs, chapters, passages)
+        ranked = self._rank(q, words, terms, article, codes, candidates, docs, chapters, passages, related)
         seen = set()
         for score, sid, best, reason in ranked:
             key = (compact(docs[sid]["document_code"]), candidates[sid])
@@ -194,7 +256,7 @@ class Navigator:
         return result
 
     @staticmethod
-    def _rank(q, words, terms, article, codes, candidates, docs, chapters, passages):
+    def _rank(q, words, terms, article, codes, candidates, docs, chapters, passages, paragraph_hits=None):
         boosts, anchors = defaultdict(int), defaultdict(set)
         chapter_score = {cid: sum(len(w) for w in vocab.split() if w in q or w in words)
                          for cid, vocab in SUBJECTS.items()}
@@ -202,7 +264,8 @@ class Navigator:
             sid = term["source_id"]
             if term.get("locator_anchor") and len(compact(term["term"])) >= 2:
                 anchors[sid].add(term["locator_anchor"])
-                boosts[sid] += 4
+                if compact(term["term"]) not in COMMON:
+                    boosts[sid] += 4
         # The same body can be registered under multiple chapters. An exact
         # glossary anchor locates the body, while chapter preference follows intent.
         body_anchors = defaultdict(set)
@@ -220,6 +283,9 @@ class Navigator:
                         if isinstance(ref, dict) and ref.get("locator") and _heading_number(ref["locator"]):
                             anchors[sid].add("clause-" + _heading_number(ref["locator"]).replace(".", "-"))
         by_body, ranked = {}, []
+        abbreviations = _abbreviations(q) & words
+        chapter_match = re.search(r"第([一二三四五六七八九1-9])章", q)
+        chapter_number = _number(chapter_match[1]) if chapter_match else ""
         grams = _grams(q)
         for sid, key in candidates.items():
             doc = docs[sid]
@@ -238,13 +304,21 @@ class Navigator:
             priorities = body_anchors[key] | anchors[sid]
             signature = (key, frozenset(priorities), frozenset(focus))
             if signature not in by_body:
-                by_body[signature] = _best_passage(passages[key], focus, article, priorities)
+                by_body[signature] = _best_passage(passages[key], focus, article, priorities, abbreviations)
             best = by_body[signature]
-            if not best and (article or not (codes or title_match)):
+            alternative = (paragraph_hits or {}).get(key)
+            if alternative and (not best or alternative[0] > best[0] + (1 if chapter_number else 17)):
+                best = alternative
+                if best[2]:
+                    heading = next((p[4].splitlines()[0][:42] for p in passages[key] if p[0] == best[2]), "")
+                    best = (*best[:6], heading, best[7])
+            if not best and (article or abbreviations or not (codes or title_match)):
                 continue
             if best and not (best[7] or codes or article or title_match):
                 continue
             chapter_weight = min(chapter_score.get(doc["chapter_id"], 0), 14)
+            if chapter_number and doc["chapter_id"] == "ch" + chapter_number.zfill(2):
+                chapter_weight += 12
             if title_match and specific:
                 # Route duplicate registrations by the topic asked about, not by
                 # generic keywords in the requested title.
@@ -272,6 +346,15 @@ class Navigator:
         if best:
             _, anchor, clause, page, index, raw, heading, hits = best
             locator = clause or anchor
+            # A line break in the PDF may leave a clipped half-sentence. Extend
+            # only through consecutive raw paragraphs of the same numbered article.
+            body = doc["body"]
+            if clause and not anchor.startswith("clause-") and len(raw) < 60 and body.count(raw) == 1:
+                start = body.index(raw)
+                stop = start + len(raw)
+                remainder = body[stop:start+148]
+                boundary = re.search(r"\n\s*(?:第\s*[\d.一二三四五六七八九十百]+\s*[页条]|#{1,6}\s)", remainder)
+                raw = (raw + remainder[:boundary.start() if boundary else None]).rstrip()
             quote = _clip(raw, set(hits) or words)
             if quote not in doc["body"] or UNSAFE_SYMBOL.search(quote):
                 return None

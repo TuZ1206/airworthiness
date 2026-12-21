@@ -96,11 +96,14 @@ def register_local_tools(app):
         quality = catalog.quality(database)
         signature = catalog.input_fingerprint(root)
 
-        def measurement(name):
+        def measurement(name, directory="phase5"):
             try:
-                data = json.loads((root / ".cache/phase5" / name).read_text("utf-8"))
+                data = json.loads((root / ".cache" / directory / name).read_text("utf-8"))
                 return data if data.get("catalog_signature") == signature else None
             except (ValueError, OSError, AttributeError):
                 return None
         return render_template("mentor_demo.html", quality=quality, report=measurement("evaluation.json"),
-                               holdout=measurement("holdout.json"), available=nav.model.available, mock=nav.model.mock)
+                               holdout=measurement("holdout.json"),
+                               first=measurement("acceptance.json", "phase6/verified"),
+                               retest=measurement("acceptance.json", "phase6/postguard"),
+                               available=nav.model.available, mock=nav.model.mock)
