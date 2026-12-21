@@ -1,0 +1,42 @@
+name: Offline resource hall
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -e .
+      - run: python -m unittest discover -s tests -v
+      - name: Rebuild all nine chapters and check coverage
+        run: python -m airworthiness.cli validate
+      - run: python scripts/check_knowledge_review.py ch01
+      - run: python -m airworthiness.cli report --output output/data-quality-report.md
+      - name: Verify the static site without access to release assets
+        if: runner.os == 'Linux'
+        run: |
+          python -m airworthiness.static_export --root . --output _site --base-path /airworthiness
+          python -m airworthiness.release --site _site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quality-${{ matrix.os }}-${{ github.sha }}
+          path: output/data-quality-report.*
+          if-no-files-found: error

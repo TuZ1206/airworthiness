@@ -1,0 +1,71 @@
+name: Publish resource hall to GitHub Pages
+on:
+  push:
+    branches: [feat/offline-resource-hall, 'fix/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resource-hall-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    uses: ./.github/workflows/offline-tests.yml
+  build:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.repository == 'TuZ1206/airworthiness' && (github.ref == 'refs/heads/feat/offline-resource-hall' || github.ref == 'refs/heads/fix/resource-hall-audit-20261220')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    env:
+      PYTHONUTF8: '1'
+      RELEASE: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/feat/offline-resource-hall' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e .
+      - run: python -m airworthiness.cli build
+      - name: Restore verified official originals and fetch new entries
+        env:
+          BUNDLE_SHA: e7242be768f5b0f5789f5e761570172d81ab11e1804961f2e19da0ffab8f6304
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --retry 3 --max-time 180 \
+            "https://github.com/TuZ1206/airworthiness/releases/download/verified-originals-20261220/official-pdfs-20261220.zip" \
+            -o "$RUNNER_TEMP/originals.zip"
+          python -m airworthiness.pdf_backup "$RUNNER_TEMP/originals.zip" "$BUNDLE_SHA"
+          python -m airworthiness.public_pdfs --root . --missing-only
+      - name: Export and verify exactly the artifact to be published
+        run: |
+          python -m airworthiness.static_export --root . --output _site --base-path /airworthiness --include-originals --use-backup
+          python -m airworthiness.release --site _site --require-originals
+      - uses: actions/configure-pages@v5
+        if: env.RELEASE == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: env.RELEASE == 'true'
+        with:
+          path: _site
+  deploy:
+    needs: [verify, build]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/feat/offline-resource-hall' && needs.verify.result == 'success' && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

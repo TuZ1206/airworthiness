@@ -1,0 +1,27 @@
+entity_type,entity_id,review_status,reviewer,reviewed_at,basis_source_ids,comment,data_version
+knowledge_map,ch01,pending,,,,初始人工知识导图草案；待专业审核,v1
+knowledge_map,ch02,pending,,,,初始人工知识导图草案；待专业审核,v1
+knowledge_map,ch03,pending,,,,初始人工知识导图草案；待专业审核,v1
+knowledge_map,ch04,pending,,,,初始人工知识导图草案；待专业审核,v1
+knowledge_map,ch05,pending,,,,初始人工知识导图草案；待专业审核,v1
+knowledge_map,ch06,pending,,,,初始人工知识导图草案；待专业审核,v1
+knowledge_map,ch07,pending,,,,初始人工知识导图草案；待专业审核,v1
+knowledge_map,ch08,pending,,,,初始人工知识导图草案；待专业审核,v1
+knowledge_map,ch09,pending,,,,初始人工知识导图草案；待专业审核,v1
+source,CH01-S001,pending,,,CH01-S001,核对版本、原件及正文，第一章试点待专业复核,中华人民共和国主席令第六十五号@sha256:fd00fe452d8abb4dc41acd1a1d4ef346d1251cac016677c98a98dd80dd81b8ef
+source,CH01-S002,pending,,,CH01-S002,核对版本、原件及正文，第一章试点待专业复核,国务院1987年5月4日发布@sha256:937d09245dc7fb729f602b5a10f27efedd71531657ef300ed9b2d0af5c77ef6d
+source,CH01-S005,pending,,,CH01-S005,核对版本、原件及正文，第一章试点待专业复核,CCAR-21-R5@sha256:081285204b6ab48496cb3f2ea5c272c7cc8efbce6704ddd170208f57878ab981
+source,CH01-S006,pending,,,CH01-S006,核对版本、原件及正文，第一章试点待专业复核,AP-21-11R2@sha256:d0b37c32fd9d135bd8d4ca9b84bc39f234f06b0b14510816afb727967e9c7b43
+source,CH01-S008,pending,,,CH01-S008,核对版本、原件及正文，第一章试点待专业复核,CCAR-25-R4@sha256:f38722da9dd3577cf85513f4656a4714a168e084069a11fd5abb86fdfc8af3f7
+source,CH01-S013,pending,,,CH01-S013,核对版本、原件及正文，第一章试点待专业复核,CCAR-26@sha256:82a7a23cdccec04b66283cf82bb1aacb84d0f7d57243bd1267372fe92b8715c5
+source,CH01-S014,pending,,,CH01-S014,核对版本、原件及正文，第一章试点待专业复核,CCAR-39AA@sha256:cfe11d4ddfc50713f668ec9d63ef339cffb11a67a342987ef697a05927421ac8
+knowledge_node,KM-CH01-N001,pending,,,CH01-S001,逐条核查锚点、短引与节点摘要,v2@sha256:d479b1b583f2f6b43b84fdef984b77f4b79d2a61e9bd980864370ea21513f35e
+knowledge_node,KM-CH01-N002,pending,,,CH01-S001;CH01-S002,逐条核查锚点、短引与节点摘要,v2@sha256:b2664077e3d607221aa22a2deea4c7b943e92a13ff61bdf1cf8322895e93cc42
+knowledge_node,KM-CH01-N003,pending,,,CH01-S005;CH01-S006,逐条核查锚点、短引与节点摘要,v2@sha256:dbfc962c04ebe044283bdf98f36845f736502fa93ab26464d3bf2fc3b901d519
+knowledge_node,KM-CH01-N004,pending,,,CH01-S008,逐条核查锚点、短引与节点摘要,v2@sha256:7e04f353fc9ea5f1bffdc44bfbb6ac77fe7182b87f0d5e5e6caf27a57a116c34
+knowledge_node,KM-CH01-N005,pending,,,CH01-S013;CH01-S014,逐条核查锚点、短引与节点摘要,v2@sha256:67b27020036afb00dd7c15380d61f3cf4e7a173db64ba1e52be6ade772655943
+knowledge_relation,KM-CH01-R001,pending,,,CH01-S001,核对阅读关系与两端节点，不作为法定关系,v2@sha256:5412053ef1fdd174ef003c91775887b0d16d7b1509864cf63603ae961e294318
+knowledge_relation,KM-CH01-R002,pending,,,CH01-S005,核对阅读关系与两端节点，不作为法定关系,v2@sha256:ab612914f7433c9e3b9c9a8e804526df8a1b653ffd8d179af27726f18ee61242
+knowledge_relation,KM-CH01-R003,pending,,,CH01-S008,核对阅读关系与两端节点，不作为法定关系,v2@sha256:bac3e8099da43a20b2b44bcade56818e4672b8bc76240f4cdd20cfa4bb4eaec6
+knowledge_relation,KM-CH01-R004,pending,,,CH01-S013,核对阅读关系与两端节点，不作为法定关系,v2@sha256:5ba6c11bc356b17d58a4e798cfcdf9ee3dc8597e642339e34f59407819f70de6
+knowledge_map,ch01,pending,,,CH01-S001;CH01-S002;CH01-S005;CH01-S006;CH01-S008;CH01-S013;CH01-S014,第一章 v2，12 处正文定位，1 处仅导航，待专业复核,v2@sha256:4958cc0df28b6967c69e052d734721624bf1a9b107eb4d6359dace911087e046
