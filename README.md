@@ -1,5 +1,11 @@
 # 民用航空适航法规资源大厅
 
+## 第五阶段 · 本机研究演示
+
+运行 `.\start-phase5.ps1` 打开[导师演示](http://127.0.0.1:5000/mentor-demo)。首页新增“按问题找资料”，模型外发默认关闭。运行 `.\start-phase5.ps1 -Stop` 可停止服务。第一章仍待专业审核，工作台只收集复核意见。
+
+[演示步骤与运行配置](docs/phase5-demo.md) · [九章复核](docs/phase5-review.md) · [40 题评测](docs/phase5-evaluation.md) · [独立补充题](docs/phase5-holdout.md) · [Neo4j 与 Dify 对比](docs/phase5-integration.md)
+
 ## GitHub Pages 在线验收版
 
 发布地址由仓库 Settings → Pages 提供；目标地址为 <https://tuz1206.github.io/airworthiness/>。只有 `Publish resource hall to GitHub Pages` 工作流成功并完成访问验证后才视为上线，不能把分支推送成功当成部署完成。

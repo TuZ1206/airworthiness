@@ -1,0 +1,79 @@
+{
+ "notice": "全部编号、文本、审批状态与关系都是合成测试数据，不能用作适航依据。",
+ "sources": [
+  ["LAB-A", "模拟材料规范", "A2", "effective", "approved", "§A-7", "蓝松试片需要验证静力承载与抗弯刚度。试片复验记录使用蓝松标记。", "https://example.invalid/lab/a2#A-7"],
+  ["LAB-B", "模拟验证规程", "B1", "effective", "approved", "§B-2", "紫杉台架验证核对试片记录与位移记录。", "https://example.invalid/lab/b1#B-2"],
+  ["LAB-C", "模拟记录规则", "C1", "effective", "approved", "§C-5", "银杏记录页关联材料试验及台架验证。", "https://example.invalid/lab/c1#C-5"],
+  ["LAB-OLD", "历史材料规范", "A1", "abolished", "approved", "§A-7", "旧版要求已撤销。", "https://example.invalid/lab/a1#A-7"],
+  ["LAB-PENDING", "待审示例", "P1", "effective", "pending", "§P-1", "待审核材料片段。", "https://example.invalid/lab/p1#P-1"],
+  ["LAB-META", "只有状态", "M1", "effective", "approved", "", "", "https://example.invalid/lab/m1"],
+  ["LAB-UNKNOWN", "状态待核", "U1", "unknown", "approved", "§U-1", "未确认的材料。", "https://example.invalid/lab/u1#U-1"]
+ ],
+ "nodes": [
+  ["R", "模拟法规", "ch01", "regulation", "LAB-A", "approved"],
+  ["P1", "静力承载", "ch03", "requirement", "LAB-A", "approved"],
+  ["P2", "抗弯刚度", "ch03", "requirement", "LAB-A", "approved"],
+  ["V", "台架验证", "ch07", "method", "LAB-B", "approved"],
+  ["C1", "模拟条款 A-7", "ch01", "clause", "LAB-A", "approved"],
+  ["C2", "模拟条款 B-2", "ch07", "clause", "LAB-B", "approved"],
+  ["T", "试验记录", "ch09", "record", "LAB-C", "approved"],
+  ["H", "历史承载", "ch03", "requirement", "LAB-OLD", "approved"],
+  ["X", "未审关系目标", "ch05", "record", "LAB-PENDING", "approved"],
+  ["W", "待核条款", "ch03", "requirement", "LAB-A", "pending"],
+  ["M", "元数据", "ch01", "clause", "LAB-META", "approved"],
+  ["U", "状态未确认", "ch01", "clause", "LAB-UNKNOWN", "approved"]
+ ],
+ "edges": [
+  ["E1", "R", "P1", "requires", "LAB-A", "approved"],
+  ["E2", "R", "P2", "requires", "LAB-A", "approved"],
+  ["E3", "V", "C1", "verifies", "LAB-B", "approved"],
+  ["E4", "V", "C2", "verifies", "LAB-B", "approved"],
+  ["E5", "V", "P1", "measures", "LAB-B", "approved"],
+  ["E6", "T", "V", "records", "LAB-C", "approved"],
+  ["E7", "T", "P2", "records", "LAB-C", "approved"],
+  ["E8", "T", "C2", "references", "LAB-A", "approved"],
+  ["E9", "R", "H", "requires", "LAB-OLD", "approved"],
+  ["E10", "V", "X", "refers", "LAB-B", "approved"],
+  ["E11", "R", "W", "requires", "LAB-A", "approved"],
+  ["E12", "V", "M", "verifies", "LAB-B", "approved"],
+  ["E13", "V", "U", "verifies", "LAB-B", "approved"],
+  ["E14", "C2", "V", "revoked", "LAB-B", "revoked"],
+  ["E15", "V", "T", "mentions", "LAB-OLD", "approved"],
+  ["E16", "V", "P2", "unreviewed", "LAB-B", "pending"]
+ ],
+ "queries": [
+  [
+   "requirements",
+   "某项法规关联哪些材料性能要求？",
+   "R",
+   ["P1", "P2"],
+   []
+  ],
+  [
+   "clauses",
+   "某种验证方法涉及哪些条款？",
+   "V",
+   ["C1", "C2"],
+   ["C2"]
+  ],
+  [
+   "cross_chapter",
+   "某个知识节点与其他章节存在什么关系？",
+   "V",
+   ["C1:ch01:verifies:out", "P1:ch03:measures:out", "T:ch09:records:in"],
+   ["T:ch09:records:in"]
+  ],
+  [
+   "impact",
+   "一份文件变更后哪些节点及关系需要重新审核？",
+   "LAB-A",
+   ["node:R", "node:P1", "node:P2", "node:C1", "edge:E1", "edge:E2", "edge:E3", "edge:E5", "edge:E7", "edge:E8"],
+   []
+  ]
+ ],
+ "retrieval": [
+  ["原词", "蓝松试片 静力承载"],
+  ["同义问法", "蓝松试样的静态承载能力如何核验"],
+  ["自然语言", "如果复验蓝松试片，需要关注哪些材料性能？"]
+ ]
+}

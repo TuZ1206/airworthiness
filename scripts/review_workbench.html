@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>适航资源馆 · 专业复核工作台</title>
+<style>
+:root{--navy:#122e44;--teal:#056b61;--mid:#516579;--line:#d7e1e5;--bg:#f3f6f7;--ink:#142f43}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,a,select,input,textarea{font:inherit}button,a,input,textarea,select{border-radius:7px}button,a{cursor:pointer}button,input,select,textarea{color:var(--ink);padding:9px 12px;border:1px solid #c2cfd6;background:white}
+button:hover,a:hover{color:#01534b;background:#e6f4ef}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #e69f31;outline-offset:2px}
+a{display:inline-block;text-decoration:underline;text-underline-offset:4px;color:var(--teal);font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:.04em}h2{font-size:23px;line-height:1.5}h3{font-size:17px}small,.muted{color:var(--mid);font-size:13px}
+.wrap{width:min(1450px,95%);margin:auto}header{background:var(--navy);color:white}.bar,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between;padding:20px 0}.brand{letter-spacing:.14em;font-size:12px;font-weight:650;color:#98ddd1}header button{color:white;border:1px solid #738ea0;background:transparent;font-size:14px}.primary{background:var(--teal);color:white;border:1px solid var(--teal);font-weight:600}.primary:hover{background:#024e48;color:white}
+.summary{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:17px 0;flex-wrap:wrap}.summary strong{font-size:17px}.info{background:#e3f0ef;color:#20564f;border-radius:8px;padding:10px 16px;font-size:14px}
+main{display:grid;grid-template-columns:minmax(328px,36%) minmax(0,1fr);gap:18px;margin:17px 0}.panel{border-radius:13px;border:1px solid var(--line);background:white;min-width:0;overflow:hidden}
+#tabs{display:flex;border-bottom:1px solid var(--line)}#tabs button{flex:1;border:0;border-radius:0;font-size:16px;padding:13px 7px;font-weight:600}#tabs button[aria-pressed=true]{color:var(--teal);background:#f1f8f7;box-shadow:inset 0 -3px var(--teal)}
+.filters{display:grid;gap:10px;padding:16px;border-bottom:1px solid var(--line)}.filters .row>*{min-width:0;flex:1;font-size:14px}.filters input{width:100%}.filters [hidden]{display:none}.list{max-height:66vh;overflow:auto;scrollbar-color:#a0b4be transparent}
+.item{width:100%;display:block;padding:14px 17px;text-align:left;border:none;border-bottom:1px solid #e4eaed;border-radius:0;background:white;overflow-wrap:anywhere}.item strong{display:block;font-size:15px;margin:2px 0 4px}.item.active{background:#eaf6f2;box-shadow:inset 4px 0 var(--teal)}.between{justify-content:space-between}
+.tag{display:inline-block;font-size:12px;font-weight:650;background:#e2f3eb;color:#185a44;line-height:1.4;padding:4px 9px;border-radius:4px}.tag.warn{background:#fff1d5;color:#8a4a0d}.tag.blue{background:#e7effa;color:#284f82}
+code,.mono{font:13px/1.55 Consolas,monospace;overflow-wrap:anywhere}article{padding:23px 26px;overflow-wrap:anywhere}#detail h2{margin:7px 0}#detail>.muted{font-size:15px}.evidence{border:1px solid var(--line);padding:16px;margin:14px 0;border-radius:10px}.evidence h3{margin-bottom:4px}blockquote{padding:12px 15px;margin:12px 0;background:#f2f7f6;border-left:3px solid var(--teal);font-size:16px;white-space:pre-wrap}.evidence p{font-size:14px;margin:7px 0}.evidence .row{column-gap:18px}.evidence .row a{font-size:14px}
+details{margin:12px 0;font-size:14px}summary{cursor:pointer;font-weight:600}details p{padding:5px 0}.notice{font-size:14px;padding:9px 12px;background:#fff4df;color:#774617;border-radius:6px;margin:10px 0}
+fieldset{margin:18px 0 4px;padding:16px 0 0;border:none;border-top:1px solid var(--line)}fieldset label{display:grid;gap:4px;font-size:14px;font-weight:600}fieldset .row>label{flex:1;min-width:150px}fieldset .row{margin:9px 0}label input,label textarea,label select{font-weight:400;min-width:0;width:100%}textarea{resize:vertical;min-height:84px}.message{color:var(--teal);font-size:14px;font-weight:600}.message.error{color:#922d12}
+footer{padding:0 0 28px;overflow-wrap:anywhere}#log{max-height:235px;overflow:auto}.record{padding:10px 0;border-top:1px dotted var(--line);white-space:pre-wrap}.empty{padding:24px;color:var(--mid)}.check{font-size:13px;color:var(--teal)}#status:empty{display:none}.screen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:860px){main{grid-template-columns:1fr;gap:12px}.list{max-height:280px}article{padding:18px}h1{font-size:22px}h2{font-size:20px}.wrap{width:94%}.bar{padding:14px 0}.summary{gap:6px;padding:13px 0}.evidence{padding:12px}.row button{font-size:14px}.filters{padding:12px}button{padding:8px 10px}}
+</style></head>
+<body>
+<header><div class="wrap bar"><div><div class="brand">适航资源馆　/　内部复核</div><h1>专业复核工作台</h1></div>
+<div class="row"><button id="load">导入意见</button><input hidden type="file" id="upload" accept=".json">
+<button id="csv">导出 CSV</button><button id="json">导出 JSON</button></div></div></header>
+<div class="wrap">
+<div class="summary"><div class="row" id="numbers"></div><div id="progress"></div></div>
+<div class="info">原文匹配仅供核查。请对照原件核实版本、适用范围及上下文。意见仅存本机浏览器，请及时导出备份。本页不会批准或发布任何内容。</div>
+<p role="status" id="status" class="notice"></p>
+<main>
+<section class="panel" aria-label="审核对象">
+<div id="tabs"><button id="pilot" aria-pressed="true">第一章审核</button><button id="refs" aria-pressed="false">九章引用</button></div>
+<div class="filters"><div class="row"><select id="chapter" aria-label="章节"></select><select id="state" aria-label="依据状态或对象类别"></select><select id="task" aria-label="有无意见"><option value="">全部进度</option><option value="todo">未填写</option><option value="done">已填写</option></select></div>
+<input type="search" id="q" placeholder="检索文号、编号、名称或短引" aria-label="检索审核对象"><div class="row between"><span id="count" class="muted"></span><button id="clear">重置筛选</button></div></div>
+<div id="list" class="list"></div></section>
+<article class="panel" id="inspect"><div id="detail"></div>
+<form id="form"><fieldset><h3>添加复核意见</h3><div class="row"><label>填写人<input id="reviewer" required maxlength="80" placeholder="姓名或工作编号" autocomplete="off"></label><label>意见类型<select id="action" required></select></label></div>
+<label>依据与说明<textarea id="note" required maxlength="3000" placeholder="注明原件页码、适用条件、建议修改处或缺少的依据。"></textarea></label>
+<div class="row"><button type="submit" class="primary">保存到本机</button><button type="button" id="next">下一项</button><span role="status" id="msg" class="message"></span></div>
+</fieldset></form><div id="log"></div></article></main>
+<footer class="muted"><details><summary>使用说明与版本核对</summary>
+<p>“第一章审核”按来源、节点、关系、章图收集意见。“九章引用”逐处核查原文。两种对象的意见独立保存，填写引用意见不会代替实体审核。受限、缺失或只供导航的资料不能建议采纳。</p>
+<p>“本机正文”需启动资源馆，直接打开本文件时使用 127.0.0.1:5000。官方入口可用于对照原件。导出 JSON 可跨浏览器合并意见，导出 CSV 可供归档。数据或台账变化后，旧意见须重新核对，不能直接沿用。</p>
+<p>先导出再离开。浏览器清理、隐私模式、换设备或更换打开方式可能使本地记录不可见。撤回会追加一条记录并保留历史。实际签署、复审及撤销须另行登记正式台账。</p></details>
+数据指纹 <code id="signature"></code></footer></div>
+<script>
+'use strict';
+const P=__PACKET__;
+const $=id=>document.getElementById(id), make=(tag,t,c)=>{const e=document.createElement(tag);if(t!=null)e.textContent=t;if(c)e.className=c;return e};
+const all=[...P.pilot,...P.references], index=new Map(all.map(r=>[r.key,r]));
+const allow=new Set(['已登记','候选定位','已定位']), keys=['data_signature','key','fingerprint','action','reviewer','reviewed_at','opinion'];
+const storeKey='airworthiness.review.notes.v1.'+P.data_signature, drafts=new Map();
+let events=[],mode='pilot',selected='',filtered=[];
+function alertText(msg){$('status').textContent=msg}
+function feedback(msg,bad=false){$('msg').textContent=msg;$('msg').className='message'+(bad?' error':'')}
+function latest(k){return events.findLast(e=>e.key===k)}
+function done(k){const x=latest(k);return x&&x.action!=='撤回意见'}
+function option(el,value,text){el.add(new Option(text,value))}
+function check(pack){
+ if(!pack||pack.schema!==P.schema||pack.data_signature!==P.data_signature||!Array.isArray(pack.events))throw Error('审核包格式或版本不一致，请使用最新版重新核对。');
+ for(const e of pack.events){
+  if(!e||Object.keys(e).length!==keys.length||keys.some(k=>typeof e[k]!=='string'||!e[k].trim()))throw Error('意见字段不完整。');
+  const item=index.get(e.key);
+  if(!item||e.fingerprint!==item.fingerprint||e.data_signature!==P.data_signature||!P.actions.includes(e.action)||
+   (e.action==='建议采纳'&&!allow.has(item.status))||e.reviewer.length>80||e.opinion.length>3000||
+   !/(Z|[+-]\d\d:\d\d)$/.test(e.reviewed_at)||!Number.isFinite(Date.parse(e.reviewed_at))||Date.parse(e.reviewed_at)>Date.now())throw Error('意见指纹、时间或依据状态不符，未导入。');
+ }
+ return pack.events;
+}
+function packet(){return {schema:P.schema,data_signature:P.data_signature,events}}
+function merge(items){
+ const byKey=new Map([...events,...items].map(e=>[JSON.stringify(keys.map(k=>e[k])),e]));
+ events=[...byKey.values()].sort((a,b)=>Date.parse(a.reviewed_at)-Date.parse(b.reviewed_at));
+}
+function stash(){
+ try{const saved=localStorage.getItem(storeKey);if(saved)merge(check(JSON.parse(saved)));
+ localStorage.setItem(storeKey,JSON.stringify(packet()));return true}
+ catch{alertText('浏览器暂不能写入本机存储。意见保留在本页，请立即导出 JSON 后再离开。');return false}
+}
+try{const s=localStorage.getItem(storeKey);if(s)merge(check(JSON.parse(s)));
+ if(Object.keys(localStorage).some(k=>k.startsWith('airworthiness.review.notes.v1.')&&k!==storeKey))alertText('检测到其他版本的本地意见。为防沿用旧结论，当前只显示本版本的记录。')}
+catch{alertText('浏览器存储不可用或旧记录未通过校验。请导出 JSON 保存本次意见。')}
+function tag(t){return make('span',t,'tag '+(t==='候选定位'?'blue':allow.has(t)?'':'warn'))}
+function row(...children){const e=make('div',null,'row');e.append(...children);return e}
+function button(text,fn){const e=make('button',text);e.type='button';e.addEventListener('click',fn);return e}
+function link(text,href){const e=make('a',text);e.href=href;e.target='_blank';e.rel='noopener noreferrer';return e}
+function details(title){const d=make('details');d.append(make('summary',title));return d}
+function summary(){
+ const c=P.counts,good=(c['已定位']||0)+(c['候选定位']||0);
+ $('numbers').replaceChildren(make('strong','九章 '+P.references.length+' 处引用'),make('span','已定位 '+(c['已定位']||0),'tag'),make('span','候选 '+(c['候选定位']||0),'tag blue'),make('span','缺口及导航 '+(P.references.length-good),'tag warn'));
+ const list=mode==='pilot'?P.pilot:P.references;
+ $('progress').textContent='本组已填写 '+list.filter(r=>done(r.key)).length+' / '+list.length+'　共 '+events.length+' 条意见';
+ $('signature').textContent=P.data_signature;
+}
+function remember(){if(selected)drafts.set(selected,[$('note').value,$('action').value])}
+function group(next){
+ remember();selected='';mode=next;$('chapter').hidden=mode==='pilot';$('chapter').value='';$('task').value='';$('q').value='';
+ $('pilot').setAttribute('aria-pressed',String(mode==='pilot'));$('refs').setAttribute('aria-pressed',String(mode!=='pilot'));
+ $('state').replaceChildren();option($('state'),'',mode==='pilot'?'全部对象':'全部依据');
+ const types=mode==='pilot'?P.pilot.map(x=>x.kind):P.references.map(x=>x.status);
+ for(const t of new Set(types))option($('state'),t,t+' · '+types.filter(v=>v===t).length);
+ refresh();
+}
+function refresh(){
+ const state=$('state').value,chapter=$('chapter').value,q=$('q').value.trim().toLowerCase(),task=$('task').value;
+ filtered=(mode==='pilot'?P.pilot:P.references).filter(r=>(!state||(mode==='pilot'?r.kind:r.status)===state)&&(!chapter||chapter===r.chapter)
+  &&(!task||(task==='done'?done(r.key):!done(r.key)))&&(!q||[r.key,r.name,r.title,r.summary,r.quote,r.source_id,r.code,mode==='pilot'?r.basis_source_ids:'',r.data_version].join(' ').toLowerCase().includes(q)));
+ if(!filtered.some(x=>x.key===selected)){remember();selected=filtered[0]?.key||'';show()}
+ renderList();$('list').scrollTop=0;
+}
+function renderList(){
+ summary();$('count').textContent='共 '+filtered.length+' 项';
+ const list=$('list');list.replaceChildren();if(!filtered.length)list.append(make('p','未找到匹配项，请调整或重置筛选。','empty'));
+ for(const r of filtered){
+  const e=button('',()=>select(r.key,true));e.className='item'+(r.key===selected?' active':'');e.setAttribute('aria-pressed',String(r.key===selected));
+  const top=row(make('code',r.entity_id),mode==='pilot'?make('span',r.kind,'tag blue'):tag(r.status));
+  if(done(r.key))top.append(make('span','已填','check'));
+  e.append(top,make('strong',r.name),make('small',mode==='pilot'?r.basis_source_ids:(r.source_id+' · '+r.code)));list.append(e);
+ }
+}
+function select(key,jump){
+ remember();selected=key;renderList();show();
+ const curr=$('list').querySelector('.active');if(curr){const box=curr.getBoundingClientRect(),par=$('list').getBoundingClientRect();if(box.top<par.top||box.bottom>par.bottom)$('list').scrollTop+=box.top-par.top-45}
+ if(jump&&innerWidth<=860)$('inspect').scrollIntoView({block:'start'});
+}
+function evidence(r){
+ const box=make('section',null,'evidence');box.append(row(tag(r.status),make('code',r.source_id),make('b',r.code)),make('h3',mode==='pilot'?r.entity_id+' · '+r.name:r.title));
+ if(mode==='pilot')box.append(make('p',r.title,'muted'));if(r.label&&r.label!==r.source_locator)box.append(make('small',r.label));
+ if(r.quote)box.append(make('blockquote',r.quote));
+ box.append(make('p',r.reason,allow.has(r.status)?'muted':'notice'));
+ const base=location.protocol==='file:'?'http://127.0.0.1:5000':location.origin;
+ const links=row(link(r.source_locator?'本机正文定位 ↗':'本机来源页 ↗',base+r.reader));
+ if(/^https?:\/\//i.test(r.url))links.append(link('官方入口 ↗',r.url));
+ if(mode==='pilot')links.append(button('查看引用',()=>{group('refs');select(r.key,true)}));box.append(links);
+ const info=details('版本与原件');info.append(make('p','登记日期 '+(r.date||'待核')+'　效力 '+r.document_status+'　来源审核 '+r.source_status),
+ make('p','原件 SHA-256　'+(r.original_sha256||'未取得'),'mono'));
+ if(r.source_locator)info.append(make('p','锚点　'+r.source_locator,'mono'),make('p','正文 SHA-256　'+r.body_sha256,'mono'));box.append(info);return box;
+}
+function show(){
+ const item=index.get(selected),c=$('detail');c.replaceChildren();$('form').hidden=!item;$('log').replaceChildren();feedback('');
+ if(!item){c.append(make('p','选择左侧条目开始复核。','empty'));return}
+ const status=({pending:'待审',approved:'台账已批准',rejected:'不采用',revoked:'已撤回',update_required:'待重审'})[item.review_status]||item.review_status;
+ c.append(row(make('b',item.kind),make('code',item.entity_id),make('span',status,'tag blue'),button('填写意见',()=>{$('form').scrollIntoView({block:'center'});$('reviewer').focus({preventScroll:true})})),make('h2',item.name),make('p',item.summary,'muted'));
+ if(mode==='pilot'){
+  if(item.status==='需重核')c.append(make('p','登记依据或指纹与现状不符，请重核。','notice'));
+  if(item.kind==='章图'){const fold=details('展开全章 '+item.refs.length+' 处来源定位');for(const k of item.refs)fold.append(evidence(index.get(k)));c.append(fold)}
+  else for(const k of item.refs)c.append(evidence(index.get(k)));
+ }else c.append(evidence(item));
+ const audit=details('审核对象与台账历史 · '+item.history.length+' 条');
+ audit.append(make('p','对象状态 '+item.item_status+'　依据编号 '+item.basis_source_ids),make('p','对象版本 '+item.data_version,'mono'),make('p','本项指纹 '+item.fingerprint,'mono'));
+ if(!item.ledger_match)audit.append(make('p','尚无对应当前指纹的台账记录。','notice'));
+ for(const h of item.history)audit.append(make('p','第 '+h.line+' 行 · '+h.review_status+' · '+(h.reviewed_at||'未签署')+' · '+h.data_version,'mono'));c.append(audit);
+ $('action').replaceChildren();option($('action'),'','请选择');
+ for(const a of P.actions){if(a==='建议采纳'&&!allow.has(item.status))continue;if(a==='撤回意见'&&!done(item.key))continue;option($('action'),a,a)}
+ const d=drafts.get(selected)||['',''];$('note').value=d[0];$('action').value=d[1];
+ const log=events.filter(e=>e.key===selected).reverse();if(log.length)$('log').append(make('h3','本项意见历史 · '+log.length));
+ for(const e of log){const p=make('div',null,'record');p.append(make('b',e.action+' · '+e.reviewer),make('p',e.opinion),make('small',new Date(e.reviewed_at).toLocaleString('zh-CN')));$('log').append(p)}
+ $('next').disabled=filtered.length<2;
+}
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();const item=index.get(selected),reviewer=$('reviewer').value.trim(),opinion=$('note').value.trim(),action=$('action').value;
+ if(!reviewer||!opinion||!action)return feedback('请填写完整意见。',true);
+ const event={data_signature:P.data_signature,key:selected,fingerprint:item.fingerprint,action,reviewer,reviewed_at:new Date().toISOString(),opinion};
+ merge([event]);const ok=stash();drafts.delete(selected);$('note').value='';$('action').value='';refresh();show();feedback(ok?'已保存意见，尚未签署。':'请立即导出备份。',!ok);
+});
+$('next').addEventListener('click',()=>select(filtered[(filtered.findIndex(e=>e.key===selected)+1)%filtered.length].key,true));
+$('chapter').add(new Option('全部章节',''));for(const [id,title] of Object.entries(P.chapters))option($('chapter'),id,id.slice(-2)+' '+title);
+for(const k of ['chapter','state','task','q'])$(k).addEventListener('input',refresh);
+$('clear').addEventListener('click',()=>group(mode));
+$('refs').addEventListener('click',()=>group('refs'));$('pilot').addEventListener('click',()=>group('pilot'));
+function exportFile(ext){
+ if(!events.length){alertText('请先保存至少一条意见。');return}
+ const cell=value=>{let s=String(value);if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const content=ext==='csv'?'\uFEFF'+[keys.join(','),...events.map(e=>keys.map(k=>cell(e[k])).join(','))].join('\r\n'):JSON.stringify(packet(),null,2);
+ const url=URL.createObjectURL(new Blob([content],{type:ext==='csv'?'text/csv;charset=UTF-8':'application/json'})),a=make('a');
+ a.download='复核意见-'+new Date().toISOString().slice(0,10)+'-'+P.data_signature.slice(0,8)+'.'+ext;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ alertText('已请求导出 '+events.length+' 条记录。请妥善保管，意见文件包含填写人和原始意见。');
+}
+for(const ext of ['csv','json'])$(ext).addEventListener('click',()=>exportFile(ext));
+$('load').addEventListener('click',()=>$('upload').click());
+$('upload').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>16000000)throw Error('文件超过 16 MB。');const imported=check(JSON.parse(await f.text()));const before=events.length;remember();merge(imported);if(stash())alertText('新增 '+(events.length-before)+' 条本版本意见，重复意见已跳过。'); refresh();show()}catch(err){alertText('导入失败。'+err.message)}finally{e.target.value=''}
+});
+window.addEventListener('beforeunload',e=>{if($('note').value.trim()||[...drafts.values()].some(x=>x[0].trim())){e.preventDefault();e.returnValue=''}});
+$('pilot').textContent='第一章审核 · '+P.pilot.length;$('refs').textContent='九章引用 · '+P.references.length;group('pilot');
+</script></body></html>

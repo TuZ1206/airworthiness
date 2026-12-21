@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从问题到原文 · 适航资源馆研究演示</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='mentor-demo.css') }}">
+</head><body>
+{% macro prompt(tag, q, step) -%}
+<a class="case" href="/?ask={{ q|urlencode }}#question-navigation">
+  <span>{{ tag }}</span><div><strong>{{ q }}</strong><small>{{ step }}</small></div><b aria-hidden="true">↗</b>
+</a>
+{%- endmacro %}
+<main>
+<section id="reader">
+<header><a href="/">适航资源馆</a><span>复合材料适航研究　/　内部演示</span><b>01　阅读导航</b></header>
+<div class="hero">
+  <p class="eyebrow">SITP　 /　 第五阶段</p>
+  <h1>从一个问题，找到法规原文</h1>
+  <p>先识别术语，再筛选版本。读者可从候选条款回到原件，核对适用范围。</p>
+  <a class="button" href="/#question-navigation">打开问题导航　↗</a>
+  <span class="mode">{{ '模拟改写，全程本机' if mock else '可逐题选择外发' if available else '本机模式，问题不外发' }}</span>
+</div>
+<div class="totals">
+  {% for n, label in [(quality.totals.chapters,'章节'),(quality.totals.sources,'来源登记'),(quality.metrics.readable,'可读正文'),(quality.metrics.effective_readable,'有效且可读'),(quality.metrics.approved_sources,'来源已签审')] %}
+  <div><b>{{ n }}</b>{{ label }}</div>
+  {% endfor %}
+</div>
+<h2>现场试问 <small>点击预填问题，再手动检索</small></h2>
+<div class="cases">
+{{ prompt('材料', '飞机复合材料的材料强度性能和设计值应该查什么法规？', '查看第三章 CCAR-25-R4 第 25.613 条，再打开对应 PDF。') }}
+{{ prompt('工艺', '制造工艺变更涉及的制造方法要求在哪里？', '核对第四章第 25.605 条。文件相同，阅读入口随主题变化。') }}
+{{ prompt('疲劳', '飞机结构的损伤容限与疲劳评定应查哪条？', '对照第八章第 25.571 条，区分摘录和原件。') }}
+{{ prompt('旧版', 'AP-21-AA-2023-11R1 能否作为当前型号合格审定程序？', '检查系统是否停止推荐。查询历史文件请使用资料目录的效力筛选。') }}
+</div>
+<aside><strong>演示边界</strong>　待审资料只供查找。系统不判断具体飞机能否放行，也不替代适航专业人员签审。</aside>
+<footer><span>本机演示　·　127.0.0.1:5000/mentor-demo</span><a href="#evidence">评测与签审　↓</a></footer>
+</section>
+<section id="evidence">
+<header><a href="/">适航资源馆</a><span>复合材料适航研究　/　内部演示</span><b>02　证据与决策</b></header>
+<h1>定位是否可靠，如何验证？</h1>
+<p class="lead">以章节、文号和条款锚点或原文短引同时正确为命中。旧版和无依据题只要推荐一项即算误荐。</p>
+{% if report %}
+<table><thead><tr><th>检索方式</th><th>前三位命中</th><th>误荐</th><th>中位耗时</th></tr></thead>
+<tbody>
+{% for key,label in [('local','本机导航'),('mock','模拟接口')] %}
+{% set row = report.results[key] %}
+<tr><td>{{ label }} · 固定题</td><td>{{ row.hits }} / 30</td><td>{{ row.false_positives }} / 10</td><td>{{ row.median_ms }} ms</td></tr>
+{% endfor %}
+{% if holdout %}{% set row = holdout.results.local %}
+<tr><td>本机导航 · 独立补充题</td><td>{{ row.hits }} / 7</td><td>{{ row.false_positives }} / 3</td><td>{{ row.median_ms }} ms</td></tr>
+{% endif %}
+</tbody></table>
+<p class="note">固定题用于调试。两种模式合计检查 {{ report.links.links }} 次站内链接，失效 {{ report.links.broken }} 次。{% if holdout %}独立补充题由另一智能体编写，首次未命中计划维修、设计供应商及 DTI 三题。{% endif %}尚未进行真实用户盲测，模拟成绩不能代表 DeepSeek。</p>
+{% else %}<p class="note">当前资料版本暂无可用评测，请运行启动脚本的 -Evaluate 选项。</p>{% endif %}
+<h2>审核准备 <a href="/review-workbench">查看九章工作台　↗</a></h2>
+<p>首轮先核对第一章 7 份来源、5 个节点、4 条关系和 1 张整图。13 处引用中，12 处已有原文定位，另 1 处仅供导航。</p>
+<div class="bar" role="img" aria-label="新增133处中111处为候选定位，22处仍有缺口"><b>111 处候选定位</b><span>缺口 22</span></div>
+<p class="note">第二至九章分 50、45、38 处三批整理。缺口包括 14 处无公开正文、2 处受限扫描和 6 处依据不足。审核人核对原件并签审后，才能发布对应专业内容。</p>
+<h2>技术选择 <a href="/quality/">查看质量报告　↗</a></h2>
+<p>保留 SQLite。合成图上，SQLite 与 Neo4j 在撤销前后均各答对 4 题，小样本不足以判断大图性能。Dify 仅验证模拟接口，等待 Docker 环境后再测召回和撤销。</p>
+<aside><strong>请导师确认</strong>　第一章的签审要求、适合参与的专业人员，以及下一轮应优先收集的真实问题。</aside>
+<footer><span>研究演示　·　仅供内部讨论</span><a href="#reader">返回现场试问　↑</a></footer>
+</section>
+</main></body></html>

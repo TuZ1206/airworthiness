@@ -75,6 +75,10 @@ function pagination(data, params) {
 
 async function renderHome(signal, generation) {
   const params = new URLSearchParams(location.search);
+  // Pages has no service and does not ship the local navigation module.
+  const local = staticMode ? null : await import('./question-navigation.js').catch(() => null);
+  if (signal.aborted || generation !== state.generation) return;
+  const questions = local?.questionNavigation(params.get('ask'), signal);
   const propertyHref = staticMode
     ? `${document.querySelector('meta[name="airworthiness-base"]')?.content || ''}/properties/`
     : '/properties-preview';
@@ -97,7 +101,9 @@ async function renderHome(signal, generation) {
         staticMode ? el('p', { class: 'hero-footnote' }, '点击章节可查看适航资料；PDF 原件请从官方来源打开。') : null,
         el('a', { class: 'property-entry', href: propertyHref },
           el('span', {}, '按结构特性浏览', el('small', {}, '强度 · 刚度 · 冲击 · 疲劳 · 环境 · 制造')),
-          el('span', { 'aria-hidden': 'true' }, '↗')))),
+          el('span', { 'aria-hidden': 'true' }, '↗')),
+        questions?.tools),
+      questions?.panel, questions?.results),
     el('section', { class: 'search-section', 'aria-label': '资源检索与筛选' }, el('div', { class: 'page-width' }, search.form)),
     el('div', { class: 'page-width home-body' },
       el('section', { id: 'chapters', class: 'chapter-index', tabindex: '-1', 'aria-label': '九章索引' },

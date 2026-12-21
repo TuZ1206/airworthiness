@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>关系查询对照实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#132f42;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1130px;margin:auto;padding:40px 4vw}small,p{color:#4c6370}h1{font:600 clamp(26px,4vw,38px)/1.2 system-ui;margin:5px 0 12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}button,label{border:1px solid #b9c9d0;border-radius:8px;padding:9px 14px;background:white;color:#12364c;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:#153c54;color:white;border-color:#153c54}label{margin-left:auto;color:#98460c}input{accent-color:#b44811}
+section{border-radius:13px;border:1px solid #d6dfdf;background:white;padding:22px}h2{font-size:19px;margin:0 0 8px}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+svg{width:100%;display:block}text{fill:#536b79;font-size:14px;text-anchor:middle}.active text{fill:#fff}.active rect{fill:#126954;stroke:#126954}
+path,line{stroke:#bac7ca;stroke-width:2;fill:none}line.active{stroke:#126954;stroke-width:3}
+rect{fill:#f5f8f9;stroke:#bdccd2}g.inactive,line.inactive{opacity:.19}strong{color:#126954}
+output{font:14px/1.6 ui-monospace,monospace;display:block;min-height:82px;overflow-wrap:anywhere}table{width:100%;font-size:14px;border-collapse:collapse;margin-top:14px}th,td{padding:8px 5px;text-align:right;border-bottom:1px solid #e2e8e7}th:first-child,td:first-child{text-align:left}
+footer{margin-top:14px;font-size:13px;color:#526a74} @media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:24px 14px}label{margin-left:0}section{padding:14px}}
+</style></head><body><main>
+<small>适航资源馆　 /　 第五阶段隔离实验</small>
+<h1>关系查询对照实验</h1>
+<p>同一份合成图，两个查询引擎。切换问题可查看各自的实测结果，勾选撤销可检查关联项是否同步退出。</p>
+<nav aria-label="切换查询"><label><input id="revoke" type="checkbox"> 撤销 LAB-A</label></nav>
+<div class="grid"><section><h2 id="question"></h2>
+<svg viewBox="0 0 560 358" role="img" aria-label="七个合成节点及其有向关系">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0,0 10,5 0,10" fill="#648190"/></marker></defs>
+<g id="graph"></g></svg>
+<small id="key"></small></section>
+<section aria-live="polite"><strong id="match"></strong><h2>SQLite</h2><output id="sql"></output>
+<h2>Neo4j</h2><output id="neo"></output>
+<table><thead><tr><th>撤销前耗时</th><th>中位数</th><th>P95</th></tr></thead><tbody id="times"></tbody></table>
+<small>单位为毫秒，每项预热 1 次后测 20 次。Neo4j 耗时含本机 Bolt 往返。</small></section></div>
+<footer>离线回放，未连接生产数据库。所有编号和关系均为合成样例，不可作为适航依据。两组结果使用相同的可视化组件。仅比较这份小样本。</footer>
+<script>
+const data=__LAB_DATA__, $=id=>document.getElementById(id), pos={R:[82,54],P1:[277,54],P2:[82,188],V:[474,188],C1:[474,54],C2:[474,314],T:[277,314]};
+const nav=document.querySelector('nav'), buttons=['法规与性能','方法与条款','跨章关系','变更影响'].map((s,i)=>{
+ let b=document.createElement('button'); b.textContent=s;b.onclick=()=>render(i);nav.insertBefore(b,nav.firstElementChild.tagName==='LABEL'?nav.firstElementChild:nav.lastElementChild);return b});
+function shape(tag,attrs,parent=$('graph')){
+ let n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(let k in attrs)n.setAttribute(k,attrs[k]);parent.append(n);return n}
+let selected=0;
+function render(i){
+ selected=i;const revoked=$('revoke').checked,field=revoked?'after_withdrawal':'actual';
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
+ let a=data.sqlite.results[i],b=data.neo4j.results[i];$('question').textContent=a.question;
+ $('match').textContent=JSON.stringify(a[field])===JSON.stringify(b[field])?'两端结果一致':'两端结果不一致';
+ $('sql').textContent=a[field].join('  ·  ')||'无匹配项';$('neo').textContent=b[field].join('  ·  ')||'无匹配项';
+ $('times').replaceChildren();for(let [name,row] of [['SQLite',a],['Neo4j',b]]){
+ let tr=document.createElement('tr');for(let x of [name,row.median_ms.toFixed(4),row.p95_ms.toFixed(4)]){
+ let td=document.createElement('td');td.textContent=x;tr.append(td)}$('times').append(tr)}
+ let ids=new Set(a[field].map(v=>i===3?v.split(':')[1]:v.split(':')[0])),root=['R','V','V',null][i];
+ if(root)ids.add(root);$('graph').replaceChildren();
+ let cls=(id,on)=>revoked&&!data.remaining.includes(id)?'inactive':on?'active':'';
+ for(let e of data.edges){
+ let [x,y]=pos[e.src],[u,v]=pos[e.dst],dx=u-x,dy=v-y,r=Math.min(65/Math.abs(dx),30/Math.abs(dy));
+ let active=i===3?ids.has(e.id):(ids.has(e.src)&&ids.has(e.dst)&&(e.src===root||e.dst===root));
+ let l=shape('line',{x1:x+r*dx,y1:y+r*dy,x2:u-r*dx,y2:v-r*dy,'marker-end':'url(#arrow)',class:cls(e.id,active)});
+ shape('title',{},l).textContent=e.id+' · '+e.kind+' · '+e.source;
+ shape('text',{x:(x+u)/2+(!dx?16:0),y:(v+y)/2-5,opacity:cls(e.id,active)==='inactive'?.18:1}).textContent=e.id}
+ for(let n of data.nodes){
+ let [x,y]=pos[n.id],g=shape('g',{transform:'translate('+x+' '+y+')',class:cls(n.id,ids.has(n.id))});
+ shape('rect',{x:-62,y:-28,width:124,height:56,rx:7},g);
+ shape('text',{y:-3},g).textContent=n.title;shape('text',{y:16},g).textContent=n.id+' · '+n.chapter}
+ $('key').textContent=revoked?'淡色为已撤销的节点与关系。绿色为当前查询涉及的可用节点。':'绿色为查询相关节点与关系。悬停连线可查看来源编号。'}
+$('revoke').onchange=()=>render(selected);render(0);
+</script></main></body></html>

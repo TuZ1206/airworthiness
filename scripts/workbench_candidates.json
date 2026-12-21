@@ -1,0 +1,495 @@
+{
+  "KM-CH02-N001@CH02-S006": {
+    "source_locator": "paragraph-1329b962a31d32fc",
+    "quote": "设计机构许可证申请、受理、审查",
+    "note": "仅说明设计许可环节，不能代表完整适航流程。"
+  },
+  "KM-CH02-N002@CH02-S006": {
+    "source_locator": "paragraph-1329b962a31d32fc",
+    "quote": "设计机构许可证申请、受理、审查"
+  },
+  "KM-CH02-N002@CH02-S007": {
+    "source_locator": "paragraph-d79d8f8925f3b6d5",
+    "quote": "补充型号合格证和改装设计批准书的申请"
+  },
+  "KM-CH02-N003@CH02-S002": {
+    "source_locator": "paragraph-f3593ae3bdcc79a8",
+    "quote": "生产机构许可证：由局方颁发给生产机构的批准文件"
+  },
+  "KM-CH02-N003@CH02-S003": {
+    "source_locator": "paragraph-d1f3841572923270",
+    "quote": "或零部件符合经批准的设计并处于安全可用状态",
+    "note": "核对放行的产品种类及申请条件。"
+  },
+  "KM-CH02-N004@CH02-S022": {
+    "source_locator": "paragraph-b199273742595881",
+    "quote": "计划维修任务是保证航空器固有设计水平和持续适航性的基\n础"
+  },
+  "KM-CH02-N004@CH02-S023": {
+    "source_locator": "paragraph-5b58125d84fe37ab",
+    "quote": "持续适航文件应当获得局方的批准或认可"
+  },
+  "KM-CH02-N005@CH02-S054": {
+    "source_locator": "paragraph-9d25a11b63fa411d",
+    "quote": "委任代表的委派、授权、权限、责任和监督管理要求"
+  },
+  "KM-CH02-N005@CH02-S055": {
+    "source_locator": "paragraph-66b8741c2f761960",
+    "quote": "本管理程序规定了委任单位代表的委派和其他管理要求"
+  },
+  "KM-CH02-N006@CH02-S008": {
+    "source_locator": "paragraph-324361e4add0c6f9",
+    "quote": "正常类动力提升无人驾驶航空器系统提供了一种局\n方可接受的适航标准"
+  },
+  "KM-CH02-N006@CH02-S009": {
+    "source_locator": "paragraph-65cf8b56541c62ea",
+    "quote": "正常类多旋翼无人驾驶航空器系统（不载人）审定要求",
+    "note": "核对附件适用条件和不载人限制。"
+  },
+  "KM-CH02-R001@CH02-S006": {
+    "source_locator": "paragraph-1329b962a31d32fc",
+    "quote": "设计机构许可证申请、受理、审查",
+    "note": "只能定位到设计许可活动。另核流程起点。"
+  },
+  "KM-CH02-R002@CH02-S003": {
+    "source_locator": "paragraph-d1f3841572923270",
+    "quote": "或零部件符合经批准的设计并处于安全可用状态",
+    "note": "这段涉及设计符合性，不能单独证明型号审定的输出关系。"
+  },
+  "KM-CH02-R003@CH02-S022": {
+    "source_locator": "paragraph-870b207bdce292a0",
+    "quote": "以为航空运营人规范计划维修任务提供基本依据",
+    "note": "仅涉及制造厂家与运营人的维修任务接口。"
+  },
+  "KM-CH02-R004@CH02-S054": {
+    "source_locator": "paragraph-9d25a11b63fa411d",
+    "quote": "委任代表的委派、授权、权限、责任和监督管理要求"
+  },
+  "KM-CH02-R005@CH02-S008": {
+    "source_locator": "paragraph-6c3ba3f91dcbe56d",
+    "quote": "申请人可以使用附件1中的适航标准作为适用的正常类动力\n提升无人驾驶航空器系统（不载人）的型号合格审定基础"
+  },
+  "KM-CH03-N001@CH03-S001": {
+    "source_locator": "paragraph-d7ea786d02b311eb",
+    "quote": "材料的强度性能必须以足够的材料试验为依据"
+  },
+  "KM-CH03-N002@CH03-S001": {
+    "source_locator": "paragraph-5c16efdd59044558",
+    "quote": "其损坏可能对安全性有不利影响的零件所用材料的适用性"
+  },
+  "KM-CH03-N002@CH03-S002": {
+    "source_locator": "paragraph-0365741089afae2f",
+    "quote": "本条款对材料的强度性能和材料的设计值做出了规定"
+  },
+  "KM-CH03-N003@CH03-S002": {
+    "source_locator": "paragraph-f4e26c7559c48222",
+    "quote": "在确定和使用材料设计值时应考虑温度和湿\n度的影响"
+  },
+  "KM-CH03-N003@CH03-S005": {
+    "source_locator": "paragraph-0c6fca8d020d0730",
+    "quote": "如果切取的试样能代表生产的零部件构型，也可从\n生产的零部件上切取试样"
+  },
+  "KM-CH03-N004@CH03-S001": {
+    "source_locator": "paragraph-d7ea786d02b311eb",
+    "quote": "材料的设计值必须使因材料偏差而引起结构破坏的概率\n降至最小"
+  },
+  "KM-CH03-N004@CH03-S002": {
+    "source_locator": "paragraph-0365741089afae2f",
+    "quote": "以使材料变异性导致结构破坏的可能性降到最小"
+  },
+  "KM-CH03-N005@CH03-S005": {
+    "source_locator": "paragraph-3e04d014f5f84bf0",
+    "quote": "ＰＡＨ或ＰＡＡ应具有原材料入厂复验计划"
+  },
+  "KM-CH03-R001@CH03-S001": {
+    "source_locator": "paragraph-d7ea786d02b311eb",
+    "quote": "材料的强度性能必须以足够的材料试验为依据"
+  },
+  "KM-CH03-R002@CH03-S002": {
+    "source_locator": "paragraph-f4e26c7559c48222",
+    "quote": "在确定和使用材料设计值时应考虑温度和湿\n度的影响"
+  },
+  "KM-CH03-R003@CH03-S001": {
+    "source_locator": "paragraph-fcb5c36ab685b6e4",
+    "quote": "必须考虑环境条件，如温度和湿度，对所用材料的设计值",
+    "note": "该片段涉及环境条件，验证路径还需查看相邻各款。"
+  },
+  "KM-CH03-R004@CH03-S005": {
+    "source_locator": "paragraph-3e04d014f5f84bf0",
+    "quote": "ＰＡＨ或ＰＡＡ应具有原材料入厂复验计划"
+  },
+  "KM-CH04-N001@CH04-S001": {
+    "source_locator": "paragraph-9bf6fc2697f99477",
+    "quote": "飞机的每种新制造方法必须通过试验大纲予以证实"
+  },
+  "KM-CH04-N002@CH04-S001": {
+    "source_locator": "paragraph-d6cb603779c964c2",
+    "quote": "采用的制造方法必须能生产出一个始终完好的结构"
+  },
+  "KM-CH04-N002@CH04-S002": {
+    "source_locator": "paragraph-fea410c7a490cc16",
+    "quote": "对制造方法的稳定性和适用性提出了要求"
+  },
+  "KM-CH04-N003@CH04-S003": {
+    "source_locator": "paragraph-cf3750047f320ec3",
+    "quote": "应规定环境参数（温度、湿度、化学污染物）并按要求控\n制"
+  },
+  "KM-CH04-N003@CH04-S006": {
+    "source_locator": "paragraph-bb410540a5ceb32d",
+    "quote": "设计资料控制、制造过程控制",
+    "note": "仅列举过程控制活动，不能替代成型参数要求。"
+  },
+  "KM-CH04-N004@CH04-S002": {
+    "source_locator": "paragraph-2da7cbb1cabaf1eb",
+    "quote": "试验验证\n不等同于工艺鉴定"
+  },
+  "KM-CH04-N004@CH04-S005": {
+    "note": "仅找到工艺规范审查的一般规定，缺少变更后再鉴定条件。补查专门条文。"
+  },
+  "KM-CH04-N005@CH04-S003": {
+    "source_locator": "paragraph-7ac6a8483ae69003",
+    "quote": "应具有检验该缺陷的无损检测设备和程序"
+  },
+  "KM-CH04-N006@CH04-S004": {
+    "source_locator": "paragraph-52f5e3c90215b1e3",
+    "quote": "应当向局方提交制造符合性声明"
+  },
+  "KM-CH04-N006@CH04-S005": {
+    "source_locator": "paragraph-f9aafb7ded226cbf",
+    "quote": "制造符合性检查记录，用以表明制造符合性检查的结果"
+  },
+  "KM-CH04-R001@CH04-S001": {
+    "source_locator": "paragraph-a4147ac62532aba5",
+    "quote": "该工艺必须按照批准的工艺规范执行"
+  },
+  "KM-CH04-R002@CH04-S003": {
+    "source_locator": "paragraph-cf3750047f320ec3",
+    "quote": "应规定环境参数（温度、湿度、化学污染物）并按要求控\n制"
+  },
+  "KM-CH04-R003@CH04-S005": {
+    "note": "现有来源描述工艺规范的审查，尚未定位成型环境与再鉴定间的验证关系。"
+  },
+  "KM-CH04-R004@CH04-S003": {
+    "source_locator": "paragraph-7ac6a8483ae69003",
+    "quote": "对于由制造和装配引起\n的特定缺陷，应具有检验该缺陷的无损检测设备和程序",
+    "note": "此处指向缺陷检验，另核是否能约束再鉴定。"
+  },
+  "KM-CH04-R005@CH04-S004": {
+    "source_locator": "paragraph-52f5e3c90215b1e3",
+    "quote": "应当向局方提交制造符合性声明"
+  },
+  "KM-CH05-N001@CH05-S003": {
+    "source_locator": "paragraph-52135ab74f172bd3",
+    "quote": "型号设计更改分为\"小改\"和\"大改\""
+  },
+  "KM-CH05-N002@CH05-S001": {
+    "source_locator": "paragraph-9bf6fc2697f99477",
+    "quote": "飞机的每种新制造方法必须通过试验大纲予以证实"
+  },
+  "KM-CH05-N002@CH05-S002": {
+    "source_locator": "paragraph-2da7cbb1cabaf1eb",
+    "quote": "试验验证要表明的是制造方法本身的适航符合性"
+  },
+  "KM-CH05-N003@CH05-S003": {
+    "source_locator": "paragraph-52135ab74f172bd3",
+    "quote": "型号设计更改分为\"小改\"和\"大改\""
+  },
+  "KM-CH05-N003@CH05-S004": {
+    "source_locator": "paragraph-fd8e99157a569a6a",
+    "quote": "较早修订版不可早于原审定基础中列出的相应规章",
+    "note": "请连同后续文字核对较早修订版可适用的限制。"
+  },
+  "KM-CH05-N004@CH05-S001": {
+    "source_locator": "paragraph-9bf6fc2697f99477",
+    "quote": "飞机的每种新制造方法必须通过试验大纲予以证实",
+    "note": "需核实当前更改是否属于新制造方法。"
+  },
+  "KM-CH05-N004@CH05-S011": {
+    "source_locator": "paragraph-1642cd1b8be4d030",
+    "quote": "制造工艺一旦建立就不能更改，除非已完成相似性研究\n和必要的差异试验"
+  },
+  "KM-CH05-N005@CH05-S006": {
+    "source_locator": "paragraph-83895e37f2227e6d",
+    "quote": "审定计划是合格审定过程中的主要文件"
+  },
+  "KM-CH05-N005@CH05-S007": {
+    "source_locator": "paragraph-4bc668f5ef5db0aa",
+    "quote": "申请人应提交建议的审定计划（CP）"
+  },
+  "KM-CH05-N006@CH05-S003": {
+    "source_locator": "paragraph-6bc9f59f70c5a220",
+    "quote": "这些持续适航文件的修订应当可被",
+    "note": "上下文跨段，需回读文件修订和获得渠道。"
+  },
+  "KM-CH05-N006@CH05-S012": {
+    "source_locator": "paragraph-175662c02f02f357",
+    "quote": "全面描述了批准时的设计更改的具体构型",
+    "note": "此处为批准构型记录，持续适航接口另核。"
+  },
+  "KM-CH05-R001@CH05-S001": {
+    "source_locator": "paragraph-9bf6fc2697f99477",
+    "quote": "飞机的每种新制造方法必须通过试验大纲予以证实"
+  },
+  "KM-CH05-R002@CH05-S003": {
+    "source_locator": "paragraph-52135ab74f172bd3",
+    "quote": "型号设计更改分为\"小改\"和\"大改\""
+  },
+  "KM-CH05-R003@CH05-S011": {
+    "source_locator": "paragraph-1642cd1b8be4d030",
+    "quote": "制造工艺一旦建立就不能更改，除非已完成相似性研究\n和必要的差异试验"
+  },
+  "KM-CH05-R004@CH05-S006": {
+    "source_locator": "paragraph-83895e37f2227e6d",
+    "quote": "审定计划是合格审定过程中的主要文件"
+  },
+  "KM-CH05-R005@CH05-S012": {
+    "note": "已定位批准时的构型记录，未找到把审定计划与证后持续适航衔接起来的直接依据。"
+  },
+  "KM-CH06-N001@CH06-S002": {
+    "source_locator": "paragraph-7f326e170d14b3b4",
+    "quote": "供应商控制程序，用于实现以下功能"
+  },
+  "KM-CH06-N002@CH06-S002": {
+    "source_locator": "paragraph-372c8fd7e0c183f0",
+    "quote": "系统的手册供局方评审",
+    "note": "核对质量手册的内容与提交要求。"
+  },
+  "KM-CH06-N002@CH06-S003": {
+    "source_locator": "paragraph-36ac55e6f6d30ae4",
+    "quote": "该机构已建立符合CCAR-21要求的生产质量系统"
+  },
+  "KM-CH06-N003@CH06-S004": {
+    "source_locator": "paragraph-3e408f72974c7862",
+    "quote": "生产批准持有人 的质量 系统必须确保所有 由其供应商提供 的\n产 品,符合合 同/采购订 单 的要求"
+  },
+  "KM-CH06-N003@CH06-S017": {
+    "source_locator": "paragraph-75d51c5f35bbe2c5",
+    "quote": "对于最终用户从尚未获得直接发货授权的供应商处采购\n航材的情况",
+    "note": "核对主机厂和最终用户的责任划分。"
+  },
+  "KM-CH06-N004@CH06-S005": {
+    "source_locator": "paragraph-637147b3c6a54ff4",
+    "quote": "设计供应商，经局方同意，可申请第一类或第二类DOA",
+    "note": "请查看前段对申请主体的限定。"
+  },
+  "KM-CH06-N004@CH06-S016": {
+    "source_locator": "paragraph-5111bc0086932b55",
+    "quote": "设计供应商的控制程序",
+    "note": "原文附近的异常字符需对照 PDF。"
+  },
+  "KM-CH06-N005@CH06-S006": {
+    "source_locator": "paragraph-8e450ed6da65b355",
+    "quote": "委任单位代表：指民航行政机关委派的民航行政机关以外、在授权范围内从事适航管理中有关审定、检验工作的单位"
+  },
+  "KM-CH06-N005@CH06-S007": {
+    "source_locator": "paragraph-9d25a11b63fa411d",
+    "quote": "委任代表的委派、授权、权限、责任和监督管理要求"
+  },
+  "KM-CH06-N006@CH06-S003": {
+    "source_locator": "paragraph-6d5f7a181f902b1f",
+    "quote": "纠正措施：为消除已发现的不符合项的根本原因"
+  },
+  "KM-CH06-N006@CH06-S011": {
+    "source_locator": "paragraph-fb0dc817e4cfccfb",
+    "quote": "存在的制造不符合项或偏离",
+    "note": "仅说明记录字段，不能证明纠正已闭环。"
+  },
+  "KM-CH06-N007@CH06-S009": {
+    "source_locator": "paragraph-2997cc12ffc60061",
+    "quote": "复合材料制造的质量\n体系应包括确保入厂材料质量的程序"
+  },
+  "KM-CH06-R001@CH06-S002": {
+    "source_locator": "paragraph-7f326e170d14b3b4",
+    "quote": "供应商控制程序，用于实现以下功能"
+  },
+  "KM-CH06-R002@CH06-S004": {
+    "source_locator": "paragraph-3e408f72974c7862",
+    "quote": "生产批准持有人 的质量 系统必须确保所有 由其供应商提供 的\n产 品,符合合 同/采购订 单 的要求"
+  },
+  "KM-CH06-R003@CH06-S005": {
+    "source_locator": "paragraph-737f937a7f4c0bc5",
+    "quote": "CCAR-21部所要求的设计保证要素和安全管理要素的体系",
+    "note": "段首承接设计保证系统定义，请回读完整内容。"
+  },
+  "KM-CH06-R004@CH06-S006": {
+    "source_locator": "paragraph-36be8b4d56af9172",
+    "quote": "委任代表：指民航行政机关委派的民航行政机关以外、在授权范围内从事适航管理中有关审定、检验工作的个人"
+  },
+  "KM-CH06-R005@CH06-S003": {
+    "source_locator": "paragraph-6d5f7a181f902b1f",
+    "quote": "纠正措施：为消除已发现的不符合项的根本原因",
+    "note": "仅是定义，核查输出文件和监督环节。"
+  },
+  "KM-CH06-R006@CH06-S009": {
+    "source_locator": "paragraph-2997cc12ffc60061",
+    "quote": "复合材料制造的质量\n体系应包括确保入厂材料质量的程序"
+  },
+  "KM-CH07-N001@CH07-S001": {
+    "source_locator": "paragraph-69eb4498bd0e948c",
+    "quote": "只有在经验表明某种结构分析方法对某种结构是可靠的",
+    "note": "提示核查分析方法与试验的界限，未直接规定全部层级。"
+  },
+  "KM-CH07-N002@CH07-S001": {
+    "source_locator": "paragraph-bd3c9b764987a659",
+    "quote": "当限制载荷试验可能不足以表明符合性时"
+  },
+  "KM-CH07-N002@CH07-S002": {
+    "source_locator": "paragraph-dd0194d095118851",
+    "quote": "额外的限制载荷试验可基于结构细节和子部件试验的结果"
+  },
+  "KM-CH07-N003@CH07-S002": {
+    "source_locator": "paragraph-dd0194d095118851",
+    "quote": "额外的限制载荷试验可基于结构细节和子部件试验的结果"
+  },
+  "KM-CH07-N004@CH07-S001": {
+    "source_locator": "paragraph-69eb4498bd0e948c",
+    "quote": "只有在经验表明某种结构分析方法对某种结构是可靠的",
+    "note": "只涉及分析方法可靠性，需补低层级数据向上外推的依据。"
+  },
+  "KM-CH07-N004@CH07-S005": {
+    "note": "文件说明验证资料的种类，未定位不同结构层级之间的数据传递条件。"
+  },
+  "KM-CH07-N005@CH07-S006": {
+    "source_locator": "paragraph-0c6fca8d020d0730",
+    "quote": "如果切取的试样能代表生产的零部件构型，也可从\n生产的零部件上切取试样"
+  },
+  "KM-CH07-N005@CH07-S002": {
+    "source_locator": "paragraph-dca3b008a70a1df9",
+    "quote": "试验方案评估应该从试验材料的选择、试验件构型和工艺参数三方面进\n行"
+  },
+  "KM-CH07-N006@CH07-S001": {
+    "source_locator": "paragraph-97a343ce4d369c0f",
+    "quote": "损伤容限评定 评定必须包括确定因疲劳、腐蚀或意外"
+  },
+  "KM-CH07-N006@CH07-S005": {
+    "source_locator": "paragraph-69bddc03b738da0a",
+    "quote": "申请人应将试验件图纸重新报审查代表审查",
+    "note": "需要查看触发重新报审的条件。"
+  },
+  "KM-CH07-R001@CH07-S001": {
+    "source_locator": "paragraph-bd3c9b764987a659",
+    "quote": "当限制载荷试验可能不足以表明符合性时"
+  },
+  "KM-CH07-R002@CH07-S002": {
+    "source_locator": "paragraph-dd0194d095118851",
+    "quote": "额外的限制载荷试验可基于结构细节和子部件试验的结果"
+  },
+  "KM-CH07-R003@CH07-S005": {
+    "note": "仅有一般性试验资料说明，没有验证层级与证据传递的逐字依据。"
+  },
+  "KM-CH07-R004@CH07-S006": {
+    "source_locator": "paragraph-0c6fca8d020d0730",
+    "quote": "如果切取的试样能代表生产的零部件构型，也可从\n生产的零部件上切取试样"
+  },
+  "KM-CH07-R005@CH07-S001": {
+    "source_locator": "paragraph-2b8eadf772fa68fb",
+    "quote": "和服役经验(如果有服役经验)支持的重复载荷和静力分析",
+    "note": "核对损伤容限评定中不同类别的分析依据。"
+  },
+  "KM-CH08-N001@CH08-S001": {
+    "source_locator": "paragraph-97a343ce4d369c0f",
+    "quote": "损伤容限评定 评定必须包括确定因疲劳、腐蚀或意外"
+  },
+  "KM-CH08-N002@CH08-S001": {
+    "source_locator": "paragraph-97a343ce4d369c0f",
+    "quote": "损伤容限评定 评定必须包括确定因疲劳、腐蚀或意外"
+  },
+  "KM-CH08-N002@CH08-S004": {
+    "source_locator": "paragraph-2717c8421ee4f1c8",
+    "quote": "损伤容限检查(DTI)是指根据损伤容限评定结果制定的检查"
+  },
+  "KM-CH08-N003@CH08-S006": {
+    "source_locator": "paragraph-41321accba511feb",
+    "quote": "需确定实际可检测的最小损伤尺寸和建议的检查方法"
+  },
+  "KM-CH08-N004@CH08-S001": {
+    "source_locator": "paragraph-0d1e3677bfb80f91",
+    "quote": "如果设计的结构有可能产生广布疲劳损伤"
+  },
+  "KM-CH08-N004@CH08-S004": {
+    "source_locator": "paragraph-27e8ed5b555831fe",
+    "quote": "开展维修活动以检测或排除可能导致灾难性破坏的疲劳裂纹"
+  },
+  "KM-CH08-N005@CH08-S001": {
+    "source_locator": "paragraph-89a31966ca753648",
+    "quote": "损伤容限(离散源)评定",
+    "note": "请结合列举情形核对离散源损伤范围。"
+  },
+  "KM-CH08-N005@CH08-S006": {
+    "source_locator": "paragraph-2ea70b73980a1fea",
+    "quote": "确保现有修理不会\n因意外、疲劳或环境损伤而恶化",
+    "note": "核对该段对已有修理的限定，勿外推到所有冲击情形。"
+  },
+  "KM-CH08-N006@CH08-S003": {
+    "source_locator": "paragraph-842fd4abbe50da21",
+    "quote": "修理方案批准应当包含所有必要的要求和限制"
+  },
+  "KM-CH08-N007@CH08-S005": {
+    "source_locator": "paragraph-5b65b73dfa271969",
+    "quote": "结构检查或者机体翻修"
+  },
+  "KM-CH08-N007@CH08-S008": {
+    "note": "当前采集未定位到结构检查大纲正文，需复核附件是否完整。"
+  },
+  "KM-CH08-R001@CH08-S001": {
+    "source_locator": "paragraph-97a343ce4d369c0f",
+    "quote": "损伤容限评定 评定必须包括确定因疲劳、腐蚀或意外"
+  },
+  "KM-CH08-R002@CH08-S006": {
+    "source_locator": "paragraph-41321accba511feb",
+    "quote": "需确定实际可检测的最小损伤尺寸和建议的检查方法"
+  },
+  "KM-CH08-R003@CH08-S001": {
+    "source_locator": "paragraph-d15c321102ba6ac4",
+    "quote": "损伤引起的预期的损伤部位和型式",
+    "note": "需对照整款核查威胁、损伤部位与扩展评定的关系。"
+  },
+  "KM-CH08-R004@CH08-S006": {
+    "source_locator": "paragraph-2ea70b73980a1fea",
+    "quote": "确保现有修理不会\n因意外、疲劳或环境损伤而恶化",
+    "note": "仅涉及现有修理的环境与疲劳损伤。"
+  },
+  "KM-CH08-R005@CH08-S003": {
+    "source_locator": "paragraph-842fd4abbe50da21",
+    "quote": "修理方案批准应当包含所有必要的要求和限制",
+    "note": "只涉及修理限制，须另核损伤评定输入。"
+  },
+  "KM-CH09-N001@CH09-S001": {
+    "source_locator": "paragraph-d7ea786d02b311eb",
+    "quote": "材料的强度性能必须以足够的材料试验为依据"
+  },
+  "KM-CH09-N002@CH09-S001": {
+    "source_locator": "paragraph-d7ea786d02b311eb",
+    "quote": "材料的强度性能必须以足够的材料试验为依据"
+  },
+  "KM-CH09-N002@CH09-S002": {
+    "source_locator": "paragraph-f4e26c7559c48222",
+    "quote": "任何情况下,都应对试验结果进行统计分析"
+  },
+  "KM-CH09-N003@CH09-S004": {
+    "source_locator": "paragraph-e7ec76804e891e75",
+    "quote": "被试对象即试验产品的说明",
+    "note": "请回看构型、装置及取样要求，不能只凭此项判断代表性。"
+  },
+  "KM-CH09-N003@CH09-S005": {
+    "source_locator": "paragraph-0c6fca8d020d0730",
+    "quote": "如果切取的试样能代表生产的零部件构型，也可从\n生产的零部件上切取试样"
+  },
+  "KM-CH09-N005@CH09-S001": {
+    "source_locator": "paragraph-d7ea786d02b311eb",
+    "quote": "材料的设计值必须使因材料偏差而引起结构破坏的概率\n降至最小",
+    "note": "未直接命名 A/B 基准。核查概率、置信度和术语对应。"
+  },
+  "KM-CH09-R001@CH09-S001": {
+    "source_locator": "paragraph-d7ea786d02b311eb",
+    "quote": "材料的强度性能必须以足够的材料试验为依据"
+  },
+  "KM-CH09-R002@CH09-S004": {
+    "source_locator": "paragraph-b14c068e2a59e842",
+    "quote": "试验目的（包含拟验证的适航条款）"
+  },
+  "KM-CH09-R004@CH09-S001": {
+    "source_locator": "paragraph-d7ea786d02b311eb",
+    "quote": "在试验统计的基础上制定设计值"
+  }
+}

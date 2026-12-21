@@ -169,12 +169,13 @@ def _digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def _render_indexed(text, extracted=False):
+def _render_indexed(text, extracted=False, *, page_context=False):
     html = extracted_html(text) if extracted else _markdown_html(text)
     tags = ["p", "br", "hr", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "strong", "em", "blockquote", "a", "code", "pre", "table", "thead", "tbody", "tr", "th", "td", "sup", "sub"]
     html = bleach.clean(html, tags=tags, attributes={"a": ["href", "title"], "p": ["class"], "th": ["colspan", "rowspan"], "td": ["colspan", "rowspan"]}, protocols=["http", "https"], strip=True)
     soup = BeautifulSoup(html, "html.parser")
     toc, locations, counts = [], [], Counter()
+    pdf_page, attachment = 0, 0
     in_directory, directory_numbers, clause = False, set(), ""
     for node in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "td"]):
         if node.find_parent(["pre", "code", "blockquote"]) or node.find(["p", "li"]):
@@ -199,6 +200,10 @@ def _render_indexed(text, extracted=False):
                     in_directory, clause = False, ""
                     break
         page = PAGE.fullmatch(title) if is_heading else None
+        if page:
+            pdf_page = int(page[1])
+        if is_heading and title.startswith(("附录（", "官方独立附录（")):
+            pdf_page, attachment = 0, 1
         kind, base = "paragraph", "paragraph-" + _digest(literal)
         if legal:
             kind, base = legal[:2]
@@ -237,7 +242,10 @@ def _render_indexed(text, extracted=False):
         runs = [literal] if literal in text else [str(run) for run in node.strings if str(run) in text]
         for run in runs:
             if run.strip():
-                locations.append(dict(id=anchor, text=run, kind=kind, clause=clause))
+                position = dict(id=anchor, text=run, kind=kind, clause=clause)
+                if page_context:
+                    position.update(page=pdf_page, attachment=attachment)
+                locations.append(position)
     for link in soup.find_all("a", href=True):
         if link["href"].startswith(("http://", "https://")):
             link["target"] = "_blank"
@@ -245,7 +253,7 @@ def _render_indexed(text, extracted=False):
     return str(soup), toc, locations
 
 
-def document_locations(text, extracted=False):
+def document_locations(text, extracted=False, *, page_context=False):
     """Return verbatim text runs and IDs allocated by the same reader pipeline.
 
     Directory entries, code, block quotes and inferred numeric subsections are
@@ -255,7 +263,7 @@ def document_locations(text, extracted=False):
     recognizing that boundary does not require accepting its number or title.
     This is a location index, not a statement of legal or semantic authority.
     """
-    return _render_indexed(text, extracted)[2]
+    return _render_indexed(text, extracted, page_context=page_context)[2]
 
 
 def render_document(text, extracted=False):

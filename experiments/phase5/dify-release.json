@@ -1,0 +1,32 @@
+{
+  "version": "1.21.0",
+  "commit": "2f409bc90a333987e460be51f9a14b4953d8cb43",
+  "files": {
+    "docker-compose.yaml": "9f8da36982245074711c5ca050fd76a36447774b",
+    "envs/core-services/api-worker.defaults": "1de7c6e7e98e659712a18b277e83cbbe02bf1a2e",
+    "envs/core-services/api.defaults": "fac82c8b759cd83731e75e2c2e15cd9b3213d010",
+    "envs/core-services/dify-agent.defaults": "2ea5e16c06ad90eeb745252e8aa3c67b0031d724",
+    "envs/core-services/plugin-daemon.defaults": "c90f5fa1ebf4dbc090a46e1a6b2a36781463a23c",
+    "envs/core-services/sandbox.defaults": "db0a1074cd1b5a4e95f1dbc53b80468a0e1f3ec2",
+    "envs/core-services/urls.defaults": "8bcaa1eae879d7532d03e3faf97eeb901ac8f11a",
+    "envs/core-services/web.defaults": "69452d63a2002e2799b42b16403b81255100fc90",
+    "envs/core-services/worker-beat.defaults": "0cdd1720ae2c07bc75e670741b197439e504596d",
+    "envs/core-services/worker.defaults": "4fa85693b41b374923033e53a9082affdd375932",
+    "envs/databases/db-postgres.defaults": "6b56ab34c8380607db4a809ba9f59a4804cbd86d",
+    "envs/databases/redis.defaults": "7cfcd0ff86835f50a7fa579abd40fa3ec508a760",
+    "envs/infrastructure/nginx.defaults": "d0a683e626652fa04bfd0d87eed37ec5ce6f1fa8",
+    "envs/infrastructure/ssrf-proxy.defaults": "ad9a0f89924bf42d7fd658df762edc9654d32511",
+    "envs/vectorstores/weaviate.defaults": "1304950ce687e4fae19ad203a5f43b5085c155f6",
+    "nginx/conf.d/default.conf.template": "5a8427f0bfd64ac697969b73b570bf83af67e0be",
+    "nginx/docker-entrypoint.sh": "763254e37ba774d421737b7817875337fb76df28",
+    "nginx/https.conf.template": "296908d8be9065d126c3db527ef22070c2ba25e7",
+    "nginx/nginx.conf.template": "5e26eccfe7795bb2f2080405d6237a7a12ad1d2e",
+    "nginx/proxy.conf.template": "e489dcbc3ef569572d947d12cc519fad6969a76b",
+    "ssrf_proxy/docker-agent-entrypoint.sh": "0ea6adbfec9b64d03760180a9b409ffa2980e285",
+    "ssrf_proxy/docker-entrypoint.sh": "36c3a60a9f84c5c8214e92f3d2d41de8b89a4b9d",
+    "ssrf_proxy/squid-agent.conf.template": "ef78ef07aab65ae0d7631e13e583d206c957c4ca",
+    "ssrf_proxy/squid-common.conf.template": "d3620dd0b8b17064aa6daebd7a4f1a9008f37c0e",
+    "ssrf_proxy/squid.conf.template": "28eede260984e53820f3e473194ed3191a190dbc",
+    "volumes/sandbox/conf/config.yaml": "31b5a594b9f4a42080ba705a5de306f0f90b73a5"
+  }
+}

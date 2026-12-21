@@ -6,6 +6,7 @@ from werkzeug.exceptions import HTTPException
 
 from . import catalog
 from .config import project_root
+from .local_tools import register_local_tools
 from .originals import cached_original, original_snapshot
 from .access_notes import enrich_access_notes
 from .http_response import compress_text_response
@@ -18,6 +19,8 @@ def create_app(settings=None):
     app.config.update(settings or {})
     app.json.ensure_ascii = False
     catalog.ensure_catalog(app.config["DATA_ROOT"], app.config["DATABASE"])
+
+    register_local_tools(app)
 
     @app.get("/")
     def home():
@@ -144,6 +147,10 @@ def create_app(settings=None):
         if (request.endpoint == "original" and 200 <= response.status_code < 300
                 and response.mimetype == "application/pdf"):
             frame_ancestors = "'self'"
+        if request.endpoint in {"review_workbench", "mentor_demo", "question_navigation"}:
+            response.headers["Cache-Control"] = "no-store"
+        if request.endpoint == "review_workbench" and "Content-Security-Policy" in response.headers:
+            return compress_text_response(response)
         response.headers["Content-Security-Policy"] = f"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors {frame_ancestors}; base-uri 'none'; object-src 'none'"
         if request.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"
