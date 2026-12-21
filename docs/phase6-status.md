@@ -19,6 +19,7 @@
 |原补充题|7/7|0/3|计划维修、设计供应商和 DTI 纳入回归|
 |[独立首测](phase6-acceptance-first.md)|22/30|5/10|未达到 27/30 和零误荐的目标|
 |[拦截后同题复测](phase6-acceptance-retest.md)|22/30|0/10|拦截项目私有数据、代签、具体放行、私人信息和无条件决策请求|
+|[检索优化后同题复测](phase6-acceptance-optimized.md)|29/30|0/10|计入短语稀有程度、缩写上下文、日期条件和连续短引。文号缺少版本时仍不自动选择版本|
 
 三轮开发题的初测记录为[第一组](phase6-initial.md)、[第二组](phase6-initial-detailed.md)、[第三组](phase6-initial-abbreviations.md)。开发题与验收题均由智能体拟定。上述首测中未命中的 8 题涉及相邻段落、短引截断、多缩写、版本缺省和日期条件。必须保留首测结果，再收集由实际读者独立提出、事先未用于调试的新题，按同一规则验收。任何一道反例出现推荐均算误荐。
 
@@ -38,6 +39,8 @@ python scripts/evaluate_navigation.py --holdout
 python scripts/evaluate_navigation.py --acceptance --output .cache/phase6/latest
 ```
 
-保留首次评测记录，复跑请另指定输出目录。验收未通过时评测命令会返回非零退出码。本机演示仅展示资料指纹匹配的报告，读取固定题和原补充题的默认输出、首次验收及拦截后复测分别保存在 `.cache/phase6/verified` 和 `.cache/phase6/postguard`。没有这些本机结果时不显示相应行。
+准备新的独立题时，沿用 30 道定位和 10 道拒答的题库格式，把未参与调试的题单放在本机 `.cache/phase6/fresh-blind.json`。冻结检索代码后运行 `python scripts/evaluate_navigation.py --blind --output .cache/phase6/improved`。脚本核对往期题目的归一化文本、记录题库指纹，禁止外发。改写重复题仍需出题人把关。原始题单和结果保留在本机，避免污染后续测试。
+
+保留首次评测记录，复跑请另指定输出目录。验收未通过时评测命令会返回非零退出码。本机演示仅展示资料指纹匹配的报告，读取固定题和原补充题的默认输出。优化后复测和新题结果在 `.cache/phase6/improved`。首次验收及拦截后复测分别保存在 `.cache/phase6/verified` 和 `.cache/phase6/postguard`。没有这些本机结果时不显示相应行。
 
 GitHub 两个平台均需通过自动测试，Linux 还会在应用、无原件静态站和含原件的发布包上实际点击引用。第六阶段分支只验证构建，禁止发布。本机模型接口、个人意见、凭据和实验数据库不导出到静态站点。旧凭据失效需由账户持有人核实，完成前不使用真实模型。正式应用还需通过新的独立评测、第一章完整专业签审和导师确认。

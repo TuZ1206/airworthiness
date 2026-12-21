@@ -1,5 +1,5 @@
 """Find overlapping Chinese phrases in real paragraphs. The SQLite index is disposable."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 import re
 import sqlite3
 
@@ -117,6 +117,8 @@ def focused(passages, query, article=""):
     direct = bool(article and any(p[0] == clause_id for p in passages))
     literal = re.compile("第" + re.escape(article) + "条") if article else None
     best = None
+    dates = re.findall(r"\d{4}年\d{1,2}月\d{1,2}日", query)
+    options, frequencies = [], Counter()
     for i, (anchor, clause, page, att, raw, text) in enumerate(passages):
         if not anchor.startswith(("paragraph-", "clause-")) or re.search(r"\.{6}|…{3}|[\ufffd\ue000-\uf8ff]", text):
             continue
@@ -146,7 +148,19 @@ def focused(passages, query, article=""):
             hits.append(literal.search(text)[0])
         if after_heading:
             value += 5
+        for date in dates:
+            if date in text:
+                value += 20
+                hits.append(date)
+        label = "正文提及该条号" if marker and not direct else ""
+        features = {h[j:j+2] for h in hits for j in range(len(h)-1)}
+        frequencies.update(features)
+        options.append((features, (value, anchor, clause, page, att, raw, label, hits)))
+    for features, candidate in options:
+        # Repeated titles and stock phrases provide less discrimination than
+        # a combination of rare words in a single passage of the same file.
+        rare = sum(1 / frequencies[w] for w in sorted(features))
+        value = candidate[0] + min(24, 4 * rare)
         if best is None or value > best[0]:
-            label = "正文提及该条号" if marker and not direct else ""
-            best = (value, anchor, clause, page, att, raw, label, hits)
+            best = (value, *candidate[1:])
     return best

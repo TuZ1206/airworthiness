@@ -106,4 +106,6 @@ def register_local_tools(app):
                                holdout=measurement("holdout.json"),
                                first=measurement("acceptance.json", "phase6/verified"),
                                retest=measurement("acceptance.json", "phase6/postguard"),
+                               blind=measurement("blind.json", "phase6/improved"),
+                               optimized=measurement("acceptance.json", "phase6/improved"),
                                available=nav.model.available, mock=nav.model.mock)

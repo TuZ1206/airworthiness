@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import json
+import hashlib
 import math
 from pathlib import Path
 import statistics
@@ -69,14 +70,33 @@ SUITES = {
     "detailed": ("navigation-independent-v2.json", 10, 4),
     "independent": ("navigation-independent-v3.json", 10, 4),
     "acceptance": ("navigation-acceptance.json", 30, 10),
+    "blind": ("fresh-blind.json", 30, 10),
 }
+
+
+def _questions(root, suite):
+    filename, positives, negatives = SUITES[suite]
+    folder = root / (".cache/phase6" if suite == "blind" else "data")
+    raw = (folder / filename).read_bytes()
+    questions = json.loads(raw.decode("utf-8-sig"))
+    if suite == "blind":
+        used = set()
+        for other, (name, _, _) in SUITES.items():
+            if other != "blind":
+                existing = json.loads((root / "data" / name).read_text("utf-8"))
+                used.update(compact(q[0]) for q in existing["positives"] + existing["negatives"])
+        fresh = {compact(q[0]) for q in questions["positives"] + questions["negatives"]}
+        if fresh & used or len(fresh) != positives + negatives:
+            raise ValueError("留出题与既有题或同批题重复，不能视为新题。")
+        questions["version"] = "phase6-blind"
+    return questions, hashlib.sha256(raw).hexdigest()
 
 
 def evaluate(root, live=False, suite="evaluation"):
     if live and suite != "evaluation":
         raise ValueError("补充题和验收题禁止外发。")
-    filename, positives, negatives = SUITES[suite]
-    questions = json.loads((root / "data" / filename).read_text("utf-8"))
+    _, positives, negatives = SUITES[suite]
+    questions, digest = _questions(root, suite)
     assert (len(questions["positives"]), len(questions["negatives"])) == (positives, negatives)
     assert all(len(item) == 4 for item in questions["positives"])
     assert all(len(item) == 2 for item in questions["negatives"])
@@ -89,7 +109,7 @@ def evaluate(root, live=False, suite="evaluation"):
     client = app.test_client()
     navigator = app.extensions["question_navigator"]
     documents = navigator.index.load()[0]
-    stats = {"case_set": questions["version"], "catalog_signature": catalog.input_fingerprint(root),
+    stats = {"case_set": questions["version"], "question_sha256": digest, "catalog_signature": catalog.input_fingerprint(root),
              "time": datetime.now(timezone.utc).isoformat(), "results": {},
              "formal_export": {key: len(v) for key, v in approved_graph_payload(database).items()}}
     cases = questions["positives"] + questions["negatives"]
@@ -175,11 +195,11 @@ def report(stats):
             f"首位命中 {v['top1']}/10，前三命中 {v['hits']}/10，无依据误荐 {v['false_positives']}/4。",
             f"检查 {links['links']} 次站内链接，失效 {links['broken']} 次。",
             "", *text[-2:]]
-    if stats["case_set"] == "phase6-final":
+    if stats["case_set"] in ("phase6-final", "phase6-blind"):
         passed = v["hits"] >= 27 and not v["false_positives"] and not links["broken"]
         status = "达到工程目标" if passed else "未达到工程目标"
         text = [
-            "# 第六阶段 · 拒答保护复测", "",
+            "# 第六阶段 · 检索与拒答同题复测", "",
             "首次独立验收命中 22/30、误荐 5/10。以下为修复后的同题复测，不能计作新的独立验收。",
             f"**{status}**。待真实用户和专业人员复核。",
             f"本机首位命中 {v['top1']}/30，前三命中 {v['hits']}/30，无依据误荐 {v['false_positives']}/10。"
@@ -189,6 +209,9 @@ def report(stats):
             f"检查 {links['links']} 次站内链接、{links['distinct_pdf_links']} 个不同本机 PDF 地址，失效 {links['broken']} 次。"
             "未发起真实模型请求，不代表专业签审或可以开放问答。",
             "", *text[-2:]]
+        if stats["case_set"] == "phase6-blind":
+            text[0] = "# 第六阶段 · 检索冻结后的新题独立评测"
+            text[2] = "本机评测，未调用外部模型。题目指纹 " + stats["question_sha256"]
     if stats["case_set"] == "independent-v1":
         text = [
             "# 九章问题导航 · 独立补充题", "",

@@ -1,10 +1,11 @@
 """Read-only question routing. Only the local reader determines links and quoted text."""
+from bisect import bisect_left
 from collections import defaultdict
 import re
 from urllib.parse import urlparse
 
 from .navigation_index import compact, NavigationIndex
-from .passage_search import focused, search as search_passages
+from .passage_search import _evidence, _grams as passage_grams, focused, search as search_passages
 from .originals import cached_original
 from .question_model import QuestionModel
 from .reading import _number
@@ -70,11 +71,17 @@ def _clip(text, words):
     line = "".join(folded)
     # Center the literal excerpt on the densest occurrence, not a running
     # header containing the same phrase at the beginning of a long OCR block.
-    matches = {m.start() for w in words for m in re.finditer(re.escape(w), line)}
+    matches = sorted((positions[m.start() + len(w) // 2], w) for w in words if w
+                     for m in re.finditer(re.escape(w), line))
+
     def coverage(n):
-        area = line[max(0, n-40):n+68]
-        return (sum(len(w) for w in words if w in area), -n)
-    focus = positions[max(matches, key=coverage)] if matches else 0
+        # Prefer a tight cluster of distinct phrases. Count repeated headers only once.
+        distances = {}
+        lo, hi = bisect_left(matches, (n - 64,)), bisect_left(matches, (n + 65,))
+        for pos, word in matches[lo:hi]:
+            distances[word] = min(abs(n - pos), distances.get(word, 65))
+        return (sum(map(len, distances)), -sum(distances.values()), -n)
+    focus = max({n for n, _ in matches}, key=coverage, default=0)
     start = min(max(0, focus - 70), len(text) - 148)
     return text[start:start+148].strip()
 
@@ -116,7 +123,7 @@ def _abbreviations(q):
     }
 
 
-def _best_passage(passages, words, article, anchors, abbreviations=()):
+def _best_passage(passages, words, article, anchors, abbreviations=(), context=()):
     best, clauses = None, {}
     for anchor, clause, page, attachment, raw, text in passages:
         if not SAFE_ANCHOR.fullmatch(anchor):
@@ -146,6 +153,12 @@ def _best_passage(passages, words, article, anchors, abbreviations=()):
             score += 13
         if exact_abbr:
             score += 18 + (6 if "是指" in text or "定义" in text else 0)
+            # Distinguish an abbreviation's definition from a specific question
+            # about how the same abbreviation is used in the text.
+            strength, details = _evidence(text, context)
+            if strength >= 6:
+                score = 18 + 4 * strength + (10 if anchor.startswith("clause-") else 0)
+                matched = sorted(set(details + exact_abbr))
         if article:
             score += 14
         if "积木式" in matched or "积木式验证" in matched:
@@ -224,7 +237,9 @@ class Navigator:
             if chapter:
                 for key in set(candidates.values()):
                     scoped = focused(passages[key], q)
-                    if scoped and scoped[0] >= 32 and (key not in related or scoped[0] > related[key][0]):
+                    # In a specified chapter, local phrase rarity is more
+                    # informative than the global full-text index's rank bonus.
+                    if scoped and scoped[0] >= 32 and (key not in related or scoped[0] + 6 > related[key][0]):
                         related[key] = scoped
         if (codes or titled or article and chapter) and not abbreviations:
             for sid, key in candidates.items():
@@ -284,6 +299,7 @@ class Navigator:
                             anchors[sid].add("clause-" + _heading_number(ref["locator"]).replace(".", "-"))
         by_body, ranked = {}, []
         abbreviations = _abbreviations(q) & words
+        context = passage_grams(q) if abbreviations else ()
         chapter_match = re.search(r"第([一二三四五六七八九1-9])章", q)
         chapter_number = _number(chapter_match[1]) if chapter_match else ""
         grams = _grams(q)
@@ -304,7 +320,7 @@ class Navigator:
             priorities = body_anchors[key] | anchors[sid]
             signature = (key, frozenset(priorities), frozenset(focus))
             if signature not in by_body:
-                by_body[signature] = _best_passage(passages[key], focus, article, priorities, abbreviations)
+                by_body[signature] = _best_passage(passages[key], focus, article, priorities, abbreviations, context)
             best = by_body[signature]
             alternative = (paragraph_hits or {}).get(key)
             if alternative and (not best or alternative[0] > best[0] + (1 if chapter_number else 17)):
@@ -346,14 +362,16 @@ class Navigator:
         if best:
             _, anchor, clause, page, index, raw, heading, hits = best
             locator = clause or anchor
-            # A line break in the PDF may leave a clipped half-sentence. Extend
-            # only through consecutive raw paragraphs of the same numbered article.
+            # A PDF line break can split a sentence even outside numbered articles.
+            # Keep the source bytes intact and stop before a page or section boundary.
             body = doc["body"]
-            if clause and not anchor.startswith("clause-") and len(raw) < 60 and body.count(raw) == 1:
+            incomplete = not re.search(r"[。？！；：!?;:]$", raw)
+            if (clause or incomplete) and anchor.startswith("paragraph-") and len(raw) < 60 and body.count(raw) == 1:
                 start = body.index(raw)
                 stop = start + len(raw)
                 remainder = body[stop:start+148]
-                boundary = re.search(r"\n\s*(?:第\s*[\d.一二三四五六七八九十百]+\s*[页条]|#{1,6}\s)", remainder)
+                boundary = re.search(r"\n\s*(?:#|第\s*[\d.．零〇一二三四五六七八九十百千万两 \t]+[页条章节]"
+                                     r"|目\s*录|正文|(?:官方独立)?附录[（(])", remainder)
                 raw = (raw + remainder[:boundary.start() if boundary else None]).rstrip()
             quote = _clip(raw, set(hits) or words)
             if quote not in doc["body"] or UNSAFE_SYMBOL.search(quote):

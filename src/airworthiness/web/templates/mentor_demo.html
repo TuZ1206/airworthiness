@@ -48,12 +48,12 @@
 {% if holdout %}{% set row = holdout.results.local %}
 <tr><td>本机导航 · 原补充题</td><td>{{ row.hits }} / 7</td><td>{{ row.false_positives }} / 3</td><td>{{ row.median_ms }} ms</td></tr>
 {% endif %}
-{% for record,label in [(first,'独立验收 · 首测'),(retest,'同题复测 · 增加拦截后')] %}
+{% for record,label in [(first,'独立验收 · 首测'),(retest if not optimized else none,'同题复测 · 拦截后'),(optimized,'同题复测 · 检索优化后'),(blind,'冻结后 · 全新测试题')] %}
 {% if record %}{% set row = record.results.local %}
 <tr><td>{{ label }}</td><td>{{ row.hits }} / 30</td><td>{{ row.false_positives }} / 10</td><td>{{ row.median_ms }} ms</td></tr>
 {% endif %}{% endfor %}
 </tbody></table>
-<p class="note">固定题和原补充题用于调试。固定题两种模式共检查 {{ report.links.links }} 个链接，失效 {{ report.links.broken }} 次。{% if first %}独立题由另一智能体拟定，要求命中至少 27 题且零误荐。{% if retest %}同题复测不计作新盲测。{% endif %}{% endif %}尚未开展真人盲测或真实模型测试。</p>
+<p class="note">固定题和原补充题用于调试。固定题共核对 {{ report.links.links }} 个链接，失效 {{ report.links.broken }} 次。{% if first %}智能体拟题，目标为 27/30 且零误荐。{% if retest %}复测不计作新盲测。{% endif %}{% endif %}尚未开展真人盲测或真实模型测试。</p>
 {% else %}<p class="note">当前资料版本暂无可用评测，请运行启动脚本的 -Evaluate 选项。</p>{% endif %}
 <h2>审核准备 <a href="/review-workbench">查看九章工作台　↗</a></h2>
 <p>首轮先核对第一章 7 份来源、5 个节点、4 条关系和 1 张整图。13 处引用中，12 处可直达原文，另 1 处仅供导航。</p>
