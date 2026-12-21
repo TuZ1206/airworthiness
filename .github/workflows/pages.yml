@@ -20,8 +20,7 @@ jobs:
     if: github.event_name != 'pull_request' && github.repository == 'TuZ1206/airworthiness' && (github.ref == 'refs/heads/feat/offline-resource-hall' || github.ref == 'refs/heads/fix/resource-hall-audit-20261220')
     runs-on: ubuntu-latest
     permissions:
-      # GitHub restricts draft release assets to push-capable identities.
-      contents: write
+      contents: read
       pages: read
     env:
       PYTHONUTF8: '1'
@@ -38,15 +37,12 @@ jobs:
       - run: python -m airworthiness.cli build
       - name: Restore verified official originals and fetch new entries
         env:
-          GH_TOKEN: ${{ github.token }}
           BUNDLE_SHA: e7242be768f5b0f5789f5e761570172d81ab11e1804961f2e19da0ffab8f6304
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --location --proto '=https' --retry 3 --max-time 180 \
-            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
-            "https://api.github.com/repos/TuZ1206/airworthiness/releases/assets/911252758" \
+            "https://github.com/TuZ1206/airworthiness/releases/download/verified-originals-20261220/official-pdfs-20261220.zip" \
             -o "$RUNNER_TEMP/originals.zip"
-          unset GH_TOKEN
           python -m airworthiness.pdf_backup "$RUNNER_TEMP/originals.zip" "$BUNDLE_SHA"
           python -m airworthiness.public_pdfs --root . --missing-only
       - name: Export and verify exactly the artifact to be published

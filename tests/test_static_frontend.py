@@ -22,6 +22,29 @@ vm.runInContext(fs.readFileSync(process.argv[1],'utf8').replace(/^export .*;$/gm
                                 capture_output=True, text=True, encoding='utf-8', timeout=20)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_quality_offers_manual_archive_links_only_on_pages(self):
+        self.run_js(r"""
+const source=fs.readFileSync(process.argv[1].replace('hall-static.js','hall-quality.js'),'utf8');
+const el=(tag,attrs,...children)=>({tag,attrs,children:children.flat().filter(Boolean)});
+const walk=node=>typeof node==='object'?[node,...node.children.flatMap(walk)]:[node];
+Object.assign(context, {el,sectionHeading:(title,detail)=>el('h2',{},title,detail),staticMode:false,
+  fetch:()=>assert.fail('An archive must not be fetched automatically')});
+vm.runInContext(source.replace(/^import .*;\r?$/gm,'').replace(/^export .*;\r?$/gm,''),context);
+assert.equal(context.originalsArchive(),null);
+context.staticMode=true;
+const nodes=walk(context.originalsArchive());
+const labels=nodes.filter(n=>typeof n==='string').join(' ');
+for (const label of ['2026-12-20','87 份','85.4 MB','核对目录']) assert.ok(labels.includes(label),label);
+const links=nodes.filter(n=>n.tag==='a').map(n=>n.attrs);
+assert.deepEqual(links.map(a=>a.href),[
+  'https://github.com/TuZ1206/airworthiness/releases/download/verified-originals-20261220/official-pdfs-20261220.zip',
+  'https://github.com/TuZ1206/airworthiness/releases/tag/verified-originals-20261220']);
+for(const attrs of links){
+  assert.equal(attrs.target,'_blank'); assert.match(attrs.rel,/noopener/);
+  assert.match(attrs.rel,/noreferrer/); assert.equal(attrs['data-route'],undefined);
+}
+""")
+
     def test_base_paths_directory_routes_and_queries_are_preserved(self):
         self.run_js(r"""
 assert.equal(context.prefixPath('/chapters/ch03?source=CH03-S001#reading-clause-1','/airworthiness',true),

@@ -1,5 +1,20 @@
-import { main, announcer, sourceStatus, kinds, state, el, list, number, count, chapterNumber, chapterURL, resourceURL, link, badge, sectionHeading, loading, empty, errorBox, api, overview, renderRail, route } from './hall-core.js';
+import { main, announcer, staticMode, sourceStatus, kinds, state, el, list, number, count, chapterNumber, chapterURL, resourceURL, link, badge, sectionHeading, loading, empty, errorBox, api, overview, renderRail, route } from './hall-core.js';
 
+
+function originalsArchive() {
+  if (!staticMode) return null;
+  const external = { target: '_blank', rel: 'noopener noreferrer' };
+  return el('section', { class: 'quality-section', 'aria-label': 'PDF 原件备份' },
+    sectionHeading('PDF 原件备份', '2026-12-20 快照'),
+    el('p', { class: 'quality-explainer' }, '共 87 份不同的 PDF 原件。引用前请核对发布页目录、文件版本及官方效力。'),
+    el('div', { class: 'quality-filter' },
+      el('a', { ...external, class: 'button button-primary',
+        href: 'https://github.com/TuZ1206/airworthiness/releases/download/verified-originals-20261220/official-pdfs-20261220.zip' },
+        '下载整包（ZIP，约 85.4 MB）'),
+      el('a', { ...external, class: 'button',
+        href: 'https://github.com/TuZ1206/airworthiness/releases/tag/verified-originals-20261220' },
+        '前往发布页核对目录 ↗')));
+}
 
 function reportTable(chapters) {
   const columns = [['章节', null], ['资料', 'count'], ['网页正文', 'fulltext_count'], ['文档正文', 'extracted_count'], ['整理摘录', 'excerpt_count'], ['仅状态信息', 'metadata_count']];
@@ -47,7 +62,8 @@ async function renderQuality(signal, generation) {
     el('header', { class: 'quality-header' },
       el('div', {}, el('p', { class: 'eyebrow' }, 'COLLECTION / QUALITY REPORT'), el('h1', {}, '收录质量与缺失清单'),
         el('p', {}, '查看各章资料范围与正文可用情况。来源登记包含跨章重复引用。')),
-      el('button', { type: 'button', class: 'button', onclick: () => location.reload() }, '刷新报告 ↻')), content);
+      el('button', { type: 'button', class: 'button', onclick: () => location.reload() }, '刷新报告 ↻')),
+    originalsArchive(), content);
   main.replaceChildren(page);
   const railTask = overview(signal).then(data => { if (generation === state.generation) renderRail(data); }).catch(() => {});
   try {
