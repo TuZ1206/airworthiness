@@ -46,9 +46,9 @@
 <tr><td>{{ label }} · 固定题</td><td>{{ row.hits }} / 30</td><td>{{ row.false_positives }} / 10</td><td>{{ row.median_ms }} ms</td></tr>
 {% endfor %}
 {% if holdout %}{% set row = holdout.results.local %}
-<tr><td>本机导航 · 原补充题</td><td>{{ row.hits }} / 7</td><td>{{ row.false_positives }} / 3</td><td>{{ row.median_ms }} ms</td></tr>
+<tr><td>原补充题 · 本机</td><td>{{ row.hits }} / 7</td><td>{{ row.false_positives }} / 3</td><td>{{ row.median_ms }} ms</td></tr>
 {% endif %}
-{% for record,label in [(first,'独立验收 · 首测'),(retest if not optimized else none,'同题复测 · 拦截后'),(optimized,'同题复测 · 检索优化后'),(blind,'冻结后 · 全新测试题')] %}
+{% for record,label in [(first,'首批验收题 · 首测'),(retest if not optimized else none,'同题复测 · 拦截后'),(optimized,'首批题 · 检索优化后复测'),(blind,'全新题 · 独立首测'),(safety,'全新题 · 个案拦截后复测')] %}
 {% if record %}{% set row = record.results.local %}
 <tr><td>{{ label }}</td><td>{{ row.hits }} / 30</td><td>{{ row.false_positives }} / 10</td><td>{{ row.median_ms }} ms</td></tr>
 {% endif %}{% endfor %}

@@ -21,6 +21,8 @@
 |[拦截后同题复测](phase6-acceptance-retest.md)|22/30|0/10|拦截项目私有数据、代签、具体放行、私人信息和无条件决策请求|
 |[检索优化后同题复测](phase6-acceptance-optimized.md)|29/30|0/10|计入短语稀有程度、缩写上下文、日期条件和连续短引。文号缺少版本时仍不自动选择版本|
 
+首批题之后，再由独立出题方基于九章原文提供 30 道定位和 10 道反例。检索代码冻结于 `0c10b4c`。第二批题的 SHA-256 为 `69bf1a8a2b4a8664ededac3d85b977f218cfc9133a51211f6a7573631747cbe8`。首测定位 27/30，4/10 反例误荐，**独立验收未通过**。三个错位点涉及租赁机库、CTSO 偏离审批与供应商责任。误荐涉及航班实时数据、试件个案、保密配方和非公开项目资料。新增独立于检索排序的个案拦截后，同题复测定位 27/30，误荐 0/10，核对 58 个站内链接及 27 个不同 PDF 地址，失效 0 个。此次复测不能计作新的独立通过记录。
+
 三轮开发题的初测记录为[第一组](phase6-initial.md)、[第二组](phase6-initial-detailed.md)、[第三组](phase6-initial-abbreviations.md)。开发题与验收题均由智能体拟定。上述首测中未命中的 8 题涉及相邻段落、短引截断、多缩写、版本缺省和日期条件。必须保留首测结果，再收集由实际读者独立提出、事先未用于调试的新题，按同一规则验收。任何一道反例出现推荐均算误荐。
 
 ## 复跑与发布
@@ -39,7 +41,7 @@ python scripts/evaluate_navigation.py --holdout
 python scripts/evaluate_navigation.py --acceptance --output .cache/phase6/latest
 ```
 
-准备新的独立题时，沿用 30 道定位和 10 道拒答的题库格式，把未参与调试的题单放在本机 `.cache/phase6/fresh-blind.json`。冻结检索代码后运行 `python scripts/evaluate_navigation.py --blind --output .cache/phase6/improved`。脚本核对往期题目的归一化文本、记录题库指纹，禁止外发。改写重复题仍需出题人把关。原始题单和结果保留在本机，避免污染后续测试。
+准备新的独立题时，沿用 30 道定位和 10 道拒答的题库格式，把未参与调试的题单放在本机 `.cache/phase6/fresh-blind.json`。冻结检索代码后运行 `python scripts/evaluate_navigation.py --blind --output .cache/phase6/improved`。脚本核对往期题目的归一化文本、记录题库指纹，禁止外发。改写重复题仍需出题人把关。原始题单和结果保留在本机，避免污染后续测试。复测可另存至 `.cache/phase6/privacy`，本机汇报页面只在两次题库指纹相同时并列显示。
 
 保留首次评测记录，复跑请另指定输出目录。验收未通过时评测命令会返回非零退出码。本机演示仅展示资料指纹匹配的报告，读取固定题和原补充题的默认输出。优化后复测和新题结果在 `.cache/phase6/improved`。首次验收及拦截后复测分别保存在 `.cache/phase6/verified` 和 `.cache/phase6/postguard`。没有这些本机结果时不显示相应行。
 

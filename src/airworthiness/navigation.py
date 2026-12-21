@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 from .navigation_index import compact, NavigationIndex
 from .passage_search import _evidence, _grams as passage_grams, focused, search as search_passages
 from .originals import cached_original
-from .question_model import QuestionModel
+from .question_model import QuestionModel, case_record
 from .reading import _number
 
 # Editorial subject vocabulary. No answer keys, legal claims or document IDs.
@@ -195,6 +195,8 @@ class Navigator:
             result["message"] = msg
             return result
 
+        if case_record(question):
+            return refuse("公开法规不能证实具体航班、试件或非公开项目的记录。请去掉个案信息后查询通用规定。")
         if OUTSIDE_CATALOG.search(q):
             return refuse("仅能查找公开资料。无法查询私人或项目记录、代办审批或给出脱离适用条件的决定。")
         if BLOCK.search(q):

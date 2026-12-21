@@ -56,6 +56,8 @@ tbody tr:last-child{color:var(--warm);background:#fff7ee}
  header{padding-bottom:12px}.hero{padding:24px 26px}
  h1{font-size:2.15rem}.totals{padding:18px 0}
  .case{padding:12px 4px}h2{margin:22px 0 6px}
- .lead,.note,section>p{margin:8px 0}
+ .lead,.note,section>p{margin:6px 0}
+ #evidence th,#evidence td{padding:6px 10px}
+ #evidence h2{margin:14px 0 4px}
  aside{margin:20px 0 16px}footer{margin-top:auto}
 }

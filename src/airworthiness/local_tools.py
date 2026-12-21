@@ -102,10 +102,15 @@ def register_local_tools(app):
                 return data if data.get("catalog_signature") == signature else None
             except (ValueError, OSError, AttributeError):
                 return None
+        blind = measurement("blind.json", "phase6/improved")
+        safety = measurement("blind.json", "phase6/privacy")
+        if not (blind and safety and blind.get("question_sha256") and
+                blind["question_sha256"] == safety.get("question_sha256")):
+            safety = None
         return render_template("mentor_demo.html", quality=quality, report=measurement("evaluation.json"),
                                holdout=measurement("holdout.json"),
                                first=measurement("acceptance.json", "phase6/verified"),
                                retest=measurement("acceptance.json", "phase6/postguard"),
-                               blind=measurement("blind.json", "phase6/improved"),
+                               blind=blind, safety=safety,
                                optimized=measurement("acceptance.json", "phase6/improved"),
                                available=nav.model.available, mock=nav.model.mock)

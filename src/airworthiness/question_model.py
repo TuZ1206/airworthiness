@@ -5,6 +5,7 @@ import os
 import re
 from threading import Lock
 import time
+import unicodedata
 
 import requests
 
@@ -15,6 +16,23 @@ _PRIVATE = re.compile(
     r"(?i)sk-[a-z0-9_-]{8,}|(?:api[_ -]?key|password|token|密钥|密码|涉密|未公开|内部|审核人|评审人|签审人|保密|机密|受控|身份证|手机号)"
     r"|https?://|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?<!\d)1[3-9]\d{9}(?!\d)|[A-Z]:[\\/]|[0-9]{15,}")
 _INTENTS = {"文件", "条款", "概念", "版本", "其他"}
+
+
+# A public regulation may describe a procedure, but it cannot establish the
+# actual outcome, time, or contents of one flight, specimen or private case.
+_CASE_RECORD = re.compile(
+    r"(?:未公开|非公开|机密|保密|内部专用|涉密|私有).{0,20}(?:材料|档案|数据|清单|报告|附件|记录|文件|配方|合同|图纸|纪要)"
+    r"|(?:航班|航次|飞行架次).{0,35}(?:几点|几分|实时|实际|当前|最后一次|现在|昨天|今天|昨日|刚才|最新动态)"
+    r"|(?:今天|昨天|昨日|实时|刚才|刚刚|本次).{0,25}(?:航班|航次|飞行架次)"
+    r"|(?:本次|我们|我司|我方|本单位|这次|这批|本项目|送检|实物).{0,32}"
+    r"(?:试件|样件|样品|试样|零件|组合件|批次|产品|部件|设备|飞机|工装).{0,15}(?:编号|序列号|实测|记录|试验结果|检验单|失效位置)"
+)
+
+
+def case_record(question):
+    """Conservatively decline specific records before remote or local retrieval."""
+    text = re.sub(r"\s+", "", unicodedata.normalize("NFKC", question))
+    return _CASE_RECORD.search(text) is not None
 
 
 def parse_intent(content, vocabulary):
@@ -100,7 +118,7 @@ class QuestionModel:
             return "mock", *parse_intent(content, vocabulary)
         if consent is not True:
             return "local", "", []
-        if _PRIVATE.search(question) or not self._reserve():
+        if _PRIVATE.search(question) or case_record(question) or not self._reserve():
             return "fallback", "", []
         try:
             return "deepseek", *parse_intent(self._transport(question, vocabulary, self._secret), vocabulary)
