@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: resource-hall-${{ github.ref }}
-  cancel-in-progress: false
+  # Replace stale checks on the development branch only. Never cancel a deployment.
+  cancel-in-progress: ${{ github.ref == 'refs/heads/fix/phase6-review-navigation' && github.event_name == 'push' }}
 
 jobs:
   verify:
@@ -18,7 +19,7 @@ jobs:
   build:
     needs: verify
     if: github.event_name != 'pull_request' && github.repository == 'TuZ1206/airworthiness' && (github.ref == 'refs/heads/feat/offline-resource-hall' || github.ref == 'refs/heads/fix/resource-hall-audit-20261220' || github.ref == 'refs/heads/fix/phase6-review-navigation')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: read
